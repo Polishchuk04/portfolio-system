@@ -108,7 +108,7 @@ export function Navigation({ active, cvHref = "/cv.pdf", unavailable = [] }: Nav
               if (unavailable.includes(item.id)) {
                 return (
                   <li key={item.id}>
-                    <Tooltip id={`${panelId}-${item.id}`} text="Coming soon">
+                    <Tooltip id={`${panelId}-${item.id}`} text="Coming soon" inset>
                       <span
                         role="link"
                         aria-disabled="true"
@@ -142,7 +142,7 @@ export function Navigation({ active, cvHref = "/cv.pdf", unavailable = [] }: Nav
         {/* Narrow menu: a plain row under a divider. Wide header: the secondary Button. */}
         <div className="mx-3 self-stretch border-t border-line pt-2 md:hidden">
           {cvHref === null ? (
-            <Tooltip id={`${panelId}-cv-row`} text="Coming soon" fill>
+            <Tooltip id={`${panelId}-cv-row`} text="Coming soon" inset fill>
               <span
                 role="link"
                 aria-disabled="true"

@@ -29,16 +29,11 @@ export function TextLink({
   children,
 }: TextLinkProps) {
   const reasonId = useId();
-  const content = (
-    <>
-      {children}
-      <span aria-hidden="true">↗</span>
-    </>
-  );
+  const arrow = <span aria-hidden="true">↗</span>;
 
   if (disabled || href === undefined) {
     return (
-      <Tooltip id={reasonId} text={disabledReason}>
+      <Tooltip id={reasonId} text={disabledReason} inset>
         <span
           role="link"
           aria-disabled="true"
@@ -46,15 +41,23 @@ export function TextLink({
           tabIndex={0}
           className={`${base} ${sizes[size]} cursor-not-allowed text-ink-muted`}
         >
-          {content}
+          {children}
+          {arrow}
         </span>
       </Tooltip>
     );
   }
 
   return (
-    <Link href={href} className={`${base} ${sizes[size]} text-accent underline-offset-8 hover:underline active:opacity-60`}>
-      {content}
+    <Link href={href} className={`group ${base} ${sizes[size]} text-accent active:opacity-60`}>
+      {/* Only the label is underlined; the arrow grows, like the icon of "Download CV". */}
+      <span className="underline-offset-8 group-hover:underline">{children}</span>
+      <span
+        aria-hidden="true"
+        className="transition-transform group-hover:scale-125 group-focus-within:scale-125 motion-reduce:transition-none"
+      >
+        ↗
+      </span>
     </Link>
   );
 }

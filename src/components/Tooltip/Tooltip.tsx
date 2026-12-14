@@ -12,6 +12,8 @@ type TooltipProps = {
    * areas; keyboard and touch still get it under the control.
    */
   position?: "fixed" | "cursor";
+  /** The control has empty space under its label, as a text link does: move the hint up into it. */
+  inset?: boolean;
   /** Stretch to the width of the container, for a full-width row. */
   fill?: boolean;
   /** One focusable control. */
@@ -19,9 +21,9 @@ type TooltipProps = {
 };
 
 /** How long the pointer has to rest before the hint appears. */
-const REST_DELAY = 400;
-/** Distance from the pointer's hot spot, enough to clear the system cursor. */
-const CURSOR_OFFSET = { right: 12, below: 20, above: 12 };
+const REST_DELAY = 200;
+/** Distance from the pointer's hot spot, with air around the "not allowed" badge of the cursor. */
+const CURSOR_OFFSET = { right: 24, below: 12, above: 12 };
 /** Smallest distance to the edge of the screen. */
 const EDGE = 8;
 
@@ -29,7 +31,7 @@ const EDGE = 8;
  * A small hint for a control: on hover, keyboard focus and tap. It floats over
  * the page, so nothing moves when it appears.
  */
-export function Tooltip({ id, text, position = "fixed", fill = false, children }: TooltipProps) {
+export function Tooltip({ id, text, position = "fixed", inset = false, fill = false, children }: TooltipProps) {
   const [open, setOpen] = useState(false);
   // Screen coordinates of a hint placed at the pointer; `null` puts it under the control.
   const [point, setPoint] = useState<{ left: number; top: number } | null>(null);
@@ -58,7 +60,7 @@ export function Tooltip({ id, text, position = "fixed", fill = false, children }
 
     const { offsetWidth: width, offsetHeight: height } = hint;
     const { clientWidth, clientHeight } = document.documentElement;
-    // Right of and below the pointer; flips to the other side near an edge.
+    // Beside the pointer and a little lower; flips to the other side near an edge.
     let left = x + CURSOR_OFFSET.right;
     if (left + width > clientWidth - EDGE) left = x - CURSOR_OFFSET.right - width;
     let top = y + CURSOR_OFFSET.below;
@@ -143,11 +145,11 @@ export function Tooltip({ id, text, position = "fixed", fill = false, children }
         className={
           point
             ? `pointer-events-none fixed z-20 transition-opacity motion-reduce:transition-none ${visibility}`
-            : `absolute top-full left-1/2 z-20 -translate-x-1/2 pt-3 transition-all motion-reduce:transition-none ${visibility}`
+            : `absolute top-full left-1/2 z-20 -translate-x-1/2 pt-3 ${inset ? "-mt-4" : "-mt-2"} transition-all motion-reduce:transition-none ${visibility}`
         }
         style={point ?? undefined}
       >
-        {/* Pointer towards the control, its tip 8px away. Not used next to the cursor. */}
+        {/* Pointer towards the control, touching it. Not used next to the cursor. */}
         {point ? null : (
           <svg
             aria-hidden="true"
