@@ -11,7 +11,8 @@ The site header: the name, linking to the home page, then the Work, About and Co
 ## Props
 
 - `active`: `'work'`, `'about'` or `'contact'`. Marks the menu item for the current page or section. None by default.
-- `cvHref`: address of the CV file. Default: `'/cv.pdf'`, so put the file in `public`.
+- `cvHref`: address of the CV file. Default: `'/cv.pdf'`, so put the file in `public`. `null` while there is no file.
+- `unavailable`: list of menu items whose section does not exist yet. None by default.
 
 `className` is not accepted. The menu items and their addresses (`/#work`, `/#about`, `/#contact`) are fixed inside the component.
 
@@ -29,6 +30,7 @@ Use the Viewport button in the toolbar to see the narrow layout.
 - **Name and menu items**: `accent` on `canvas`, 10.46:1.
 - **Focus outline** against the page: `accent`, 10.46:1.
 - **"Download CV" row in the narrow menu**: `accent` on `canvas`, 10.46:1.
+- **Unavailable item**: `ink-muted` on `canvas`, 5.9:1.
 - **"Download CV" on wide screens and the hamburger button**: see Button, secondary variant.
 
 ## States
@@ -41,6 +43,11 @@ Menu items:
 - **Focus** (keyboard): an `accent` outline around the item. Press Tab in the preview to see it.
 - **Active**: the same thin underline, always visible, and a semibold label, so it differs from hover by weight. Shown on every device. No fill. It is also marked with `aria-current="page"`.
 
+Unavailable items and CV:
+
+- An item listed in `unavailable`, or "Download CV" with `cvHref={null}`, is muted (`ink-muted`; the wide CV button uses the disabled Button style) and is not a link: `aria-disabled`, "not allowed" cursor.
+- "Coming soon" appears in a Tooltip on hover, keyboard focus and tap. There is no permanent caption.
+
 Hamburger button (named "Menu" for screen readers):
 
 - **Closed**: `aria-expanded="false"`.
@@ -49,8 +56,8 @@ Hamburger button (named "Menu" for screen readers):
 ## Icons and arrows
 
 - Menu items have no arrows.
-- The download icon sits to the right of "Download CV". It is decorative: the label already says what happens. It grows slightly on hover (devices with a pointer) and on keyboard focus, on wide and narrow screens. With reduced motion turned on, it changes size without animation.
-- The ↗ arrow is only for a link that leaves the site, where the visitor benefits from knowing it in advance. All current items are internal, so none has it.
+- The download icon sits to the right of "Download CV". It is decorative: the label already says what happens. While the CV is available, it grows slightly on hover (devices with a pointer) and on keyboard focus, on wide and narrow screens. While unavailable (`cvHref={null}`), the icon, label and border never move: hover only shows the Tooltip. With reduced motion turned on, it changes size without animation.
+- The menu never uses the ↗ arrow. Standalone calls to action use it through `TextLink`, as in the approved mockup.
 
 ## Accessibility
 
@@ -58,7 +65,7 @@ Everything works with the keyboard. The hamburger button opens the panel with En
 
 ## Tokens
 
-- Colors: `accent`, `canvas`, `line` (panel frame and divider); `surface` only on button hover, from Button.
+- Colors: `accent`, `canvas`, `line` (panel frame and divider); `surface` on button hover and in the disabled Button; `ink-muted` for unavailable items.
 - Text: `text-brand` for the name, `text-body` for the links, `font-sans`.
 - Radius: `rounded-control`, `rounded-card`.
 - Spacing steps: `2`, `3`, `4`, `8`; minimum height step `12`; icon size step `4`.

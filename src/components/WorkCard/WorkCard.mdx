@@ -6,13 +6,14 @@ import * as WorkCardStories from './WorkCard.stories';
 
 # WorkCard
 
-A preview of one project: cover, name and short description. The whole card is a single link, so there is one Tab stop and one large click target.
+A preview of one project: cover, name and short description. With `href` the whole card is a single link, so there is one Tab stop and one large click target. Without `href` the card is disabled.
 
 ## Props
 
-All four are required.
+`cover`, `title` and `description` are required.
 
-- `href`: where the card leads.
+- `href`: where the card leads. Leave it out while the project page does not exist: the card is then disabled.
+- `unavailableReason`: hint in the Tooltip of a disabled card. Default: "Coming soon".
 - `cover`: an imported image from `src/assets`. It is cropped to `aspect-cover`, so prepare covers in that ratio.
 - `title`: the project name.
 - `description`: one or two sentences about the task or the project.
@@ -35,10 +36,11 @@ One variant. The width follows the container.
 - **Default**: no frame, fill or shadow.
 - **Hover**: the title turns `accent`, with a smooth color transition, and a small up-right arrow appears next to it. The arrow keeps its space while hidden, so the text does not move, and the change does not rely on color alone.
 - **Focus** (keyboard): an `accent` outline around the whole card. Press Tab in the preview to see it.
+- **Disabled** (no `href`): the cover and title keep their colors; no hover color, underline or arrow. The cursor is "not allowed", and a Tooltip in `cursor` mode appears next to a resting mouse pointer over any part of the card, and under the card on keyboard focus or tap. The card is a focusable group with `aria-disabled`, not a link. In Storybook, use the `disabled` control.
 
 ## Accessibility
 
-The link is named by the title and described by the description. The cover is decorative (empty `alt`), so keep anything important out of the image and in the text. The title is a level 3 heading: place cards under a level 2 section heading.
+The link, or the disabled group, is named by the title and described by the description (the disabled card also by the Tooltip). The cover is decorative (empty `alt`), so keep anything important out of the image and in the text. The title is a level 3 heading: place cards under a level 2 section heading.
 
 ## Tokens
 
@@ -54,7 +56,6 @@ The link is named by the title and described by the description. The cover is de
 
 ## When not to use
 
-- If there is nowhere to go: the card is always a link.
 - If you need several actions in one card: don't nest links or buttons inside it.
 
 ## Use in code

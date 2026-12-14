@@ -3,8 +3,8 @@ import { inter, playfairDisplay } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Portfolio",
-  description: "Design portfolio",
+  title: "Vladyslava Polishchuk — UI/UX Designer",
+  description: "Portfolio of Vladyslava Polishchuk, a UI/UX designer based in London.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

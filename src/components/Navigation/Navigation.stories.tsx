@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type React from 'react';
 
 import { Navigation } from './Navigation';
 
@@ -11,10 +12,12 @@ const meta = {
       options: ['none', 'work', 'about', 'contact'],
       mapping: { none: undefined, work: 'work', about: 'about', contact: 'contact' },
     },
+    unavailable: { control: 'check', options: ['work', 'about', 'contact'] },
+    cvAvailable: { control: 'boolean' },
   },
-  args: { active: 'work' },
+  args: { active: 'work', unavailable: [], cvAvailable: true },
   parameters: {
-    controls: { include: ['active'] },
+    controls: { include: ['active', 'unavailable', 'cvAvailable'] },
   },
   // Page content below the header, to show that the open menu covers it instead of pushing it down.
   decorators: [
@@ -30,7 +33,8 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta<typeof Navigation>;
+  render: ({ cvAvailable, ...args }) => <Navigation {...args} cvHref={cvAvailable ? '/cv.pdf' : null} />,
+} satisfies Meta<React.ComponentProps<typeof Navigation> & { cvAvailable: boolean }>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

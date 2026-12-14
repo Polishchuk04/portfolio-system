@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState, type FocusEvent } from "react";
 
 import { Button } from "@/components/Button/Button";
+import { Tooltip } from "@/components/Tooltip/Tooltip";
 
 const items = [
   { id: "work", label: "Work", href: "/#work" },
@@ -14,8 +15,10 @@ const items = [
 type NavigationProps = {
   /** Menu item for the current page or section. None by default. */
   active?: (typeof items)[number]["id"];
-  /** Address of the CV file behind "Download CV". */
-  cvHref?: string;
+  /** Address of the CV file behind "Download CV". `null` while there is no file yet. */
+  cvHref?: string | null;
+  /** Menu items whose section does not exist yet: shown, but not links. */
+  unavailable?: (typeof items)[number]["id"][];
 };
 
 const iconProps = {
@@ -30,7 +33,7 @@ const iconProps = {
 } as const;
 
 const downloadIcon = (
-  // The arrow grows on hover and keyboard focus of the nearest `group`.
+  // The arrow grows on hover and keyboard focus of the nearest `group`, if there is one.
   <svg
     {...iconProps}
     className={`${iconProps.className} transition-transform group-hover:scale-125 group-focus-within:scale-125 motion-reduce:transition-none`}
@@ -49,7 +52,7 @@ const focusRing =
  * Site header: the name, the main menu and the CV download. On narrow screens
  * the menu collapses behind a button and opens over the page.
  */
-export function Navigation({ active, cvHref = "/cv.pdf" }: NavigationProps) {
+export function Navigation({ active, cvHref = "/cv.pdf", unavailable = [] }: NavigationProps) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -102,6 +105,24 @@ export function Navigation({ active, cvHref = "/cv.pdf" }: NavigationProps) {
             {items.map((item) => {
               const current = item.id === active;
 
+              if (unavailable.includes(item.id)) {
+                return (
+                  <li key={item.id}>
+                    <Tooltip id={`${panelId}-${item.id}`} text="Coming soon">
+                      <span
+                        role="link"
+                        aria-disabled="true"
+                        aria-describedby={`${panelId}-${item.id}`}
+                        tabIndex={0}
+                        className={`inline-flex min-h-12 cursor-not-allowed items-center px-3 text-body text-ink-muted ${focusRing}`}
+                      >
+                        {item.label}
+                      </span>
+                    </Tooltip>
+                  </li>
+                );
+              }
+
               return (
                 <li key={item.id}>
                   <Link
@@ -120,6 +141,20 @@ export function Navigation({ active, cvHref = "/cv.pdf" }: NavigationProps) {
 
         {/* Narrow menu: a plain row under a divider. Wide header: the secondary Button. */}
         <div className="mx-3 self-stretch border-t border-line pt-2 md:hidden">
+          {cvHref === null ? (
+            <Tooltip id={`${panelId}-cv-row`} text="Coming soon" fill>
+              <span
+                role="link"
+                aria-disabled="true"
+                aria-describedby={`${panelId}-cv-row`}
+                tabIndex={0}
+                className={`flex min-h-12 cursor-not-allowed items-center justify-between gap-4 text-body text-ink-muted ${focusRing}`}
+              >
+                Download CV
+                {downloadIcon}
+              </span>
+            </Tooltip>
+          ) : (
           <a
             href={cvHref}
             download
@@ -129,13 +164,25 @@ export function Navigation({ active, cvHref = "/cv.pdf" }: NavigationProps) {
             Download CV
             {downloadIcon}
           </a>
+          )}
         </div>
 
-        <span className={`group hidden md:inline-flex ${pressed}`}>
-          <Button href={cvHref} variant="secondary" download>
-            Download CV
-            {downloadIcon}
-          </Button>
+        {/* `group` drives the icon animation, so only the available button has it. */}
+        <span className={`hidden md:inline-flex ${cvHref === null ? "" : `group ${pressed}`}`}>
+          {cvHref === null ? (
+            <Tooltip id={`${panelId}-cv`} text="Coming soon">
+              {/* Empty reason: the hint explains it, without a caption under the button. */}
+              <Button variant="secondary" disabled disabledReason="" aria-describedby={`${panelId}-cv`}>
+                Download CV
+                {downloadIcon}
+              </Button>
+            </Tooltip>
+          ) : (
+            <Button href={cvHref} variant="secondary" download>
+              Download CV
+              {downloadIcon}
+            </Button>
+          )}
         </span>
       </div>
     </header>
