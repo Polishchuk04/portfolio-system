@@ -13,7 +13,7 @@ A control for actions, or for navigation when it gets an `href`. It renders a re
 - `variant`: `'primary'` (default) or `'secondary'`.
 - `size`: `'md'` (default) or `'lg'`.
 - `disabled`: `false` (default). Blocks the action and keeps the control focusable.
-- `disabledReason`: text shown under a disabled control. Default: "This action is not available right now." Always pass a specific reason.
+- `disabledReason`: text shown under a disabled control. Default: "This action is not available right now." Always pass a specific reason. Pass `""` only when a `Tooltip` gives the reason instead, as "Download CV" in Navigation does (link it with `aria-describedby`).
 - `href`: when set, the component is a Next.js link; without it, a button.
 - `children`: the label.
 - Other attributes of `<button>` or `Link` (`onClick`, `type`, `target`, `aria-label` and so on) are passed through. `type` defaults to `'button'`; use `type="submit"` in forms. `className` is not accepted.
@@ -44,7 +44,7 @@ Design decision: the secondary button is burgundy (`accent`) in both text and bo
 - **Default**: as described in Variants.
 - **Hover**: primary darkens `accent` by 20% (`accent-darkened` utility in `globals.css`, not a separate color token), with a smooth color transition; secondary gets a `surface` fill.
 - **Focus** (keyboard): an `accent` outline around the control. Press Tab in the preview to see it.
-- **Disabled**: `surface` fill, dashed `ink-muted` border, label in `ink-muted`, explanation below. The control uses `aria-disabled`, not the `disabled` attribute, so it stays in the Tab order and the explanation is announced through `aria-describedby`. Clicks, Enter, Space and form submission are blocked. A disabled link has no `href`, so it cannot be opened in a new tab either.
+- **Disabled**: `surface` fill, dashed `ink-muted` border, label in `ink-muted`, explanation below. The control uses `aria-disabled`, not the `disabled` attribute, so it stays in the Tab order and the explanation is announced through `aria-describedby`. Clicks, Enter, Space and form submission are blocked. A disabled link has no `href`, so it cannot be opened in a new tab either. Nothing inside a disabled Button moves on hover, icons included.
 
 ## Tokens
 

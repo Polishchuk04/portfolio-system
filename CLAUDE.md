@@ -19,7 +19,7 @@
 Оголошені в `src/app/globals.css` (`@theme`), значення й ролі: `docs/design-tokens-draft.md`, «Остаточний набір».
 
 - Кольори: `accent`, `canvas`, `ink`, `ink-muted`, `line` (лише декоративні лінії), `surface`, `danger`.
-- Текст: `text-caption`, `text-body`, `text-card-title`, `text-brand`, `text-lead`, `text-heading`, `text-display`.
+- Текст: `text-tooltip` (лише підказки), `text-caption`, `text-body`, `text-card-title`, `text-brand`, `text-lead`, `text-heading`, `text-display`.
 - Шрифти (`src/app/fonts.ts`): `font-sans` (Inter), `font-serif` (Playfair Display, для `text-heading` і `text-display`).
 - Радіуси: `rounded-control`, `rounded-card`.
 - Пропорції: `aspect-cover`, `aspect-portrait`.
@@ -30,17 +30,28 @@
 
 ## Компоненти
 
-Кожен має поруч історію `*.stories.tsx` і docs `*.mdx`.
+Кожен лежить у `src/components/<Назва>/` і має поруч одну інтерактивну історію `Playground` з Controls та docs `*.mdx`.
 
-- `Button` (`src/components/Button/Button.tsx`): кнопка або посилання-кнопка (`href`); `variant` `primary`/`secondary`, `size` `md`/`lg`, `disabled` з поясненням `disabledReason`.
-- `FormField` (`src/components/FormField/FormField.tsx`): однорядкове поле з підписом; `label`, `placeholder`, `error` з `errorText`, `disabled` з поясненням `disabledReason`.
+| Компонент | Призначення | Пропси та стани | Правила використання |
+| --- | --- | --- | --- |
+| `Button` | Дія або посилання-кнопка (`href`) | `variant` `primary`/`secondary`, `size` `md`/`lg`; hover, focus, `disabled` з поясненням `disabledReason` | Одна основна кнопка на екран. `disabledReason=""` лише коли причину пояснює `Tooltip` |
+| `FormField` | Однорядкове поле з підписом | `label`, `placeholder`; hover, focus, заповнене, `error` з `errorText`, `disabled` з `disabledReason` | Не для довгого тексту; підпис не замінювати на `placeholder` |
+| `WorkCard` | Превʼю проєкту: обкладинка, назва, опис | З `href`: уся картка посилання, hover — бордова назва й стрілка ↗. Без `href`: disabled, `Tooltip` у режимі `cursor` (`unavailableReason`) | Обкладинку disabled-картки не затемнювати, колір назви не змінювати |
+| `Navigation` | Шапка: імʼя, меню, Download CV; на вузькому екрані мобільне меню | `active`, `unavailable`, `cvHref` (`null`, поки файлу немає); hover, focus, active, відкрите меню | Один раз на сторінці; бокові поля задає сторінка |
+| `TextLink` | Окреме текстове посилання зі стрілкою ↗ | `size` `body`/`caption`; hover, focus, `disabled` з `disabledReason` | «Get in touch», «View all projects»; не для основної дії й не всередині тексту |
+| `Tooltip` | Коротке пояснення недоступного елемента | `id`, `text`, `position` `fixed`/`cursor`, `fill`; прихований/показаний | Не для інформації, потрібної всім; усередині один фокусований елемент |
 
 ## Правила
 
 - Другорядна кнопка (`Button`, `variant="secondary"`): бордові текст і межа (`text-accent`, `border-accent`), без заливки, як у макеті. Це дизайнерське рішення: не замінюй на `ink` чи `ink-muted`.
-- Hover основної кнопки: `accent`, затемнений на 20% (`hover:accent-darkened`), з плавним переходом. Не `ink` і не новий колірний токен.
+- Hover основної кнопки: `accent`, затемнений на 20% (`hover:accent-darkened`), з плавним переходом. Не `ink` і не новий колірний токен. Hover другорядної: заливка `surface`.
 - Межа полів форм: `ink-muted`.
-- Стани `FormField` (затверджено): hover — межа `accent`; focus — одна бордова рамка 2px і м'яка підсвітка `accent` 22% (`focus-visible:accent-glow`), без подвійного контуру; помилка — `danger`; disabled — пунктирна межа, приглушений текст і пояснення під полем.
+- Стани `FormField` (затверджено): hover — межа `accent`; focus — одна бордова рамка 2px і мʼяка підсвітка `accent` 22% (`focus-visible:accent-glow`), без подвійного контуру; помилка — `danger`; disabled — пунктирна межа, приглушений текст і пояснення під полем.
+- Меню: hover — тонке підкреслення; активний пункт — постійне підкреслення й напівжирний текст. Мобільне меню відкривається поверх сторінки, «Download CV» у ньому рядком під лінією.
+- Недоступне на сайті (поки немає сторінки чи файлу): приглушені кольори (`ink-muted`; кнопка — стандартний disabled), `aria-disabled`, без переходу, без постійних підписів. Пояснення «Coming soon» лише в `Tooltip`: при наведенні, фокусі й дотику.
+- У disabled-стані нічого не рухається: іконки без hover-анімацій.
+- `Tooltip`: фон `ink-muted`, текст `canvas`, `text-tooltip`, без рамки й тіні. `fixed` (кнопка, меню, текстові посилання): під елементом, трикутник, 8px відстані. `cursor` (картки): біля курсора після 400 мс спокою, без трикутника; клавіатура й дотик — під карткою.
+- «Download CV» вмикається сам, коли зʼявиться `public/cv.pdf` (перевірка під час збірки).
 
 ## Посилання
 

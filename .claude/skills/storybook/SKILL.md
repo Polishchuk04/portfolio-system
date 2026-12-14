@@ -18,15 +18,15 @@ Storybook показує токени й компоненти дизайн-си�
 
 Цей розділ описує токени саме цього проєкту. Якщо назви тут не збігаються з `@theme`, правдою вважай `@theme` і скажи студенту, що розділ треба оновити.
 
-- Кольори за ролями: `canvas` (фон сторінки), `surface` (картки й поля), `line` (лише декоративні лінії й рамки карток), `accent` (акцент), `ink` (основний текст), `ink-muted` (другорядний текст і межі полів), `danger` (помилка). Класи: `bg-canvas`, `bg-surface`, `border-line`, `bg-accent`, `text-accent`, `text-ink`, `text-ink-muted`, `border-ink-muted`, `text-danger`, `border-danger`.
+- Кольори за ролями: `canvas` (фон сторінки), `surface` (картки й поля), `line` (лише декоративні лінії й рамки карток), `accent` (акцент), `ink` (основний текст), `ink-muted` (другорядний текст, межі полів, disabled-стани, фон підказки), `danger` (помилка). Класи: `bg-canvas`, `bg-surface`, `bg-ink-muted`, `text-canvas`, `border-line`, `bg-accent`, `text-accent`, `text-ink`, `text-ink-muted`, `border-ink-muted`, `text-danger`, `border-danger`.
 - Межа поля форми: `ink-muted` (контраст не менше 3:1), не `line`. Другорядна кнопка: текст і межа `accent`, без заливки (рішення за макетом).
-- Розміри тексту: `text-caption`, `text-body`, `text-card-title` (назва картки), `text-brand` (ім'я-логотип у шапці), `text-lead` (вступний абзац), `text-heading` (заголовок), `text-display` (головний заголовок). Висота рядка, насиченість і трекінг задані парами в `@theme` (`--text-*--line-height`, `--text-*--font-weight`, `--text-*--letter-spacing`).
+- Розміри тексту: `text-tooltip` (лише `Tooltip`), `text-caption`, `text-body`, `text-card-title` (назва картки), `text-brand` (ім'я-логотип у шапці), `text-lead` (вступний абзац), `text-heading` (заголовок), `text-display` (головний заголовок). Висота рядка, насиченість і трекінг задані парами в `@theme` (`--text-*--line-height`, `--text-*--font-weight`, `--text-*--letter-spacing`).
 - Радіуси: `rounded-control` (кнопки, поля), `rounded-card` (картки).
 - Пропорції картинок: `aspect-cover` (обкладинка картки), `aspect-portrait` (портрет).
 - Шрифти (підключаються з `fonts.ts`): `font-sans` (Inter, основний текст), `font-serif` (Playfair Display, для `text-heading` і `text-display`).
 - Розкладка, лише на рівні сторінки, не в компонентах: `layout-gutter` (бічні поля, `px-layout-gutter`), `layout-hero-gap` (проміжок у hero, `gap-layout-hero-gap`), `layout-hero-top` і `layout-hero-bottom` (відступи hero, `pt-layout-hero-top`, `pb-layout-hero-bottom`), `layout-header-height` (висота шапки, `h-layout-header-height`), `max-w-layout` (найбільша ширина сторінки).
 - На вузьких екранах `text-display` і `layout-gutter` зменшуються самі (медіазапит у головному файлі стилів), окремі класи для цього не потрібні.
-- Відступи: тільки 8, 12, 16, 24, 32 px, тобто числа 2, 3, 4, 6, 8 у класах (`p-2`, `gap-4`).
+- Відступи: тільки 8, 12, 16, 24, 32 px, тобто числа 2, 3, 4, 6, 8 у класах (`p-2`, `gap-4`). Висота кнопок, полів і посилань: крок 12 (`h-12`, `min-h-12`).
 
 Усе, що є в історіях, документації й компонентах, будується тільки з цього. Заборонено: hex і rgb, стандартні класи Tailwind поза системою (`bg-blue-600`, `text-sm`), значення в квадратних дужках (`p-[13px]`, `h-[150px]`), відступи поза набором. Після скидання стандартної палітри класи `text-white`, `bg-black`, `bg-white` і подібні мовчки перестають працювати: Tailwind не повідомляє про невідомий клас. Тому після кожної зміни перевіряй, що в коді немає класів, яких немає в `@theme`. Якщо історії чи документації потрібен елемент, якого немає в системі, не вигадуй його: перелічи, чого бракує, і запитай студента.
 

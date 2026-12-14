@@ -9,10 +9,11 @@ const meta = {
     variant: { control: 'select', options: ['primary', 'secondary'] },
     size: { control: 'select', options: ['md', 'lg'] },
     disabled: { control: 'boolean' },
+    disabledReason: { control: 'text' },
   },
-  args: { children: 'Contact me', variant: 'primary', size: 'md', disabled: false },
+  args: { children: 'Contact me', variant: 'primary', size: 'md', disabled: false, disabledReason: 'This action is not available right now.' },
   parameters: {
-    controls: { include: ['variant', 'size', 'disabled'] },
+    controls: { include: ['variant', 'size', 'disabled', 'disabledReason'] },
   },
 } satisfies Meta<typeof Button>;
 
