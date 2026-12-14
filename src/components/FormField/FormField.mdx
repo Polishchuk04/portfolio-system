@@ -1,0 +1,87 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+
+import * as FormFieldStories from './FormField.stories';
+
+<Meta of={FormFieldStories} />
+
+# FormField
+
+A single-line text input with a visible label above it and an optional message below. It renders a real `<label>` and `<input>`, so clicking the label focuses the field and screen readers announce both.
+
+## Props
+
+- `label`: required. The text above the field.
+- `error`: `false` (default). Marks the value as invalid.
+- `errorText`: message under an invalid field. Default: "Check this field." Always pass a specific message that says how to fix the value.
+- `disabled`: `false` (default). The field cannot be edited or focused.
+- `disabledReason`: text under a disabled field. Default: "This field is not available right now." Always pass a specific reason.
+- `placeholder`: example of the expected value, shown while the field is empty. None by default.
+- `defaultValue` or `value` with `onChange`: the content of the field. The "value" control in the Controls panel sets the starting content.
+- `type`: `'text'` by default.
+- Other attributes of `<input>` (`name`, `required`, `autoComplete`, `onBlur` and so on) are passed through. `className` is not accepted.
+
+## Variants
+
+One variant. The width follows the container.
+
+## Contrast
+
+- **Label** against the page: `ink` on `canvas`, 15.2:1.
+- **Value**: `ink` on `surface`, 13.9:1.
+- **Placeholder**: `ink-muted` on `surface`, 5.39:1.
+- **Default border** against the page: `ink-muted`, 5.9:1.
+- **Focus outline** against the page: `accent`, 10.46:1.
+- **Error message and border** against the page: `danger` on `canvas`, 4.98:1.
+- **Disabled value**: `ink-muted` on `surface`, 5.39:1.
+- **Explanation under disabled**: `ink-muted` on `canvas`, 5.9:1.
+
+## States
+
+- **Default**: `surface` fill, `ink-muted` border.
+- **Hover**: the border turns `ink`.
+- **Focus**: an `accent` outline around the field. Click the field or press Tab to see it.
+- **Filled**: the value is shown in `ink`. Type in the field or use the "value" control.
+- **Error**: `danger` border, an icon and the message in `danger` under the field. The input gets `aria-invalid` and is linked to the message with `aria-describedby`. The border stays `danger` on hover.
+- **Disabled**: dashed `ink-muted` border, value in `ink-muted`, native `disabled` attribute, so the field leaves the Tab order. The explanation under it is linked with `aria-describedby`. A disabled field shows no error.
+
+## Tokens
+
+- Colors: `ink`, `ink-muted`, `surface`, `accent`, `danger`.
+- Text: `text-body` for the label and value, `text-caption` for the error message and the explanation, `font-sans`.
+- Radius: `rounded-control`.
+- Spacing steps: `2`, `4`; field height step `12`.
+
+## When to use
+
+- For a short, single-line answer: name, email, subject.
+
+## When not to use
+
+- For long text, such as a message: this component is a single line.
+- For a choice from a list, use a select, radio buttons or checkboxes.
+- Don't replace the label with a placeholder. The placeholder disappears when the user types.
+
+## Use in code
+
+```tsx
+import { FormField } from '@/components/FormField/FormField';
+
+<FormField label="Name" name="name" autoComplete="name" />
+<FormField label="Email" placeholder="name@example.com" />
+<FormField label="Email" disabled disabledReason="Email cannot be changed here." />
+<FormField
+  label="Email"
+  name="email"
+  type="email"
+  error={!isValid}
+  errorText="Enter an email address, for example name@example.com."
+/>
+```
+
+A server component can render it. `onChange` and other handlers need a client component.
+
+## Playground
+
+<Canvas of={FormFieldStories.Playground} />
+
+<Controls of={FormFieldStories.Playground} />
