@@ -1,0 +1,143 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useId, useRef, useState, type FocusEvent } from "react";
+
+import { Button } from "@/components/Button/Button";
+
+const items = [
+  { id: "work", label: "Work", href: "/#work" },
+  { id: "about", label: "About", href: "/#about" },
+  { id: "contact", label: "Contact", href: "/#contact" },
+] as const;
+
+type NavigationProps = {
+  /** Menu item for the current page or section. None by default. */
+  active?: (typeof items)[number]["id"];
+  /** Address of the CV file behind "Download CV". */
+  cvHref?: string;
+};
+
+const iconProps = {
+  "aria-hidden": true,
+  viewBox: "0 0 16 16",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.5,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+  className: "size-4 shrink-0",
+} as const;
+
+const downloadIcon = (
+  // The arrow grows on hover and keyboard focus of the nearest `group`.
+  <svg
+    {...iconProps}
+    className={`${iconProps.className} transition-transform group-hover:scale-125 group-focus-within:scale-125 motion-reduce:transition-none`}
+  >
+    <path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 14h10" />
+  </svg>
+);
+
+// Short press feedback, mainly for touch screens, where there is no hover.
+const pressed = "active:opacity-60";
+
+const focusRing =
+  "rounded-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+
+/**
+ * Site header: the name, the main menu and the CV download. On narrow screens
+ * the menu collapses behind a button and opens over the page.
+ */
+export function Navigation({ active, cvHref = "/cv.pdf" }: NavigationProps) {
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      toggleRef.current?.focus();
+    }
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
+  // Tabbing out of the header closes the menu, so it never covers the focused element.
+  function onBlur(event: FocusEvent<HTMLElement>) {
+    if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+  }
+
+  return (
+    <header onBlur={onBlur} className="relative flex items-center justify-between gap-4 py-4 font-sans">
+      <Link href="/" className={`text-brand text-accent ${pressed} ${focusRing}`}>
+        Vladyslava Polishchuk
+      </Link>
+
+      <span className={`md:hidden ${pressed}`}>
+        <Button
+          ref={toggleRef}
+          variant="secondary"
+          aria-label="Menu"
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={() => setOpen((value) => !value)}
+        >
+          <svg {...iconProps}>
+            <path d="M2 4h12M2 8h12M2 12h12" />
+          </svg>
+        </Button>
+      </span>
+
+      <div
+        id={panelId}
+        className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full z-10 flex-col items-start gap-4 rounded-card border border-line bg-canvas p-4 md:static md:flex md:flex-row md:items-center md:gap-8 md:border-0 md:p-0`}
+      >
+        <nav aria-label="Main">
+          <ul className="flex flex-col items-start gap-2 md:flex-row md:items-center md:gap-4">
+            {items.map((item) => {
+              const current = item.id === active;
+
+              return (
+                <li key={item.id}>
+                  <Link
+                    href={item.href}
+                    aria-current={current ? "page" : undefined}
+                    onClick={() => setOpen(false)}
+                    className={`inline-flex min-h-12 items-center px-3 text-body text-accent decoration-1 underline-offset-8 hover:underline ${pressed} ${focusRing} ${current ? "font-semibold underline" : ""}`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        {/* Narrow menu: a plain row under a divider. Wide header: the secondary Button. */}
+        <div className="mx-3 self-stretch border-t border-line pt-2 md:hidden">
+          <a
+            href={cvHref}
+            download
+            onClick={() => setOpen(false)}
+            className={`group flex min-h-12 items-center justify-between gap-4 text-body text-accent decoration-1 underline-offset-8 hover:underline ${pressed} ${focusRing}`}
+          >
+            Download CV
+            {downloadIcon}
+          </a>
+        </div>
+
+        <span className={`group hidden md:inline-flex ${pressed}`}>
+          <Button href={cvHref} variant="secondary" download>
+            Download CV
+            {downloadIcon}
+          </Button>
+        </span>
+      </div>
+    </header>
+  );
+}

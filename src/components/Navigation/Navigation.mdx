@@ -1,0 +1,91 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+
+import * as NavigationStories from './Navigation.stories';
+
+<Meta of={NavigationStories} />
+
+# Navigation
+
+The site header: the name, linking to the home page, then the Work, About and Contact links and the "Download CV" button with a download icon. On narrow screens the menu collapses behind a hamburger button.
+
+## Props
+
+- `active`: `'work'`, `'about'` or `'contact'`. Marks the menu item for the current page or section. None by default.
+- `cvHref`: address of the CV file. Default: `'/cv.pdf'`, so put the file in `public`.
+
+`className` is not accepted. The menu items and their addresses (`/#work`, `/#about`, `/#contact`) are fixed inside the component.
+
+## Variants
+
+One component with two layouts, switched by screen width at the Tailwind `md` breakpoint:
+
+- **Wide**: name on the left, links and the "Download CV" secondary Button on the right.
+- **Narrow**: name on the left, hamburger button on the right. The open menu is a panel over the page. In it, "Download CV" is not a button but a row under a thin `line` divider: the label on the left, the icon on the right, a thin underline on hover.
+
+Use the Viewport button in the toolbar to see the narrow layout.
+
+## Contrast
+
+- **Name and menu items**: `accent` on `canvas`, 10.46:1.
+- **Focus outline** against the page: `accent`, 10.46:1.
+- **"Download CV" row in the narrow menu**: `accent` on `canvas`, 10.46:1.
+- **"Download CV" on wide screens and the hamburger button**: see Button, secondary variant.
+
+## States
+
+Menu items:
+
+- **Default**: `accent` label, no underline.
+- **Hover**: a thin underline in `accent`, with no fill. Only on devices that can hover (`@media (hover: hover)`, built into the Tailwind `hover:` variant), so it does not stick after a tap.
+- **Pressed** (`:active`): the item fades briefly while pressed. The name, the hamburger button and "Download CV" do the same.
+- **Focus** (keyboard): an `accent` outline around the item. Press Tab in the preview to see it.
+- **Active**: the same thin underline, always visible, and a semibold label, so it differs from hover by weight. Shown on every device. No fill. It is also marked with `aria-current="page"`.
+
+Hamburger button (named "Menu" for screen readers):
+
+- **Closed**: `aria-expanded="false"`.
+- **Open**: `aria-expanded="true"`. The panel covers the content and does not move it.
+
+## Icons and arrows
+
+- Menu items have no arrows.
+- The download icon sits to the right of "Download CV". It is decorative: the label already says what happens. It grows slightly on hover (devices with a pointer) and on keyboard focus, on wide and narrow screens. With reduced motion turned on, it changes size without animation.
+- The ↗ arrow is only for a link that leaves the site, where the visitor benefits from knowing it in advance. All current items are internal, so none has it.
+
+## Accessibility
+
+Everything works with the keyboard. The hamburger button opens the panel with Enter or Space. Escape closes it and returns focus to the button. The panel also closes after choosing an item and when focus moves out of the header.
+
+## Tokens
+
+- Colors: `accent`, `canvas`, `line` (panel frame and divider); `surface` only on button hover, from Button.
+- Text: `text-brand` for the name, `text-body` for the links, `font-sans`.
+- Radius: `rounded-control`, `rounded-card`.
+- Spacing steps: `2`, `3`, `4`, `8`; minimum height step `12`; icon size step `4`.
+
+Side padding belongs to the page: wrap the header in an element with the `layout-gutter` padding.
+
+## When to use
+
+- Once per page, at the top.
+
+## When not to use
+
+- For links inside page content or a footer.
+- For switching tabs or filtering on one page.
+
+## Use in code
+
+```tsx
+import { Navigation } from '@/components/Navigation/Navigation';
+
+<Navigation active="work" />
+```
+
+A server component can render it.
+
+## Playground
+
+<Canvas of={NavigationStories.Playground} />
+
+<Controls of={NavigationStories.Playground} />
