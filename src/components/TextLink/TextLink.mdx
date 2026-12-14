@@ -1,0 +1,61 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+
+import * as TextLinkStories from './TextLink.stories';
+
+<Meta of={TextLinkStories} />
+
+# TextLink
+
+A standalone text link with an up-right arrow, for a quieter action next to a Button or a section heading. The arrow follows the approved mockup, also for links within the site.
+
+## Props
+
+- `href`: where the link leads. Without it the link is disabled.
+- `size`: `'body'` (default) or `'caption'`.
+- `disabled`: `false` (default). Also applies when there is no `href`.
+- `disabledReason`: hint shown in a Tooltip on hover, focus and tap. Default: "Coming soon".
+- `children`: the label. The arrow is added by the component and hidden from screen readers.
+
+## States
+
+- **Default**: `accent`, no underline.
+- **Hover**: thin underline.
+- **Pressed**: fades briefly.
+- **Focus** (keyboard): an `accent` outline.
+- **Disabled**: `ink-muted`, "not allowed" cursor, Tooltip with the reason; focusable, announced as a disabled link.
+
+## Contrast
+
+- `accent` on `canvas`, 10.46:1.
+- Disabled: `ink-muted` on `canvas`, 5.9:1.
+
+## Tokens
+
+- Colors: `accent`, `ink-muted`.
+- Text: `text-body`, `text-caption`, `font-sans`; the disabled hint comes from `Tooltip`.
+- Radius: `rounded-control`.
+- Spacing step `2`; minimum height step `12`.
+
+## When to use
+
+- "Get in touch", "View all projects".
+
+## When not to use
+
+- For the main action: use Button.
+- For a link inside running text.
+
+## Use in code
+
+```tsx
+import { TextLink } from '@/components/TextLink/TextLink';
+
+<TextLink href="/#work">Explore</TextLink>
+<TextLink disabled size="caption">View all projects</TextLink>
+```
+
+## Playground
+
+<Canvas of={TextLinkStories.Playground} />
+
+<Controls of={TextLinkStories.Playground} />

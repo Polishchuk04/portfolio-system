@@ -18,6 +18,10 @@
 
   /* Текст: розмір, висота рядка, насиченість, трекінг */
   --text-*: initial;
+  --text-tooltip: 13px;
+  --text-tooltip--line-height: 1.4;
+  --text-tooltip--font-weight: 400;
+
   --text-caption: 15px;
   --text-caption--line-height: 1.4;
   --text-caption--font-weight: 400;

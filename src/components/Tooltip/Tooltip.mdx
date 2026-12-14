@@ -1,0 +1,61 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+
+import * as TooltipStories from './Tooltip.stories';
+
+<Meta of={TooltipStories} />
+
+# Tooltip
+
+A small hint for a control, used to explain why it is unavailable. It floats over the page, so nothing moves.
+
+## Props
+
+- `id`: id of the hint; put it in `aria-describedby` of the control.
+- `text`: the hint.
+- `position`: `'fixed'` (default) or `'cursor'`.
+- `fill`: `false` (default). Stretches to the container width.
+- `children`: one focusable control.
+
+## Positioning
+
+- **fixed** (default): under the control, centered, with the triangle. Used by the disabled Button, Navigation and TextLink.
+- **cursor**: for large areas, such as a disabled WorkCard. With a mouse, the hint appears next to the pointer after it rests for about 400 ms, without a triangle. Moving hides it until the next stop; scrolling hides it too. It sits right of and below the cursor and flips to the other side near a screen edge. With the keyboard or touch it behaves like `fixed`: under the control, and the page scrolls just enough to show it.
+
+## States
+
+- **Hidden**: by default.
+- **Shown**: on mouse hover (after a 400 ms rest in `cursor` mode), keyboard focus or tap, with a short fade (none with reduced motion).
+- **Dismissed**: Escape, moving away or tapping elsewhere.
+
+## Contrast
+
+`canvas` on `ink-muted`, 5.9:1.
+
+## Tokens
+
+`ink-muted`, `canvas`, `text-tooltip`, `font-sans`, `rounded-control`, spacing steps `2`, `3`.
+
+In `fixed` position a small triangle, centered under the control, points at it with its tip 8px away.
+
+## When to use
+
+- A short explanation for a control that is not available yet.
+
+## When not to use
+
+- For information everyone needs: write it on the page.
+- For links, buttons or long text inside the hint.
+
+## Use in code
+
+```tsx
+<Tooltip id={id} text="Coming soon">
+  <span role="link" aria-disabled="true" aria-describedby={id} tabIndex={0}>About</span>
+</Tooltip>
+```
+
+## Playground
+
+<Canvas of={TooltipStories.Playground} />
+
+<Controls of={TooltipStories.Playground} />
