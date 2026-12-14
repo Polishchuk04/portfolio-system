@@ -19,7 +19,7 @@ Storybook показує токени й компоненти дизайн-си�
 Цей розділ описує токени саме цього проєкту. Якщо назви тут не збігаються з `@theme`, правдою вважай `@theme` і скажи студенту, що розділ треба оновити.
 
 - Кольори за ролями: `canvas` (фон сторінки), `surface` (картки й поля), `line` (лише декоративні лінії й рамки карток), `accent` (акцент), `ink` (основний текст), `ink-muted` (другорядний текст і межі полів), `danger` (помилка). Класи: `bg-canvas`, `bg-surface`, `border-line`, `bg-accent`, `text-accent`, `text-ink`, `text-ink-muted`, `border-ink-muted`, `text-danger`, `border-danger`.
-- Межа поля форми й кнопки без заливки: `ink-muted` (контраст не менше 3:1), не `line`.
+- Межа поля форми: `ink-muted` (контраст не менше 3:1), не `line`. Другорядна кнопка: текст і межа `accent`, без заливки (рішення за макетом).
 - Розміри тексту: `text-caption`, `text-body`, `text-card-title` (назва картки), `text-brand` (ім'я-логотип у шапці), `text-lead` (вступний абзац), `text-heading` (заголовок), `text-display` (головний заголовок). Висота рядка, насиченість і трекінг задані парами в `@theme` (`--text-*--line-height`, `--text-*--font-weight`, `--text-*--letter-spacing`).
 - Радіуси: `rounded-control` (кнопки, поля), `rounded-card` (картки).
 - Пропорції картинок: `aspect-cover` (обкладинка картки), `aspect-portrait` (портрет).

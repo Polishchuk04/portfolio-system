@@ -1,0 +1,85 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+
+import * as ButtonStories from './Button.stories';
+
+<Meta of={ButtonStories} />
+
+# Button
+
+A control for actions, or for navigation when it gets an `href`. It renders a real `<button>` or a real link, so keyboard and screen reader behaviour stays native.
+
+## Props
+
+- `variant`: `'primary'` (default) or `'secondary'`.
+- `size`: `'md'` (default) or `'lg'`.
+- `disabled`: `false` (default). Blocks the action and keeps the control focusable.
+- `disabledReason`: text shown under a disabled control. Default: "This action is not available right now." Always pass a specific reason.
+- `href`: when set, the component is a Next.js link; without it, a button.
+- `children`: the label.
+- Other attributes of `<button>` or `Link` (`onClick`, `type`, `target`, `aria-label` and so on) are passed through. `type` defaults to `'button'`; use `type="submit"` in forms. `className` is not accepted.
+
+## Variants
+
+- **Primary**: filled with `accent`, label in `canvas`. One per screen or section.
+- **Secondary**: no fill, `accent` border and `accent` label.
+
+Design decision: the secondary button is burgundy (`accent`) in both text and border, as in the mockup. The `ink-muted` border rule applies to form fields, not to this button.
+
+## Contrast
+
+- **Default, label**: primary `canvas` on `accent`, 10.46:1; secondary `accent` on `canvas`, 10.46:1 (on `surface` 9.57:1).
+- **Default, border against the page**: primary `accent`, 10.46:1; secondary `accent`, 10.46:1.
+- **Hover, label**: primary `canvas` on darkened `accent`, 12.81:1; secondary `accent` on `surface`, 9.57:1.
+- **Focus outline against the page**: primary `accent`, 10.46:1; secondary `accent`, 10.46:1.
+- **Disabled, label**: primary `ink-muted` on `surface`, 5.39:1; secondary the same.
+- **Explanation under disabled**: primary `ink-muted` on `canvas`, 5.9:1; secondary the same.
+
+## Sizes
+
+- **md**: the standard height for main buttons.
+- **lg**: larger padding, for prominent places such as a hero.
+
+## States
+
+- **Default**: as described in Variants.
+- **Hover**: primary darkens `accent` by 20% (`accent-darkened` utility in `globals.css`, not a separate color token), with a smooth color transition; secondary gets a `surface` fill.
+- **Focus** (keyboard): an `accent` outline around the control. Press Tab in the preview to see it.
+- **Disabled**: `surface` fill, dashed `ink-muted` border, label in `ink-muted`, explanation below. The control uses `aria-disabled`, not the `disabled` attribute, so it stays in the Tab order and the explanation is announced through `aria-describedby`. Clicks, Enter, Space and form submission are blocked. A disabled link has no `href`, so it cannot be opened in a new tab either.
+
+## Tokens
+
+- Colors: `accent`, `canvas`, `ink-muted`, `surface`.
+- Text: `text-body` for the label, `text-caption` for the explanation, `font-sans`.
+- Radius: `rounded-control`.
+- Spacing steps: `2`, `4`, `8`; minimum height step `12`.
+
+## When to use
+
+- A button for actions: send, open, save.
+- A link (`href`) when the user goes to another page or address.
+
+## When not to use
+
+- For a link inside running text, use a normal text link.
+- Don't disable a button without saying why. If the action never applies, don't show it.
+- Don't put two primary buttons side by side.
+
+## Use in code
+
+```tsx
+import { Button } from '@/components/Button/Button';
+
+<Button onClick={send}>Send message</Button>
+<Button href="/projects" variant="secondary" size="lg">View projects</Button>
+<Button type="submit" disabled={!isValid} disabledReason="Fill in your email to send.">
+  Send
+</Button>
+```
+
+A server component can render the link form. `onClick` needs a client component.
+
+## Playground
+
+<Canvas of={ButtonStories.Playground} />
+
+<Controls of={ButtonStories.Playground} />

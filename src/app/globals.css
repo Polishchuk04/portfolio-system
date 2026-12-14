@@ -81,6 +81,12 @@
   }
 }
 
+/* Hover основної кнопки: accent, затемнений на 20%. Похідний від токена, не окремий колір. */
+@utility accent-darkened {
+  background-color: color-mix(in srgb, var(--color-accent) 80%, black);
+  border-color: color-mix(in srgb, var(--color-accent) 80%, black);
+}
+
 @layer base {
   body {
     @apply bg-canvas text-body text-ink;
