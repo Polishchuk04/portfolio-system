@@ -1,0 +1,67 @@
+import { ColorPalette, Meta, Unstyled } from '@storybook/addon-docs/blocks';
+
+import { Color, SpacingStep, TextStyle, TokenLabel } from './TokenValues';
+
+<Meta title="Foundations/Tokens" />
+
+# Tokens
+
+All samples take their values from the `@theme` variables in `globals.css`.
+
+## Colors
+
+<ColorPalette>
+  <Color name="accent" subtitle="Accent" />
+  <Color name="canvas" subtitle="Page background" />
+  <Color name="surface" subtitle="Cards and fields" />
+  <Color name="ink" subtitle="Primary text" />
+  <Color name="ink-muted" subtitle="Secondary text, field borders" />
+  <Color name="line" subtitle="Decorative lines only" />
+  <Color name="danger" subtitle="Error" />
+</ColorPalette>
+
+## Type scale
+
+Inter (`font-sans`) for text, Playfair Display (`font-serif`) for `text-heading` and `text-display`. On narrow screens some values change, and the labels follow.
+
+<Unstyled>
+  <div className="flex flex-col gap-6 font-sans text-ink">
+    <TextStyle name="text-caption" className="text-caption" />
+    <TextStyle name="text-body" className="text-body" />
+    <TextStyle name="text-card-title" className="text-card-title" />
+    <TextStyle name="text-brand" className="text-brand" />
+    <TextStyle name="text-lead" className="text-lead" />
+    <TextStyle name="text-heading" className="font-serif text-heading" />
+    <TextStyle name="text-display" className="font-serif text-display" />
+  </div>
+</Unstyled>
+
+## Radii
+
+<Unstyled>
+  <div className="grid grid-cols-2 gap-4 font-sans text-caption text-ink">
+    <div className="rounded-control border border-line bg-surface p-8"><TokenLabel name="rounded-control" variable="--radius-control" /></div>
+    <div className="rounded-card border border-line bg-surface p-8"><TokenLabel name="rounded-card" variable="--radius-card" /></div>
+  </div>
+</Unstyled>
+
+## Aspect ratios
+
+<Unstyled>
+  <div className="grid grid-cols-2 items-start gap-4 font-sans text-caption text-ink">
+    <div className="aspect-cover border border-line bg-surface p-2"><TokenLabel name="aspect-cover" variable="--aspect-cover" /></div>
+    <div className="aspect-portrait border border-line bg-surface p-2"><TokenLabel name="aspect-portrait" variable="--aspect-portrait" /></div>
+  </div>
+</Unstyled>
+
+## Spacing
+
+<Unstyled>
+  <div className="flex items-end gap-6 font-sans text-caption text-ink">
+    <SpacingStep step={2} className="size-2" />
+    <SpacingStep step={3} className="size-3" />
+    <SpacingStep step={4} className="size-4" />
+    <SpacingStep step={6} className="size-6" />
+    <SpacingStep step={8} className="size-8" />
+  </div>
+</Unstyled>
