@@ -1,1 +1,88 @@
 @import "tailwindcss";
+
+/*
+ * Дизайн-токени. Джерело: docs/design-tokens-draft.md, «Остаточний набір».
+ * static: усі змінні потрапляють у CSS, навіть якщо ще не використані.
+ * Відступи не оголошуються: стандартні кроки 2, 3, 4, 6, 8 = 8, 12, 16, 24, 32px.
+ */
+@theme static {
+  /* Кольори за ролями */
+  --color-*: initial;
+  --color-accent: #800e13;
+  --color-canvas: #fefefe;
+  --color-ink: #252525;
+  --color-ink-muted: #6b625d;
+  --color-line: #ddd2cb; /* лише декоративні лінії */
+  --color-surface: #f7f3f1;
+  --color-danger: #b45309;
+
+  /* Текст: розмір, висота рядка, насиченість, трекінг */
+  --text-*: initial;
+  --text-caption: 15px;
+  --text-caption--line-height: 1.4;
+  --text-caption--font-weight: 400;
+
+  --text-body: 16px;
+  --text-body--line-height: 1.5;
+  --text-body--font-weight: 400;
+
+  --text-card-title: 18px;
+  --text-card-title--line-height: 1.5;
+  --text-card-title--font-weight: 400;
+
+  --text-brand: 20px;
+  --text-brand--line-height: 1.5;
+  --text-brand--font-weight: 600;
+  --text-brand--letter-spacing: -0.01em;
+
+  --text-lead: 22px;
+  --text-lead--line-height: 1.55;
+  --text-lead--font-weight: 400;
+
+  --text-heading: 28px; /* разом із font-serif */
+  --text-heading--line-height: 1.2;
+  --text-heading--font-weight: 600;
+  --text-heading--letter-spacing: -0.02em;
+
+  --text-display: 68px; /* разом із font-serif */
+  --text-display--line-height: 1.15;
+  --text-display--font-weight: 700;
+  --text-display--letter-spacing: -0.035em;
+
+  /* Радіуси */
+  --radius-*: initial;
+  --radius-control: 6px;
+  --radius-card: 12px;
+
+  /* Пропорції зображень (стандартні не скидаються) */
+  --aspect-cover: 1230 / 411;
+  --aspect-portrait: 17 / 20;
+
+  /* Layout: лише на рівні сторінки, не в компонентах */
+  --spacing-layout-gutter: 80px;
+  --spacing-layout-hero-gap: 80px;
+  --spacing-layout-hero-top: 48px;
+  --spacing-layout-hero-bottom: 64px;
+  --spacing-layout-header-height: 84px;
+  --container-layout: 1440px;
+}
+
+/* inline: значення посилаються на змінні next/font з fonts.ts */
+@theme static inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair-display), ui-serif, Georgia, serif;
+}
+
+/* Адаптивні значення для вузьких екранів */
+@media (max-width: 1000px) {
+  :root {
+    --text-display: 40px;
+    --spacing-layout-gutter: 24px;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-canvas text-body text-ink;
+  }
+}

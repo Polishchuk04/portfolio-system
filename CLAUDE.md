@@ -16,7 +16,17 @@
 
 ## Токени
 
-Заповнимо далі.
+Оголошені в `src/app/globals.css` (`@theme`), значення й ролі: `docs/design-tokens-draft.md`, «Остаточний набір».
+
+- Кольори: `accent`, `canvas`, `ink`, `ink-muted`, `line` (лише декоративні лінії), `surface`, `danger`.
+- Текст: `text-caption`, `text-body`, `text-card-title`, `text-brand`, `text-lead`, `text-heading`, `text-display`.
+- Шрифти (`src/app/fonts.ts`): `font-sans` (Inter), `font-serif` (Playfair Display, для `text-heading` і `text-display`).
+- Радіуси: `rounded-control`, `rounded-card`.
+- Пропорції: `aspect-cover`, `aspect-portrait`.
+- Layout, лише на рівні сторінки, не в компонентах: `layout-gutter`, `layout-hero-gap`, `layout-hero-top`, `layout-hero-bottom`, `layout-header-height`, `max-w-layout`.
+- Відступи: стандартні кроки Tailwind `2`, `3`, `4`, `6`, `8` (8, 12, 16, 24, 32px). Висота основних кнопок: `h-12`.
+- Стандартні кольори, розміри тексту й радіуси Tailwind скинуті.
+- На ≤1000px: `text-display` 40px, `layout-gutter` 24px.
 
 ## Компоненти
 
