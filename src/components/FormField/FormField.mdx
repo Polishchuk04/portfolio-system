@@ -30,16 +30,19 @@ One variant. The width follows the container.
 - **Value**: `ink` on `surface`, 13.9:1.
 - **Placeholder**: `ink-muted` on `surface`, 5.39:1.
 - **Default border** against the page: `ink-muted`, 5.9:1.
-- **Focus outline** against the page: `accent`, 10.46:1.
+- **Hover border**: `accent` on `canvas`, 10.46:1; against the field fill `surface`, 9.57:1.
+- **Focus frame** against the page: `accent`, 10.46:1; against the field fill `surface`, 9.57:1. The soft glow is decoration and is not counted as the indicator.
 - **Error message and border** against the page: `danger` on `canvas`, 4.98:1.
+- **Disabled border** against the page: `ink-muted`, 5.9:1.
 - **Disabled value**: `ink-muted` on `surface`, 5.39:1.
 - **Explanation under disabled**: `ink-muted` on `canvas`, 5.9:1.
 
 ## States
 
 - **Default**: `surface` fill, `ink-muted` border.
-- **Hover**: the border turns `ink`.
-- **Focus**: an `accent` outline around the field. Click the field or press Tab to see it.
+- **Hover**: the border turns `accent`, as in `Button`. A disabled or invalid field does not change.
+- **Focus**: a single thick `accent` frame on the edge of the field with a soft `accent` glow around it (`accent-glow` utility in `globals.css`). The field does not change size. On an invalid field the frame replaces the `danger` border; the message stays. Click the field or press Tab to see it.
+- **Focus on an invalid field** keeps the error message and icon, so the error does not rely on the border color.
 - **Filled**: the value is shown in `ink`. Type in the field or use the "value" control.
 - **Error**: `danger` border, an icon and the message in `danger` under the field. The input gets `aria-invalid` and is linked to the message with `aria-describedby`. The border stays `danger` on hover.
 - **Disabled**: dashed `ink-muted` border, value in `ink-muted`, native `disabled` attribute, so the field leaves the Tab order. The explanation under it is linked with `aria-describedby`. A disabled field shows no error.

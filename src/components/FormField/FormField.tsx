@@ -12,10 +12,10 @@ export type FormFieldProps = Omit<ComponentProps<"input">, "className" | "childr
 };
 
 const base =
-  "h-12 w-full rounded-control border bg-surface px-4 font-sans text-body placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "h-12 w-full rounded-control border bg-surface px-4 font-sans text-body placeholder:text-ink-muted focus-visible:border-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent focus-visible:accent-glow";
 
 const states = {
-  default: "border-ink-muted text-ink outline-accent hover:border-ink",
+  default: "border-ink-muted text-ink outline-accent hover:border-accent",
   error: "border-danger text-ink outline-accent",
   disabled: "cursor-not-allowed border-dashed border-ink-muted text-ink-muted",
 };

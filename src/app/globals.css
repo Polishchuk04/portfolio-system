@@ -87,6 +87,11 @@
   border-color: color-mix(in srgb, var(--color-accent) 80%, black);
 }
 
+/* Focus полів форм: мʼяка підсвітка кольором accent. Похідна від токена, не окремий колір. */
+@utility accent-glow {
+  box-shadow: 0 0 8px 2px color-mix(in srgb, var(--color-accent) 22%, transparent);
+}
+
 @layer base {
   body {
     @apply bg-canvas text-body text-ink;
