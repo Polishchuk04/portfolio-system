@@ -129,7 +129,7 @@ export function Navigation({ active, cvHref = "/cv.pdf", unavailable = [] }: Nav
                     href={item.href}
                     aria-current={current ? "page" : undefined}
                     onClick={() => setOpen(false)}
-                    className={`inline-flex min-h-12 items-center px-3 text-body text-accent decoration-1 underline-offset-8 hover:underline ${pressed} ${focusRing} ${current ? "font-semibold underline" : ""}`}
+                    className={`inline-flex min-h-12 items-center px-3 text-body text-accent decoration-1 underline-offset-8 hover:underline ${pressed} ${focusRing} ${current ? "underline" : ""}`}
                   >
                     {item.label}
                   </Link>

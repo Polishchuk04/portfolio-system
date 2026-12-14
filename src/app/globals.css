@@ -69,6 +69,9 @@
   --spacing-layout-hero-bottom: 64px;
   --spacing-layout-header-height: 84px;
   --container-layout: 1440px;
+  /* rem, як у стандартних max-w-2xl і max-w-sm, які вони замінили: 672px і 384px */
+  --container-lead: 42rem;
+  --container-portrait: 24rem;
 }
 
 /* inline: значення посилаються на змінні next/font з fonts.ts */

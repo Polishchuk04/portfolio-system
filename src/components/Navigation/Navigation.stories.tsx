@@ -12,10 +12,14 @@ const meta = {
       options: ['none', 'work', 'about', 'contact'],
       mapping: { none: undefined, work: 'work', about: 'about', contact: 'contact' },
     },
-    unavailable: { control: 'check', options: ['work', 'about', 'contact'] },
-    cvAvailable: { control: 'boolean' },
+    unavailable: {
+      control: 'check',
+      options: ['work', 'about', 'contact'],
+      description: 'Checked items are unavailable. The site now has About and Contact checked.',
+    },
+    cvAvailable: { control: 'boolean', description: 'Off: there is no CV file yet, as on the site now.' },
   },
-  args: { active: 'work', unavailable: [], cvAvailable: true },
+  args: { active: 'work', unavailable: ['about', 'contact'], cvAvailable: false },
   parameters: {
     controls: { include: ['active', 'unavailable', 'cvAvailable'] },
   },

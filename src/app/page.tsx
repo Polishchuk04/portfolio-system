@@ -46,7 +46,7 @@ export default function Home() {
             <h1 className="text-balance font-serif text-display text-accent">
               Making feature-rich digital products easier to navigate
             </h1>
-            <p className="mt-8 max-w-2xl text-lead text-ink">
+            <p className="mt-8 max-w-lead text-lead text-ink">
               I help product teams create intuitive interfaces, simplify user journeys and bring
               ideas to life through interactive prototypes.
             </p>
@@ -60,7 +60,7 @@ export default function Home() {
             alt="Portrait of Vladyslava Polishchuk"
             sizes="(max-width: 1024px) 100vw, 33vw"
             loading="eager"
-            className="aspect-portrait h-auto w-full max-w-sm shrink-0 rounded-card object-cover lg:w-1/4"
+            className="aspect-portrait h-auto w-full max-w-portrait shrink-0 rounded-card object-cover lg:w-1/4"
           />
         </section>
 

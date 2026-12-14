@@ -36,14 +36,17 @@ const meta = {
   argTypes: {
     position: { control: 'select', options: ['fixed', 'cursor'] },
     text: { control: 'text' },
+    inset: { control: 'boolean' },
+    fill: { control: 'boolean' },
   },
-  args: { id: 'tooltip-demo', text: 'Coming soon', position: 'fixed', children: smallControl },
-  parameters: { controls: { include: ['position', 'text'] } },
+  args: { id: 'tooltip-demo', text: 'Coming soon', position: 'fixed', inset: true, fill: false, children: smallControl },
+  parameters: { controls: { include: ['position', 'text', 'inset', 'fill'] } },
   // The padding keeps the centered hint inside the preview.
   render: ({ position, ...args }) => (
     <div className="flex justify-center p-8">
-      <div className={position === 'cursor' ? 'w-full max-w-2xl' : ''}>
-        <Tooltip key={position} {...args} inset={position === 'fixed'} position={position} fill={position === 'cursor'}>
+      {/* A column stretches the large area to the full width. */}
+      <div className={position === 'cursor' || args.fill ? 'flex w-full flex-col' : ''}>
+        <Tooltip key={position} {...args} position={position}>
           {position === 'cursor' ? largeArea : smallControl}
         </Tooltip>
       </div>

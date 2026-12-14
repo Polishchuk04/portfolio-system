@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import { Button } from './Button';
+import { Button, type ButtonProps } from './Button';
 
 const meta = {
   title: 'Components/Button',
@@ -10,12 +10,17 @@ const meta = {
     size: { control: 'select', options: ['md', 'lg'] },
     disabled: { control: 'boolean' },
     disabledReason: { control: 'text' },
+    asLink: { control: 'boolean', description: 'Story only: passes `href`, so the Button renders as a link.' },
   },
-  args: { children: 'Contact me', variant: 'primary', size: 'md', disabled: false, disabledReason: 'This action is not available right now.' },
+  args: { children: 'Contact me', variant: 'primary', size: 'md', disabled: false, disabledReason: 'This action is not available right now.', asLink: false },
   parameters: {
-    controls: { include: ['variant', 'size', 'disabled', 'disabledReason'] },
+    controls: { include: ['variant', 'size', 'disabled', 'disabledReason', 'asLink'] },
   },
-} satisfies Meta<typeof Button>;
+  render: ({ asLink, ...args }) => {
+    const props = args as ButtonProps;
+    return asLink ? <Button {...(props as Extract<ButtonProps, { href: unknown }>)} href="#contact" /> : <Button {...props} />;
+  },
+} satisfies Meta<ButtonProps & { asLink: boolean }>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
