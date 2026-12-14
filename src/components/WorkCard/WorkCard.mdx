@@ -1,0 +1,80 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+
+import * as WorkCardStories from './WorkCard.stories';
+
+<Meta of={WorkCardStories} />
+
+# WorkCard
+
+A preview of one project: cover, name and short description. The whole card is a single link, so there is one Tab stop and one large click target.
+
+## Props
+
+All four are required.
+
+- `href`: where the card leads.
+- `cover`: an imported image from `src/assets`. It is cropped to `aspect-cover`, so prepare covers in that ratio.
+- `title`: the project name.
+- `description`: one or two sentences about the task or the project.
+
+`className` is not accepted.
+
+## Variants
+
+One variant. The width follows the container.
+
+## Contrast
+
+- **Title**: `ink` on `canvas`, 15.2:1.
+- **Title on hover**: `accent` on `canvas`, 10.46:1.
+- **Description**: `ink-muted` on `canvas`, 5.9:1.
+- **Focus outline** against the page: `accent`, 10.46:1 (on `surface` 9.57:1).
+
+## States
+
+- **Default**: no frame, fill or shadow.
+- **Hover**: the title turns `accent`, with a smooth color transition, and a small up-right arrow appears next to it. The arrow keeps its space while hidden, so the text does not move, and the change does not rely on color alone.
+- **Focus** (keyboard): an `accent` outline around the whole card. Press Tab in the preview to see it.
+
+## Accessibility
+
+The link is named by the title and described by the description. The cover is decorative (empty `alt`), so keep anything important out of the image and in the text. The title is a level 3 heading: place cards under a level 2 section heading.
+
+## Tokens
+
+- Colors: `ink`, `ink-muted`, `accent`.
+- Text: `text-card-title` for the title, `text-caption` for the description, `font-sans`.
+- Radius: `rounded-card`.
+- Aspect ratio: `aspect-cover`.
+- Spacing steps: `2`, `3`; arrow size step `4`.
+
+## When to use
+
+- In a list of projects, such as "Selected work".
+
+## When not to use
+
+- If there is nowhere to go: the card is always a link.
+- If you need several actions in one card: don't nest links or buttons inside it.
+
+## Use in code
+
+```tsx
+import cover from '@/assets/fixitmate-cover.png';
+import { WorkCard } from '@/components/WorkCard/WorkCard';
+
+<WorkCard
+  href="#work"
+  cover={cover}
+  title="FixItMate"
+  description="A mobile app that simplifies booking home services."
+/>
+```
+
+A server component can render it.
+
+## Playground
+
+<Canvas of={WorkCardStories.Playground} />
+
+<Controls of={WorkCardStories.Playground} />
