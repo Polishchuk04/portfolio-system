@@ -142,7 +142,8 @@ export function Navigation({ active, cvHref = "/cv.pdf", unavailable = [] }: Nav
         {/* Narrow menu: a plain row under a divider. Wide header: the secondary Button. */}
         <div className="mx-3 self-stretch border-t border-line pt-2 md:hidden">
           {cvHref === null ? (
-            <Tooltip id={`${panelId}-cv-row`} text="Coming soon" inset fill>
+            // A wide row is a large object: the hint follows the resting pointer, as on a WorkCard.
+            <Tooltip id={`${panelId}-cv-row`} text="Coming soon" position="cursor" fill>
               <span
                 role="link"
                 aria-disabled="true"

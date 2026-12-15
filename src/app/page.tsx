@@ -40,7 +40,7 @@ export default function Home() {
       </div>
 
       <main>
-        <section className="flex flex-col gap-8 pt-layout-hero-top pb-layout-hero-bottom lg:flex-row lg:items-center lg:gap-layout-hero-gap">
+        <section className="flex flex-col gap-8 pt-layout-hero-top pb-layout-hero-bottom hero:flex-row hero:items-center hero:gap-layout-hero-gap">
           <div className="flex-1">
             <p className="mb-6 text-body text-ink">UI/UX Designer · Based in London</p>
             <h1 className="text-balance font-serif text-display text-accent">
@@ -58,9 +58,9 @@ export default function Home() {
           <Image
             src={portrait}
             alt="Portrait of Vladyslava Polishchuk"
-            sizes="(max-width: 1024px) 100vw, 33vw"
+            sizes="(min-width: 75rem) 33vw, (max-width: 24rem) 100vw, 24rem"
             loading="eager"
-            className="aspect-portrait h-auto w-full max-w-portrait shrink-0 rounded-card object-cover lg:w-1/4"
+            className="aspect-portrait h-auto w-full max-w-portrait shrink-0 self-center rounded-card object-cover hero:w-1/4"
           />
         </section>
 

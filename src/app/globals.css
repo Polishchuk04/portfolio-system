@@ -62,6 +62,9 @@
   --aspect-cover: 1230 / 411;
   --aspect-portrait: 17 / 20;
 
+  /* Від цієї ширини (1200px) hero стає двоколонковим; стандартні брейкпоінти не скидаються */
+  --breakpoint-hero: 75rem;
+
   /* Layout: лише на рівні сторінки, не в компонентах */
   --spacing-layout-gutter: 80px;
   --spacing-layout-hero-gap: 80px;
