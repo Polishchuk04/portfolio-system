@@ -25,6 +25,7 @@ Storybook показує токени й компоненти дизайн-си�
 - Пропорції картинок: `aspect-cover` (обкладинка картки), `aspect-portrait` (портрет).
 - Шрифти (підключаються з `fonts.ts`): `font-sans` (Inter, основний текст), `font-serif` (Playfair Display, для `text-heading` і `text-display`).
 - Розкладка, лише на рівні сторінки, не в компонентах: `layout-gutter` (бічні поля, `px-layout-gutter`), `layout-hero-gap` (проміжок у hero, `gap-layout-hero-gap`), `layout-hero-top` і `layout-hero-bottom` (відступи hero, `pt-layout-hero-top`, `pb-layout-hero-bottom`), `layout-header-height` (висота шапки, `h-layout-header-height`), `max-w-layout` (найбільша ширина сторінки), `max-w-lead` (вступний абзац), `max-w-portrait` (портрет на вузьких екранах).
+- Брейкпоінт: `hero` (`--breakpoint-hero`, 75rem = 1200px; префікс `hero:`). Від нього hero двоколонковий, вужче — вертикальний з портретом по центру. Лише для hero на рівні сторінки.
 - На вузьких екранах `text-display` і `layout-gutter` зменшуються самі (медіазапит у головному файлі стилів), окремі класи для цього не потрібні.
 - Відступи: тільки 8, 12, 16, 24, 32 px, тобто числа 2, 3, 4, 6, 8 у класах (`p-2`, `gap-4`). Висота кнопок, полів і посилань: крок 12 (`h-12`, `min-h-12`).
 

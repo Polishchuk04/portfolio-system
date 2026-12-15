@@ -79,6 +79,16 @@ Inter (`font-sans`) for text, Playfair Display (`font-serif`) for `text-heading`
 
 Step `12` is only for heights: buttons, fields and link targets.
 
+## Breakpoints
+
+From this width the home page hero has two columns; below it, the text and the portrait are stacked. Use it as the `hero:` class prefix.
+
+<Unstyled>
+  <ul className="flex flex-col gap-2 font-sans text-body text-ink">
+    <li><TokenLabel name="hero" variable="--breakpoint-hero" /></li>
+  </ul>
+</Unstyled>
+
 ## Layout
 
 Page-level only, not for components. Some values change on narrow screens.

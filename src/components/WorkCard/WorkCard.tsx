@@ -46,7 +46,10 @@ export function WorkCard({
         <span
           className={`flex items-center gap-2 text-ink ${linked ? "transition-colors group-hover:text-accent" : ""}`}
         >
-          <h3 id={titleId} className="text-card-title">
+          <h3
+            id={titleId}
+            className={`text-card-title ${linked ? "decoration-1 underline-offset-8 group-hover:underline" : ""}`}
+          >
             {title}
           </h3>
           {/* Always takes its place, so nothing moves when it appears on hover. */}
