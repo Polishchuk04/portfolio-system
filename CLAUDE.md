@@ -53,10 +53,12 @@
 | `text-caption` | 15px / 400 | описи, пояснення під полями й кнопками |
 | `text-body` | 16px / 400 | основний текст, кнопки, меню |
 | `text-card-title` | 18px / 400 | назва проєкту |
-| `text-brand` | 20px / 600 | імʼя в шапці |
+| `text-brand` | 20px / 600 | імʼя в шапці й футері |
 | `text-lead` | 22px / 400 | вступний абзац |
 | `text-heading` | 28px / 600 | заголовки секцій, з `font-serif` |
 | `text-display` | 68px (40px на ≤1000px) / 700 | головний заголовок, з `font-serif` |
+
+`text-tooltip` оголошений один раз, у `Tooltip`, але це повторюваний токен: через універсальний компонент на головній 10 підказок (меню, «Download CV», `TextLink`, картки, кнопка).
 
 Шрифти (`src/app/fonts.ts`): `font-sans` Inter, `font-serif` Playfair Display.
 
@@ -115,6 +117,7 @@
   - Не змінюй позиціонування й затримку `Tooltip` без мого погодження.
 - Недоступне на сайті (немає сторінки чи файлу): приглушене, без переходу, без постійних підписів; «Coming soon» лише в `Tooltip`.
 - «Download CV» вмикається сам, коли зʼявиться `public/cv.pdf` (перевірка під час збірки).
+- Footer (розмітка в `page.tsx`, не компонент): смуга `accent` на всю ширину, текст `canvas`, без кнопок і посилань. Заголовок — `font-serif text-heading font-normal` (насиченість 400 лише тут), імʼя — `text-brand`, решта тексту 400.
 
 ## Доступність
 
@@ -137,3 +140,9 @@
 - План сайту: `docs/site-plan.html`
 - Рішення щодо токенів: `docs/design-tokens-draft.md`
 - `docs/visual-audit.md`: історичний аудит старої версії, не інструкція
+
+## Посилання
+
+- Production website: https://portfolio-system-blue.vercel.app
+- Published Storybook: https://portfolio-system-blue.vercel.app/storybook/
+- GitHub repository: https://github.com/Polishchuk04/portfolio-system
