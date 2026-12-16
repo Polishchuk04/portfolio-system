@@ -1,0 +1,223 @@
+# Головна сторінка: затверджений опис
+
+Остаточний опис головної за рішеннями заняття 7 та уточненнями після його звірки. Якщо `docs/site-plan.html` або `docs/homepage-content-plan.md` розходяться з цим файлом, діє цей файл.
+
+Опис цільовий: код сайту й компоненти ще не приведені до нього. Зміни компонентів зібрані в розділі «Майбутні завдання».
+
+## Загальне
+
+| № | Секція | id |
+| --- | --- | --- |
+| 1 | Navigation | `nav` |
+| 2 | Hero | `hero` |
+| 3 | About me | `about` |
+| 4 | My design approach | `approach` |
+| 5 | Contact | `contact` |
+| 6 | Footer | `footer` |
+
+- Текст сторінки англійською. Тексти в цьому файлі переносяться дослівно.
+- Бокові поля: 24px на 375 і 768px, 80px на 1024, 1200 і 1440px. Ширина сторінки: `max-w-layout`.
+- Нових токенів і брейкпоінтів немає: `md` (768), `lg` (1024), `hero` (1200), поріг ≤1000px.
+- Перевірка на 375, 768, 1024, 1200 і 1440px, без горизонтального скролу.
+
+## 1. Navigation
+
+**id:** `nav`
+
+**Зміст**
+
+- `Vladyslava Polishchuk` ліворуч, веде на `#hero`
+- `About` → `#about`
+- `Contact` → `#contact`
+- `Download CV` → `/cv.pdf`; недоступне з підказкою `Coming soon`, доки немає `public/cv.pdf`, далі вмикається саме
+- Пункт `Work` прихований до повернення Selected work (тижні 5–6)
+
+**Поведінка**
+
+- **375px:** імʼя і hamburger в один рядок, ціль натискання ≥48px. Меню відкривається поверх сторінки, `Download CV` у ньому рядком під лінією. На ще вужчих екранах імʼя може переноситись, без горизонтального скролу
+- **768px:** горизонтальна навігація, `Download CV` другорядною кнопкою
+- **1024px:** горизонтальна навігація
+- **1200px:** горизонтальна навігація
+- **1440px:** горизонтальна навігація
+
+Висота хедера мінімум 84px (`layout-header-height`), росте, якщо імʼя переноситься. Автоматичного відстеження активного пункту при прокручуванні немає. `About` і `Contact` стають активними посиланнями лише після появи відповідних секцій.
+
+**Компоненти:** `Navigation` (всередині `Button` secondary і `Tooltip`).
+
+## 2. Hero
+
+**id:** `hero`
+
+**Зміст**
+
+- Eyebrow: `UI/UX Designer · Based in London`
+- H1: `Making feature-rich digital products easier to navigate`
+- Lead: `I help product teams create intuitive interfaces, simplify user journeys and bring ideas to life through interactive prototypes.`
+- Основна кнопка: `Get in touch` → `#contact`
+- Портрет, `aspect-portrait`
+
+Кнопки `Explore my work` і текстового посилання `Get in touch` немає.
+
+**Поведінка**
+
+- **375px:** вертикально: eyebrow → заголовок → lead → кнопка на всю ширину → фото по центру (`max-w-portrait`), H1 40px
+- **768px:** вертикально, той самий порядок, кнопка за шириною вмісту, H1 40px
+- **1024px:** вертикально, той самий порядок, кнопка за шириною вмісту, H1 68px
+- **1200px:** дві колонки: текст ліворуч, фото праворуч шириною в чверть, `gap-layout-hero-gap`
+- **1440px:** дві колонки: текст ліворуч, фото праворуч шириною в чверть, `gap-layout-hero-gap`
+
+Кнопка на всю ширину нижче `md`, від `md` — за шириною вмісту.
+
+**Компоненти:** `Button` primary з `href`.
+
+## 3. About me
+
+**id:** `about`
+
+**Зміст**
+
+- H2: `About me`
+- Текст (`text-body`):
+
+> I'm a London-based UI/UX designer with hands-on experience designing web platforms and mobile applications, focusing on information architecture, navigation and interactive prototyping. My process starts with understanding the people using a product, moves into structuring content and user flows, and ends with interactive prototypes I test and refine. I approach each project analytically — breaking down complex tasks, organising information clearly, and staying open to feedback. I work with Figma, Adobe Photoshop and Adobe Illustrator. Trained through GoIT's UI/UX Design course.
+
+- Без фото: портрет лише в Hero
+
+**Поведінка**
+
+- **375px:** одна колонка
+- **768px:** одна колонка, текст до `max-w-lead`
+- **1024px:** одна колонка, текст до `max-w-lead`
+- **1200px:** одна колонка, текст до `max-w-lead`
+- **1440px:** одна колонка, текст до `max-w-lead`
+
+**Компоненти:** не потрібні, розмітка з наявними токенами.
+
+## 4. My design approach
+
+**id:** `approach`
+
+**Зміст**
+
+- H2: `My design approach`
+- **Understand**: `I learn who the product is for, what people need to get done and where they get stuck.`
+- **Structure**: `I organise content and map user journeys, so that every feature has a clear place.`
+- **Prototype**: `I turn ideas into interactive prototypes, test them and refine what is unclear.`
+
+Кнопки `Get in touch` у секції немає (наявну прибрати під час реалізації).
+
+**Поведінка**
+
+- **375px:** три етапи вертикально
+- **768px:** три етапи вертикально
+- **1024px:** три етапи в ряд
+- **1200px:** три етапи в ряд
+- **1440px:** три етапи в ряд
+
+**Компоненти:** не потрібні, розмітка з наявними токенами.
+
+## 5. Contact
+
+**id:** `contact`
+
+**Зміст**
+
+- H2: `Get in touch`
+- Опис: `Have a role or project in mind? I'd love to hear from you.`
+- Поля, усі обовʼязкові:
+
+| Поле | Підпис | Placeholder | Допоміжний текст |
+| --- | --- | --- | --- |
+| Однорядкове | `Name` | `Your name` | — |
+| Однорядкове | `Email` | `you@example.com` | — |
+| Багаторядкове | `Message` | `Tell me about the role or project` | `Maximum 1,000 characters.` |
+
+- Основна кнопка: `Send enquiry`; під час надсилання: `Sending…`
+- Під кнопкою: `I aim to respond within two working days.`
+- Email-адреса власниці публічно не показується
+
+**Тексти станів**
+
+| Ситуація | Текст |
+| --- | --- |
+| Заголовок зведення помилок | `There is a problem` |
+| Порожнє Name | `Enter your name` |
+| Порожнє Email | `Enter your email address` |
+| Порожнє Message | `Enter your message` |
+| Неправильний формат email | `Enter an email address like name@example.com` |
+| Message довше 1000 символів | `Shorten your message to 1,000 characters or fewer` |
+| Успішне надсилання | `Thanks — your message is on its way. I aim to respond within two working days.` |
+| Збій надсилання | `Something went wrong and the message didn't send. Try again in a moment.` |
+
+**Поведінка форми**
+
+- Помилки показуються після натискання `Send enquiry`, не раніше: зведення над формою, текст з іконкою біля відповідного поля.
+- Під час надсилання повторне натискання кнопки заблоковане.
+- Повідомлення про успіх замінює форму лише після реального успішного надсилання.
+- При помилці валідації чи збої надсилання всі введені дані зберігаються.
+- Надсилання, серверна валідація і захист від спаму: заняття 8. Доти форма не показує успіх.
+
+**Поведінка на ширинах**
+
+- **375px:** заголовок і форма вертикально, поля вертикально, поля й кнопка на всю ширину
+- **768px:** одна колонка, форма до `max-w-lead`, поля вертикально, кнопка за шириною вмісту
+- **1024px:** текст ліворуч, форма праворуч, дві рівні колонки з `gap-8`, поля вертикально
+- **1200px:** текст ліворуч, форма праворуч, дві рівні колонки з `gap-8`, поля вертикально
+- **1440px:** текст ліворуч, форма праворуч, дві рівні колонки з `gap-8`, поля вертикально
+
+**Компоненти:** `FormField` (з розширенням), `Button` primary (з loading), зведення помилок, повідомлення про результат.
+
+## 6. Footer
+
+**id:** `footer`
+
+**Зміст**
+
+- `Vladyslava Polishchuk`
+- `UI/UX Designer · Based in London`
+- Посилання на LinkedIn; адресу буде надано окремо
+
+Фон `accent`, текст `canvas`. Закликів до співпраці (`Have a project in mind?`, `Let’s talk about how I can help.`) немає.
+
+**Поведінка**
+
+- **375px:** елементи вертикально
+- **768px:** горизонтально, з переносом, якщо бракує місця
+- **1024px:** горизонтально
+- **1200px:** горизонтально
+- **1440px:** горизонтально
+
+**Компоненти:** розмітка сторінки та світлий варіант `TextLink`.
+
+## Відкладено: Selected work
+
+До тижнів 5–6 секції на сторінці немає, разом із `View all projects` і без порожнього місця. `WorkCard`, обкладинки й матеріали проєктів зберігаються. id `work` зарезервований. Порядок при поверненні: FixItMate → BookwormHub → The KIDS Place.
+
+## Посилання на нереалізоване
+
+| Посилання | Стан |
+| --- | --- |
+| `#about`, `#contact` | активуються після появи секцій |
+| `/cv.pdf` | файлу ще немає, посилання вмикається саме |
+| LinkedIn | адресу буде надано окремо |
+| Сторінки кейсів | не реалізовані, головна до тижнів 5–6 на них не посилається |
+| Окрема сторінка «Про мене» | не реалізована, головна на неї не посилається |
+
+## Майбутні завдання
+
+Зафіксовано, ще не реалізовано. Кожна зміна компонента йде разом з історією, документацією та таблицею компонентів у CLAUDE.md.
+
+- [ ] `Navigation`: проп `hidden` для пунктів меню (спочатку `work`).
+- [ ] `Navigation`: `id="nav"`, імʼя веде на `#hero`.
+- [ ] Хедер: 84px як мінімальна висота замість фіксованої.
+- [ ] `Navigation`: увімкнути `About` і `Contact` після появи секцій.
+- [ ] `Button`: варіант на всю ширину до `md`, від `md` за шириною вмісту.
+- [ ] `Button`: стан loading.
+- [ ] `FormField`: багаторядкове поле; оновити правило «Лише один рядок» у CLAUDE.md.
+- [ ] `FormField`: допоміжний текст під активним полем.
+- [ ] Зведення помилок форми.
+- [ ] Повідомлення про успіх і про збій надсилання.
+- [ ] `TextLink`: світлий варіант для фону `accent`, із видимим фокусом; оновити правило футера «без кнопок і посилань» у CLAUDE.md.
+- [ ] LinkedIn: підставити адресу, коли буде надана.
+- [ ] Сторінка: прибрати Selected work і кнопку `Get in touch` з My design approach, оновити hero й футер, додати About me та Contact, виставити id секцій.
+- [ ] Після зняття Selected work перерахувати підказки в описі `text-tooltip` у CLAUDE.md.

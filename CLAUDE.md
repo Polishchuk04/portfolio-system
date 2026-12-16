@@ -137,6 +137,7 @@
 - Сторінка токенів Storybook: `src/foundations/Tokens.mdx`
 - Налаштування Storybook: `.storybook/`
 - Зображення: `src/assets/`
+- Затверджений опис головної сторінки (секції, тексти, адаптивність, майбутні зміни компонентів): [docs/homepage.md](docs/homepage.md)
 - План сайту: `docs/site-plan.html`
 - Рішення щодо токенів: `docs/design-tokens-draft.md`
 - `docs/visual-audit.md`: історичний аудит старої версії, не інструкція

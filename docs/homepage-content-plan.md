@@ -2,6 +2,8 @@
 
 Зведення затверджених рішень і текстів для головної сторінки порт­фоліо (Vladyslava Polishchuk). Усі формулювання — узгоджені в межах заняття 7, нічого не додано від себе понад затверджене.
 
+Остаточний опис головної — [homepage.md](homepage.md); якщо цей план із ним розходиться, діє `homepage.md`.
+
 ## Цільова аудиторія та головна дія
 
 - **Головний відвідувач:** рекрутер або hiring manager продуктової команди (орієнтація — Велика Британія).
@@ -28,7 +30,7 @@
 
 ## Текст About me
 
-> I'm a London-based UI/UX designer with hands-on experience designing web platforms and mobile applications, focusing on information architecture, navigation and interactive prototyping. My process starts with understanding the people using a product, moves into structuring content and user flows, and ends with interactive prototypes I test and refine. I approach each project analytically — breaking down complex tasks, organising information clearly, and staying open to feedback. Trained through GoIT's UI/UX Design course.
+> I'm a London-based UI/UX designer with hands-on experience designing web platforms and mobile applications, focusing on information architecture, navigation and interactive prototyping. My process starts with understanding the people using a product, moves into structuring content and user flows, and ends with interactive prototypes I test and refine. I approach each project analytically — breaking down complex tasks, organising information clearly, and staying open to feedback. I work with Figma, Adobe Photoshop and Adobe Illustrator. Trained through GoIT's UI/UX Design course.
 
 Без фото-портрета (фото лише в Hero).
 
@@ -54,6 +56,7 @@
 | Placeholder Message | Tell me about the role or project |
 | Підказка про ліміт повідомлення | Maximum 1,000 characters. |
 | Заголовок секції | Get in touch |
+| Заголовок зведення помилок | There is a problem |
 | Опис секції | Have a role or project in mind? I'd love to hear from you. |
 | Текст кнопки | Send enquiry |
 | Рядок про час відповіді | I aim to respond within two working days. |
@@ -82,7 +85,7 @@
 | Секція | 375px | 768px | 1024px | 1200px | 1440px |
 |---|---|---|---|---|---|
 | Navigation | Ім'я і hamburger в один рядок (tap target ≥48px); на ще вужчих екранах ім'я може переноситись, без горизонтальної прокрутки | Горизонтальна навігація | Горизонтальна навігація | Горизонтальна навігація | Горизонтальна навігація |
-| Hero | Вертикально: заголовок → підзаголовок → кнопка Get in touch (на всю ширину) → фотографія по центру | Вертикально, той самий порядок елементів | Вертикально, той самий порядок елементів | Дві колонки: текст ліворуч, фотографія праворуч | Дві колонки: текст ліворуч, фотографія праворуч |
+| Hero | Вертикально: eyebrow → заголовок → підзаголовок → кнопка Get in touch (на всю ширину) → фотографія по центру | Вертикально, той самий порядок елементів | Вертикально, той самий порядок елементів | Дві колонки: текст ліворуч, фотографія праворуч | Дві колонки: текст ліворуч, фотографія праворуч |
 | About me | Одна колонка | Обмежена ширина тексту (`max-w-lead`) | Обмежена ширина тексту (`max-w-lead`) | Обмежена ширина тексту (`max-w-lead`) | Обмежена ширина тексту (`max-w-lead`) |
 | My design approach | Три етапи вертикально | Три етапи вертикально | Три етапи в ряд | Три етапи в ряд | Три етапи в ряд |
 | Contact | Заголовок і форма вертикально; поля форми вертикально; поля й кнопка на всю ширину | Одна колонка, обмежена ширина форми; поля форми вертикально | Текст ліворуч, форма праворуч; поля форми вертикально | Текст ліворуч, форма праворуч; поля форми вертикально | Текст ліворуч, форма праворуч; поля форми вертикально |
