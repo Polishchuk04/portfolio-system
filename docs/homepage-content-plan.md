@@ -1,0 +1,93 @@
+# Homepage content plan — заняття 7
+
+Зведення затверджених рішень і текстів для головної сторінки порт­фоліо (Vladyslava Polishchuk). Усі формулювання — узгоджені в межах заняття 7, нічого не додано від себе понад затверджене.
+
+## Цільова аудиторія та головна дія
+
+- **Головний відвідувач:** рекрутер або hiring manager продуктової команди (орієнтація — Велика Британія).
+- **Мова сайту:** англійська.
+- **Головна дія:** звернутися щодо вакансії або співпраці через контактну форму на головній сторінці.
+
+## Остаточна структура головної сторінки (тиждень 4)
+
+1. **Navigation** — ім'я ліворуч, посилання на розділи сторінки; кнопка Download CV підключається автоматично, коли зʼявиться PDF. Пункт **Work тимчасово прибрано** з навігації — повернеться після реалізації Selected work.
+2. **Hero** — головна дія: кнопка **Get in touch**, веде до контактної форми. Кнопку «Explore my work» тимчасово прибрано разом із секцією Selected work.
+3. **About me** — без фото (щоб не дублювати портрет із Hero).
+4. **My design approach** — вже реалізовано.
+5. **Contact** — форма Name, Email, Message. Email публічно не показується.
+6. **Footer** — ім'я, позиція, LinkedIn як альтернативний спосіб зв'язку.
+
+**Відкладено до тижнів 5–6:** Selected work — прев'ю трьох кейсів у порядку FixItMate → BookwormHub → The KIDS Place. Компонент `WorkCard`, зображення та матеріали проєктів зберігаються.
+
+## Тексти Hero
+
+- Eyebrow: `UI/UX Designer · Based in London`
+- Headline: `Making feature-rich digital products easier to navigate`
+- Lead: `I help product teams create intuitive interfaces, simplify user journeys and bring ideas to life through interactive prototypes.`
+- CTA: кнопка **Get in touch** (веде до секції Contact); на 375px — на всю ширину.
+
+## Текст About me
+
+> I'm a London-based UI/UX designer with hands-on experience designing web platforms and mobile applications, focusing on information architecture, navigation and interactive prototyping. My process starts with understanding the people using a product, moves into structuring content and user flows, and ends with interactive prototypes I test and refine. I approach each project analytically — breaking down complex tasks, organising information clearly, and staying open to feedback. Trained through GoIT's UI/UX Design course.
+
+Без фото-портрета (фото лише в Hero).
+
+## Тексти My design approach
+
+*Наявний текст, без змін цього заняття.*
+
+| Етап | Опис |
+|---|---|
+| Understand | I learn who the product is for, what people need to get done and where they get stuck. |
+| Structure | I organise content and map user journeys, so that every feature has a clear place. |
+| Prototype | I turn ideas into interactive prototypes, test them and refine what is unclear. |
+
+## Контактна форма — тексти та стани
+
+| Поле / ситуація | Текст |
+|---|---|
+| Мітка поля Name | Name |
+| Placeholder Name | Your name |
+| Мітка поля Email | Email |
+| Placeholder Email | you@example.com |
+| Мітка поля Message | Message |
+| Placeholder Message | Tell me about the role or project |
+| Підказка про ліміт повідомлення | Maximum 1,000 characters. |
+| Заголовок секції | Get in touch |
+| Опис секції | Have a role or project in mind? I'd love to hear from you. |
+| Текст кнопки | Send enquiry |
+| Рядок про час відповіді | I aim to respond within two working days. |
+| Помилка: порожнє поле Name | Enter your name |
+| Помилка: порожнє поле Email | Enter your email address |
+| Помилка: порожнє поле Message | Enter your message |
+| Помилка: неправильний формат email | Enter an email address like name@example.com |
+| Помилка: перевищено ліміт повідомлення | Shorten your message to 1,000 characters or fewer |
+| Повідомлення про успішне надсилання | Thanks — your message is on its way. I aim to respond within two working days. |
+| Повідомлення про збій надсилання | Something went wrong and the message didn't send. Try again in a moment. |
+| Текст кнопки під час надсилання | Sending… |
+
+Обов'язкові поля: Name, Email, Message. Ліміт повідомлення — 1000 символів. Email адреса на сайті публічно не показується.
+
+### Поведінка форми
+
+- Усі три поля (Name, Email, Message) обов'язкові.
+- Помилки показуються після натискання «Send enquiry», не раніше.
+- Над формою з'являється зведення помилок; біля відповідного поля — текст і іконка помилки.
+- Введені дані зберігаються після помилки (поля не очищаються).
+- Під час надсилання повторне натискання кнопки заблоковане.
+- Серверна валідація та захист від спаму — заплановано на заняття 8, у поточному плані не описані.
+
+## Фінальна таблиця адаптивності (375 / 768 / 1024 / 1200 / 1440px)
+
+| Секція | 375px | 768px | 1024px | 1200px | 1440px |
+|---|---|---|---|---|---|
+| Navigation | Ім'я і hamburger в один рядок (tap target ≥48px); на ще вужчих екранах ім'я може переноситись, без горизонтальної прокрутки | Горизонтальна навігація | Горизонтальна навігація | Горизонтальна навігація | Горизонтальна навігація |
+| Hero | Вертикально: заголовок → підзаголовок → кнопка Get in touch (на всю ширину) → фотографія по центру | Вертикально, той самий порядок елементів | Вертикально, той самий порядок елементів | Дві колонки: текст ліворуч, фотографія праворуч | Дві колонки: текст ліворуч, фотографія праворуч |
+| About me | Одна колонка | Обмежена ширина тексту (`max-w-lead`) | Обмежена ширина тексту (`max-w-lead`) | Обмежена ширина тексту (`max-w-lead`) | Обмежена ширина тексту (`max-w-lead`) |
+| My design approach | Три етапи вертикально | Три етапи вертикально | Три етапи в ряд | Три етапи в ряд | Три етапи в ряд |
+| Contact | Заголовок і форма вертикально; поля форми вертикально; поля й кнопка на всю ширину | Одна колонка, обмежена ширина форми; поля форми вертикально | Текст ліворуч, форма праворуч; поля форми вертикально | Текст ліворуч, форма праворуч; поля форми вертикально | Текст ліворуч, форма праворуч; поля форми вертикально |
+| Footer | Елементи вертикально | Горизонтально, якщо достатньо простору | Горизонтально | Горизонтально | Горизонтально |
+
+Примітки:
+- Selected work тимчасово прибрано з усіх ширин, порожнього місця під секцію немає; компонент `WorkCard`, зображення й матеріали проєктів залишаються в коді.
+- Нових брейкпоінтів і токенів не додано: використано лише наявні `md` (768), `lg` (1024), `hero` (1200) і поріг ≤1000px.
