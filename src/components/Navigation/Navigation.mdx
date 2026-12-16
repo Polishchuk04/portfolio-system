@@ -6,13 +6,14 @@ import * as NavigationStories from './Navigation.stories';
 
 # Navigation
 
-The site header: the name, linking to the home page, then the Work, About and Contact links and the "Download CV" button with a download icon. On narrow screens the menu collapses behind a hamburger button.
+The site header: the name, linking to the hero of the home page (`/#hero`), then the Work, About and Contact links and the "Download CV" button with a download icon. On narrow screens the menu collapses behind a hamburger button.
 
 ## Props
 
 - `active`: `'work'`, `'about'` or `'contact'`. Marks the menu item for the current page or section. None by default.
 - `cvHref`: address of the CV file. Default: `'/cv.pdf'`, so put the file in `public`. `null` while there is no file.
-- `unavailable`: list of menu items whose section does not exist yet. None by default.
+- `unavailable`: list of menu items whose section does not exist yet: shown, but not links. None by default.
+- `hidden`: list of menu items left out of the menu altogether, for example while their section is postponed. None by default.
 
 `className` is not accepted. The menu items and their addresses (`/#work`, `/#about`, `/#contact`) are fixed inside the component.
 
@@ -87,14 +88,14 @@ Side padding belongs to the page: wrap the header in an element with the `layout
 ```tsx
 import { Navigation } from '@/components/Navigation/Navigation';
 
-<Navigation active="work" />
+<Navigation hidden={['work']} />
 ```
 
 A server component can render it.
 
 ## Playground
 
-The story starts as the site is now. Uncheck items in `unavailable` and turn `cvAvailable` on to see the available states.
+The story starts as the site is now: Work hidden, About and Contact available. Check items in `unavailable` or `hidden`, and turn `cvAvailable` on, to see the other states.
 
 <Canvas of={NavigationStories.Playground} />
 

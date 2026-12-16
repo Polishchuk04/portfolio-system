@@ -19,6 +19,8 @@ type NavigationProps = {
   cvHref?: string | null;
   /** Menu items whose section does not exist yet: shown, but not links. */
   unavailable?: (typeof items)[number]["id"][];
+  /** Menu items left out of the menu altogether, for example while their section is postponed. */
+  hidden?: (typeof items)[number]["id"][];
 };
 
 const iconProps = {
@@ -52,7 +54,7 @@ const focusRing =
  * Site header: the name, the main menu and the CV download. On narrow screens
  * the menu collapses behind a button and opens over the page.
  */
-export function Navigation({ active, cvHref = "/cv.pdf", unavailable = [] }: NavigationProps) {
+export function Navigation({ active, cvHref = "/cv.pdf", unavailable = [], hidden = [] }: NavigationProps) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -77,7 +79,7 @@ export function Navigation({ active, cvHref = "/cv.pdf", unavailable = [] }: Nav
 
   return (
     <header onBlur={onBlur} className="relative flex items-center justify-between gap-4 py-4 font-sans">
-      <Link href="/" className={`text-brand text-accent ${pressed} ${focusRing}`}>
+      <Link href="/#hero" className={`text-brand text-accent ${pressed} ${focusRing}`}>
         Vladyslava Polishchuk
       </Link>
 
@@ -102,7 +104,7 @@ export function Navigation({ active, cvHref = "/cv.pdf", unavailable = [] }: Nav
       >
         <nav aria-label="Main">
           <ul className="flex flex-col items-start gap-2 md:flex-row md:items-center md:gap-4">
-            {items.map((item) => {
+            {items.filter((item) => !hidden.includes(item.id)).map((item) => {
               const current = item.id === active;
 
               if (unavailable.includes(item.id)) {

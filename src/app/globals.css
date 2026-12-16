@@ -69,7 +69,7 @@
   --spacing-layout-gutter: 80px;
   --spacing-layout-hero-gap: 80px;
   --spacing-layout-hero-top: 48px;
-  --spacing-layout-hero-bottom: 64px;
+  --spacing-layout-section-gap: 64px;
   --spacing-layout-header-height: 84px;
   --container-layout: 1440px;
   /* rem, як у стандартних max-w-2xl і max-w-sm, які вони замінили: 672px і 384px */

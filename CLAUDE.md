@@ -58,7 +58,7 @@
 | `text-heading` | 28px / 600 | заголовки секцій, з `font-serif` |
 | `text-display` | 68px (40px на ≤1000px) / 700 | головний заголовок, з `font-serif` |
 
-`text-tooltip` оголошений один раз, у `Tooltip`, але це повторюваний токен: через універсальний компонент на головній 10 підказок (меню, «Download CV», `TextLink`, картки, кнопка).
+`text-tooltip` оголошений один раз, у `Tooltip`, але це повторюваний токен: через універсальний компонент його використовують меню, «Download CV», `TextLink`, картки й кнопки.
 
 Шрифти (`src/app/fonts.ts`): `font-sans` Inter, `font-serif` Playfair Display.
 
@@ -67,7 +67,7 @@
 - Радіуси: `rounded-control` 6px (кнопки, поля), `rounded-card` 12px (картки, зображення).
 - Пропорції: `aspect-cover` 1230/411, `aspect-portrait` 17/20.
 - Брейкпоінт: `hero` 75rem (1200px).
-- Лише на рівні сторінки, не в компонентах: `layout-gutter` 80px (24px на ≤1000px), `layout-hero-gap` 80px, `layout-hero-top` 48px, `layout-hero-bottom` 64px, `layout-header-height` 84px, `max-w-layout` 1440px, `max-w-lead` 42rem, `max-w-portrait` 24rem.
+- Лише на рівні сторінки, не в компонентах: `layout-gutter` 80px (24px на ≤1000px), `layout-hero-gap` 80px, `layout-hero-top` 48px, `layout-section-gap` 64px (нижній відступ hero та секцій), `layout-header-height` 84px, `max-w-layout` 1440px, `max-w-lead` 42rem, `max-w-portrait` 24rem.
 
 ### Відступи й розміри
 
@@ -76,6 +76,8 @@
 - Іконки `size-4`, трикутник підказки `size-2`. Службові значення позиціонування всередині `Tooltip` не переносити в інші місця.
 
 ## Адаптивність
+
+Ширини курсу в класах Tailwind: 375 — без префікса, 768 — `md:`, 1024 — `lg:`, `xl:` — стандартний, від 1280px; 1440 — ширина перевірки без власного префікса. `hero:` (1200px) — лише для hero. `sm:` і `2xl:` не використовуй.
 
 | Поріг | Що змінюється |
 | --- | --- |
@@ -89,6 +91,10 @@
 - Портрет завжди `aspect-portrait`; головний акцент на тексті, він іде першим.
 - Перевіряй зміни layout на 375, 768, 1024, 1200 і 1440px, без горизонтального скролу.
 
+## Секції сторінки
+
+Кожна секція головної — окремий компонент у `src/components/sections/`; `page.tsx` лише складає їх. Секції не є компонентами дизайн-системи: історій і сторінок у Storybook для них не створюй. Ширина контенту й відстані між секціями — лише через токени розкладки.
+
 ## Компоненти
 
 Шість компонентів у `src/components/<Назва>/`: `<Назва>.tsx`, `<Назва>.stories.tsx` (одна інтерактивна історія `Playground` з Controls), `<Назва>.mdx`. `className` компоненти не приймають (`Tooltip` теж). Зміна компонента означає оновлення історії, документації й цієї таблиці.
@@ -98,7 +104,7 @@
 | `Button` | `variant` `primary`/`secondary`, `size` `md`/`lg`, `href`, `disabledReason` | default, hover, focus, disabled | Одна основна кнопка на екран або секцію. `disabledReason=""` лише коли причину пояснює `Tooltip` |
 | `FormField` | `label`, `placeholder`, `error`, `errorText`, `disabledReason` та атрибути `input` | default, hover, focus, заповнене, error, disabled | Лише один рядок; `placeholder` не замінює підпис |
 | `WorkCard` | `cover`, `title`, `description`, `href`, `unavailableReason` | default, hover, focus, disabled (без `href`) | Без вкладених кнопок і посилань; під заголовком секції рівня 2 |
-| `Navigation` | `active`, `unavailable`, `cvHref` (`null`, поки файлу немає) | default, hover, pressed, focus, active, unavailable, відкрите меню | Один раз на сторінці; бокові поля задає сторінка |
+| `Navigation` | `active`, `unavailable`, `hidden`, `cvHref` (`null`, поки файлу немає) | default, hover, pressed, focus, active, unavailable, відкрите меню | Один раз на сторінці; бокові поля задає сторінка |
 | `TextLink` | `size` `body`/`caption`, `href`, `disabled`, `disabledReason` | default, hover, pressed, focus, disabled | Окремі дії («Get in touch»); не основна дія й не всередині тексту |
 | `Tooltip` | `id`, `text`, `position` `fixed`/`cursor`, `inset`, `fill` | прихований, показаний, закритий | Лише пояснення недоступного; усередині один фокусований елемент |
 
@@ -117,7 +123,7 @@
   - Не змінюй позиціонування й затримку `Tooltip` без мого погодження.
 - Недоступне на сайті (немає сторінки чи файлу): приглушене, без переходу, без постійних підписів; «Coming soon» лише в `Tooltip`.
 - «Download CV» вмикається сам, коли зʼявиться `public/cv.pdf` (перевірка під час збірки).
-- Footer (розмітка в `page.tsx`, не компонент): смуга `accent` на всю ширину, текст `canvas`, без кнопок і посилань. Заголовок — `font-serif text-heading font-normal` (насиченість 400 лише тут), імʼя — `text-brand`, решта тексту 400.
+- Footer (секція `sections/Footer.tsx`, не компонент системи): смуга `accent` на всю ширину, текст `canvas`, без кнопок і посилань. Заголовок — `font-serif text-heading font-normal` (насиченість 400 лише тут), імʼя — `text-brand`, решта тексту 400.
 
 ## Доступність
 

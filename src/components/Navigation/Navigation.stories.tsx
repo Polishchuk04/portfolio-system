@@ -15,20 +15,25 @@ const meta = {
     unavailable: {
       control: 'check',
       options: ['work', 'about', 'contact'],
-      description: 'Checked items are unavailable. The site now has About and Contact checked.',
+      description: 'Checked items are shown but are not links.',
+    },
+    hidden: {
+      control: 'check',
+      options: ['work', 'about', 'contact'],
+      description: 'Checked items are left out of the menu. The site now has Work checked.',
     },
     cvAvailable: { control: 'boolean', description: 'Off: there is no CV file yet, as on the site now.' },
   },
-  args: { active: 'work', unavailable: ['about', 'contact'], cvAvailable: false },
+  args: { active: undefined, unavailable: [], hidden: ['work'], cvAvailable: false },
   parameters: {
-    controls: { include: ['active', 'unavailable', 'cvAvailable'] },
+    controls: { include: ['active', 'unavailable', 'hidden', 'cvAvailable'] },
   },
   // Page content below the header, to show that the open menu covers it instead of pushing it down.
   decorators: [
     (Story) => (
       <div className="flex flex-col gap-4">
         <Story />
-        <p className="text-lead text-ink">Selected work</p>
+        <p className="text-lead text-ink">Page content</p>
         <p className="text-body text-ink-muted">
           Sample page content. On a narrow screen, open the menu: it appears over this text.
         </p>

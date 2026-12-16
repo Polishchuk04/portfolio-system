@@ -35,7 +35,7 @@
 | Бокові поля сторінки | `layout-gutter` | 80px (24px на ≤1000px) |
 | Відстань між текстом і портретом | `layout-hero-gap` | 80px |
 | Верхній відступ hero | `layout-hero-top` | 48px |
-| Нижній відступ hero | `layout-hero-bottom` | 64px |
+| Відстань між секціями (нижній відступ hero та секцій) | `layout-section-gap` | 64px |
 | Висота хедера | `layout-header-height` | 84px |
 | Максимальна ширина вмісту | `max-w-layout` | 1440px |
 | Ширина вступного абзацу | `max-w-lead` | 42rem |
@@ -196,7 +196,7 @@
 | `layout-gutter` | 80px (24px на ≤1000px) | Бокові поля сторінки (`padding-inline`) |
 | `layout-hero-gap` | 80px | Відстань між текстом hero і портретом |
 | `layout-hero-top` | 48px | Верхній padding hero |
-| `layout-hero-bottom` | 64px | Нижній padding hero (було 66px, округлено до 64; затверджено) |
+| `layout-section-gap` | 64px | Нижній padding hero та секцій головної (було 66px, округлено до 64; затверджено; перейменовано з `layout-hero-bottom` при створенні каркаса, значення те саме) |
 | `layout-header-height` | 84px | Висота хедера |
 | `layout-max-width` | 1440px | Максимальна ширина вмісту |
 
@@ -231,7 +231,7 @@
 | `#fff` | фон і текст кнопки | Замінено на `canvas` `#FEFEFE` |
 | `#d9d9d9` | `border-top` у `.work` | Замінено на `line` `#DDD2CB` |
 | 17px | `.eyebrow` | Замінено на `type-body` |
-| 66px | нижній padding hero | Округлено до `layout-hero-bottom` 64px |
+| 66px | нижній padding hero | Округлено до `layout-section-gap` 64px |
 | 11px | padding `.btn-outline` | Замінено на клас `3` (12px) |
 | −6px | `margin-left` `.btn-outline` | Прибрати разом з компенсацією |
 | 28px | `margin-top` `.actions` | Замінено на клас `6` (24px) |
@@ -245,7 +245,7 @@
 ## Ухвалені рішення
 
 1. `type-brand` і `type-card-title` лишаються окремими токенами.
-2. `layout-hero-bottom` округлено з 66px до 64px.
+2. `layout-section-gap` округлено з 66px до 64px.
 3. `line` = `#DDD2CB`, використовується виключно як декоративний розділювач. Межі полів форм беруть `ink-muted`; другорядна кнопка бере `accent`.
 
 ### Уточнення після звірки зі скриншотом макета
@@ -275,7 +275,7 @@
 | Кольори | `accent`, `canvas`, `text`, `line`, `surface`, `text-muted`, `danger` | 7 |
 | Типографіка | `type-caption`, `type-body`, `type-lead`, `type-heading`, `type-display`, `type-brand`, `type-card-title` | 7 |
 | Відступи | `space-8`, `space-12`, `space-16`, `space-24`, `space-32` | 5 |
-| Layout | `layout-gutter`, `layout-hero-gap`, `layout-hero-top`, `layout-hero-bottom`, `layout-header-height`, `layout-max-width` | 6 |
+| Layout | `layout-gutter`, `layout-hero-gap`, `layout-hero-top`, `layout-section-gap`, `layout-header-height`, `layout-max-width` | 6 |
 | Радіуси | `radius-control`, `radius-card` | 2 |
 | Пропорції | `ratio-cover`, `ratio-portrait` | 2 |
 
@@ -386,7 +386,7 @@
 
 | Що сказано в плані | Як відбито в токенах |
 |---|---|
-| «повітря/лаконічність», «спокійний простір, без зайвих» | Мінімальний набір (7 кольорів, 2 радіуси, 5 кроків відступів). Просторі layout-токени: `layout-gutter` 80px, `layout-hero-gap` 80px, `layout-hero-top` 48px, `layout-hero-bottom` 64px. Тіней і зайвих ефектів немає |
+| «повітря/лаконічність», «спокійний простір, без зайвих» | Мінімальний набір (7 кольорів, 2 радіуси, 5 кроків відступів). Просторі layout-токени: `layout-gutter` 80px, `layout-hero-gap` 80px, `layout-hero-top` 48px, `layout-section-gap` 64px. Тіней і зайвих ефектів немає |
 | «картки» | `radius-card` 12px, `surface` `#F7F3F1`, `ratio-cover` |
 | «фото-портрет» | `ratio-portrait` 17/20, `radius-card` 12px |
 | «кнопка завантажити CV» | Другорядна кнопка з `accent`, `radius-control` |
