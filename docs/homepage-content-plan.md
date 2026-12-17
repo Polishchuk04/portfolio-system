@@ -14,8 +14,8 @@
 
 1. **Navigation** — ім'я ліворуч, посилання на розділи сторінки; кнопка Download CV підключається автоматично, коли зʼявиться PDF. Пункт **Work тимчасово прибрано** з навігації — повернеться після реалізації Selected work.
 2. **Hero** — головна дія: кнопка **Get in touch**, веде до контактної форми. Кнопку «Explore my work» тимчасово прибрано разом із секцією Selected work.
-3. **About me** — без фото (щоб не дублювати портрет із Hero).
-4. **My design approach** — вже реалізовано.
+3. **About me** — реалізовано: заголовок і три картки (My focus з інструментами, How I think, Education). Без фото (щоб не дублювати портрет із Hero).
+4. **My design approach** — реалізовано й затверджено: три етапи з діями та результатами, помітка `review & improve`.
 5. **Contact** — форма Name, Email, Message. Email публічно не показується.
 6. **Footer** — ім'я, позиція, LinkedIn як альтернативний спосіб зв'язку.
 
@@ -30,19 +30,43 @@
 
 ## Текст About me
 
-> I'm a London-based UI/UX designer with hands-on experience designing web platforms and mobile applications, focusing on information architecture, navigation and interactive prototyping. My process starts with understanding the people using a product, moves into structuring content and user flows, and ends with interactive prototypes I test and refine. I approach each project analytically — breaking down complex tasks, organising information clearly, and staying open to feedback. I work with Figma, Adobe Photoshop and Adobe Illustrator. Trained through GoIT's UI/UX Design course.
+*Остаточний текст з реалізації. Оформлення описане в [homepage.md](homepage.md#3-about-me).*
+
+- Мітка: `ABOUT ME`
+- Заголовок: `Before the interface, there is a task to understand.` (другий рядок курсивом, `understand.` в рукописному овалі)
+- Помітка зі стрілкою, від 768px: `start here`
+
+**MY FOCUS**
+
+> My work focuses on information architecture, navigation and interactive prototyping for web platforms and mobile applications.
+>
+> My process starts with understanding the *people using a product*, moves into structuring content and user flows, and ends with interactive prototypes I test and refine.
+
+**TOOLS** (у картці My focus): Figma · Photoshop · Illustrator
+
+**HOW I THINK**
+
+> I pay attention to how information is organised, how users move through an interface, and where they might get confused.
+>
+> I look for *simpler ways to design interactions* without losing functionality and stay open to feedback.
+
+**EDUCATION:** UI/UX Design · GoIT
 
 Без фото-портрета (фото лише в Hero).
 
 ## Тексти My design approach
 
-*Наявний текст, без змін цього заняття.*
+*Остаточний затверджений текст. Оформлення описане в [homepage.md](homepage.md#4-my-design-approach).*
 
-| Етап | Опис |
-|---|---|
-| Understand | I learn who the product is for, what people need to get done and where they get stuck. |
-| Structure | I organise content and map user journeys, so that every feature has a clear place. |
-| Prototype | I turn ideas into interactive prototypes, test them and refine what is unclear. |
+- Мітка: `MY DESIGN APPROACH`
+- Заголовок: `From problem to prototype` (`prototype` курсивом)
+- Помітка зі стрілкою до дії `Test and refine prototypes`: `review & improve`
+
+| Етап | Дії | Результат |
+|---|---|---|
+| 01 Understand | Explore the problem · Review existing solutions · Identify what needs to change | A clearly defined problem |
+| 02 Structure | Define key screens · Establish visual hierarchy · Create wireframes | A coherent interface structure |
+| 03 Prototype | Connect screens · Explore interaction states · Test and refine prototypes | An interactive prototype |
 
 ## Контактна форма — тексти та стани
 
@@ -86,11 +110,12 @@
 |---|---|---|---|---|---|
 | Navigation | Ім'я і hamburger в один рядок (tap target ≥48px); на ще вужчих екранах ім'я може переноситись, без горизонтальної прокрутки | Горизонтальна навігація | Горизонтальна навігація | Горизонтальна навігація | Горизонтальна навігація |
 | Hero | Вертикально: eyebrow → заголовок → підзаголовок → кнопка Get in touch (на всю ширину) → фотографія по центру | Вертикально, той самий порядок елементів | Вертикально, той самий порядок елементів | Дві колонки: текст ліворуч, фотографія праворуч | Дві колонки: текст ліворуч, фотографія праворуч |
-| About me | Одна колонка | Обмежена ширина тексту (`max-w-lead`) | Обмежена ширина тексту (`max-w-lead`) | Обмежена ширина тексту (`max-w-lead`) | Обмежена ширина тексту (`max-w-lead`) |
-| My design approach | Три етапи вертикально | Три етапи вертикально | Три етапи в ряд | Три етапи в ряд | Три етапи в ряд |
+| About me | Картки в одну колонку: My focus → How I think → Education; `understand.` з нового рядка, без `start here` | Картки в одну колонку, той самий порядок; `understand.` у потоці заголовка, зі `start here` | Дві колонки 60/40: ліворуч My focus, праворуч How I think і під нею Education | Дві колонки 60/40: ліворуч My focus, праворуч How I think і під нею Education | Дві колонки 60/40: ліворуч My focus, праворуч How I think і під нею Education |
+| My design approach | Три етапи вертикально, у кожного своя лінія; `review & improve` над стрілкою | Три етапи вертикально, у кожного своя лінія; `review & improve` праворуч від стрілки | Три етапи в ряд, спільна лінія зі стрілкою; `review & improve` над стрілкою | Три етапи в ряд, спільна лінія зі стрілкою; `review & improve` над стрілкою | Три етапи в ряд, спільна лінія зі стрілкою; `review & improve` праворуч від стрілки (так від 1280px) |
 | Contact | Заголовок і форма вертикально; поля форми вертикально; поля й кнопка на всю ширину | Одна колонка, обмежена ширина форми; поля форми вертикально | Текст ліворуч, форма праворуч; поля форми вертикально | Текст ліворуч, форма праворуч; поля форми вертикально | Текст ліворуч, форма праворуч; поля форми вертикально |
 | Footer | Елементи вертикально | Горизонтально, якщо достатньо простору | Горизонтально | Горизонтально | Горизонтально |
 
 Примітки:
+- My design approach: на екранах вужче 368px (контент менше 320px, `@xs`) нотатка `review & improve` зі стрілкою прихована.
 - Selected work тимчасово прибрано з усіх ширин, порожнього місця під секцію немає; компонент `WorkCard`, зображення й матеріали проєктів залишаються в коді.
-- Нових брейкпоінтів і токенів не додано: використано лише наявні `md` (768), `lg` (1024), `hero` (1200) і поріг ≤1000px.
+- Нових брейкпоінтів і токенів не додано: використано лише наявні `md` (768), `lg` (1024), `hero` (1200), стандартний `xl` (1280) і поріг ≤1000px.

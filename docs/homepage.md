@@ -121,13 +121,14 @@
 - **Understand**: `Explore the problem` · `Review existing solutions` · `Identify what needs to change` → `A clearly defined problem`
 - **Structure**: `Define key screens` · `Establish visual hierarchy` · `Create wireframes` → `A coherent interface structure`
 - **Prototype**: `Connect screens` · `Explore interaction states` · `Test and refine prototypes` → `An interactive prototype`
-- Помітка `review & improve` (`text-card-title`) в один рядок біля стрілки (на 768px і від 1280px праворуч від дуги, на 375 і 1024–1279px над нею); бордова стрілка, така сама як у `start here`, веде від кінця результату назад до дії `Test and refine prototypes`; шрифт, колір і товщина стрілки (1,5px, як і в ↳) як у `start here` в About me, підпис без повороту; стрілка однакова на всіх ширинах
+- Помітка `review & improve` (`text-card-title`) в один рядок біля стрілки (на 768px і від 1280px праворуч від дуги, на 375 і 1024–1279px над нею); бордова стрілка однією дугою веде від кінця результату назад до дії `Test and refine prototypes`, її форма однакова на всіх ширинах; шрифт і колір підпису, колір і товщина стрілки (1,5px, як і в ↳) — як у `start here` в About me, форма дуги своя; підпис без повороту
 - Графіка мінімальна: одна тонка лінія `line` з бордовою точкою на початку кожного етапу
 
 Кнопки `Get in touch` у секції немає.
 
 **Поведінка**
 
+- **Вужче 368px** (контент менше 320px, container query `@xs`): помітка `review & improve` разом зі стрілкою прихована, бо підпис не вміщується
 - **375px:** три етапи вертикально, у кожного своя лінія, без наконечника
 - **768px:** три етапи вертикально, у кожного своя лінія, без наконечника
 - **1024px:** три етапи в ряд, лінія спільна, зі стрілкою в кінці

@@ -24,7 +24,7 @@ export function Approach() {
         From problem to <em>prototype</em>
       </h2>
 
-      <ol className="mt-8 grid gap-8 lg:grid-cols-3 lg:gap-0">
+      <ol className="@container mt-8 grid gap-8 lg:grid-cols-3 lg:gap-0">
         {approachStages.map((stage, index) => {
           const last = index === approachStages.length - 1;
 
@@ -58,9 +58,9 @@ export function Approach() {
                   {stage.steps.map((step, stepIndex) => (
                     <li key={step} className="relative w-fit">
                       {step}
-                      {/* Points back at testing. Same font and arrow as "start here" in About me. */}
+                      {/* Points back at testing. Hidden when the content is too narrow to fit the label. */}
                       {last && stepIndex === stage.steps.length - 1 && (
-                        <span className="absolute inset-y-0 left-full ml-2 w-8">
+                        <span className="absolute inset-y-0 left-full ml-2 hidden w-8 @xs:block">
                           <span className="absolute bottom-full left-0 -ml-2 translate-y-2 font-serif text-card-title whitespace-nowrap italic text-ink-muted md:left-full md:ml-4 md:translate-y-4 lg:left-0 lg:ml-0 lg:translate-y-2 xl:left-full xl:ml-4 xl:translate-y-4">
                             review &amp; improve
                           </span>
