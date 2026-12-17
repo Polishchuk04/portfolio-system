@@ -18,7 +18,7 @@
 | Фон полів, hover і disabled | `surface` | `#F7F3F1` |
 | Помилки та деструктивні дії | `danger` | `#B45309` |
 | Основний шрифт | `font-sans` | Inter Variable |
-| Шрифт заголовків | `font-serif` | Playfair Display |
+| Шрифт заголовків, а в секціях сторінки також курсивних акцентів і поміток | `font-serif` | Playfair Display |
 | Текст підказки (`Tooltip`) | `type-tooltip` (клас `text-tooltip`) | 13px / 1.4 · 400 · sans |
 | Дрібні підписи, «View all projects» | `type-caption` | 15px / 1.4 · 400 · sans |
 | Меню, кнопки, посилання, eyebrow | `type-body` | 16px / 1.5 · 400 · sans |

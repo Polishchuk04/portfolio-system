@@ -62,6 +62,8 @@
 
 Шрифти (`src/app/fonts.ts`): `font-sans` Inter, `font-serif` Playfair Display.
 
+У секціях сторінки `font-serif` використовується також: заголовки секцій About me і My design approach — `text-display font-normal`; назви етапів — `text-heading font-normal`; виділені фрази й результати етапів — `text-lead italic`; номери етапів і помітки зі стрілкою (`start here`, `review & improve`) — `text-card-title italic`.
+
 ### Форма та layout
 
 - Радіуси: `rounded-control` 6px (кнопки, поля), `rounded-card` 12px (картки, зображення).
@@ -123,7 +125,7 @@
   - Не змінюй позиціонування й затримку `Tooltip` без мого погодження.
 - Недоступне на сайті (немає сторінки чи файлу): приглушене, без переходу, без постійних підписів; «Coming soon» лише в `Tooltip`.
 - «Download CV» вмикається сам, коли зʼявиться `public/cv.pdf` (перевірка під час збірки).
-- Footer (секція `sections/Footer.tsx`, не компонент системи): смуга `accent` на всю ширину, текст `canvas`, без кнопок і посилань. Заголовок — `font-serif text-heading font-normal` (насиченість 400 лише тут), імʼя — `text-brand`, решта тексту 400.
+- Footer (секція `sections/Footer.tsx`, не компонент системи): смуга `accent` на всю ширину, текст `canvas`, без кнопок і посилань. Заголовок — `font-serif text-heading font-normal`, імʼя — `text-brand`, решта тексту 400.
 
 ## Доступність
 

@@ -121,10 +121,10 @@
 - **Understand**: `Explore the problem` · `Review existing solutions` · `Identify what needs to change` → `A clearly defined problem`
 - **Structure**: `Define key screens` · `Establish visual hierarchy` · `Create wireframes` → `A coherent interface structure`
 - **Prototype**: `Connect screens` · `Explore interaction states` · `Test and refine prototypes` → `An interactive prototype`
-- Помітка `review & improve` (`text-card-title`) в один рядок біля стрілки (на 768px і від 1280px праворуч від дуги, на 375 і 1024–1279px над нею); бордова стрілка, така сама як у `start here`, веде від кінця результату назад до дії `Test and refine prototypes`; шрифт і колір як у `start here` в About me, без повороту; однаково на всіх ширинах
+- Помітка `review & improve` (`text-card-title`) в один рядок біля стрілки (на 768px і від 1280px праворуч від дуги, на 375 і 1024–1279px над нею); бордова стрілка, така сама як у `start here`, веде від кінця результату назад до дії `Test and refine prototypes`; шрифт, колір і товщина стрілки (1,5px, як і в ↳) як у `start here` в About me, підпис без повороту; стрілка однакова на всіх ширинах
 - Графіка мінімальна: одна тонка лінія `line` з бордовою точкою на початку кожного етапу
 
-Кнопки `Get in touch` у секції немає (наявну прибрати під час реалізації).
+Кнопки `Get in touch` у секції немає.
 
 **Поведінка**
 
@@ -241,5 +241,6 @@
 - [ ] LinkedIn: підставити адресу, коли буде надана.
 - [x] Каркас: секції з id, без Selected work, без кнопки `Get in touch` у My design approach, основна кнопка в hero, заголовки About me та Contact.
 - [x] Сторінка: вміст About me.
+- [x] Сторінка: вміст My design approach.
 - [ ] Сторінка: вміст Contact, новий склад футера.
 - [x] Після зняття Selected work перерахувати підказки в описі `text-tooltip` у CLAUDE.md.
