@@ -76,20 +76,36 @@
 
 **Зміст**
 
-- H2: `About me`
-- Текст (`text-body`):
+- Мітка над заголовком: `ABOUT ME` (`text-caption`, `ink-muted`)
+- H2: `Before the interface,` / `there is a task to understand.` — Playfair Display 400, `text-display`, `accent`, другий рядок курсивом
+- Слово `understand.` обведене рукописним овалом із хвостиком; овал не торкається літер
+- Від `md` праворуч над овалом: `start here` зі стрілкою. Овал, підпис і стрілка декоративні (`aria-hidden`)
+- Три картки, `rounded-card`, `p-6`, `gap-4`. Заголовки карток і `TOOLS` — малі мітки `text-caption` капсом
+- Виділені фрази: Playfair Display Italic 400, `text-lead`, `leading-6`, `accent`
 
-> I'm a London-based UI/UX designer with hands-on experience designing web platforms and mobile applications, focusing on information architecture, navigation and interactive prototyping. My process starts with understanding the people using a product, moves into structuring content and user flows, and ends with interactive prototypes I test and refine. I approach each project analytically — breaking down complex tasks, organising information clearly, and staying open to feedback. I work with Figma, Adobe Photoshop and Adobe Illustrator. Trained through GoIT's UI/UX Design course.
+**Картка `MY FOCUS`** (`surface`):
+
+> My work focuses on information architecture, navigation and interactive prototyping for web platforms and mobile applications.
+>
+> My process starts with understanding the *people using a product*, moves into structuring content and user flows, and ends with interactive prototypes I test and refine.
+
+Під лінією `TOOLS`: `Figma`, `Photoshop`, `Illustrator`, іконка над назвою.
+
+**Картка `HOW I THINK`** (`surface`):
+
+> I pay attention to how information is organised, how users move through an interface, and where they might get confused.
+>
+> I look for *simpler ways to design interactions* without losing functionality and stay open to feedback.
+
+**Картка `EDUCATION`** (фон `accent`, текст `canvas`, компактна горизонтальна): ліворуч `EDUCATION` і `UI/UX Design`, праворуч `GoIT` (Playfair Display 400, `text-heading`).
 
 - Без фото: портрет лише в Hero
 
 **Поведінка**
 
-- **375px:** одна колонка
-- **768px:** одна колонка, текст до `max-w-lead`
-- **1024px:** одна колонка, текст до `max-w-lead`
-- **1200px:** одна колонка, текст до `max-w-lead`
-- **1440px:** одна колонка, текст до `max-w-lead`
+- **375px:** одна колонка: `My focus` → `How I think` → `Education`. `understand.` з нового рядка, без `start here`
+- **768px:** одна колонка, той самий порядок. `understand.` у потоці заголовка, зʼявляється `start here`
+- **1024px, 1200px, 1440px:** дві колонки 60/40: ліворуч `My focus` з інструментами, праворуч `How I think` і під нею `Education`; низ колонок вирівняний
 
 **Компоненти:** не потрібні, розмітка з наявними токенами.
 
@@ -220,5 +236,6 @@
 - [ ] `TextLink`: світлий варіант для фону `accent`, із видимим фокусом; оновити правило футера «без кнопок і посилань» у CLAUDE.md.
 - [ ] LinkedIn: підставити адресу, коли буде надана.
 - [x] Каркас: секції з id, без Selected work, без кнопки `Get in touch` у My design approach, основна кнопка в hero, заголовки About me та Contact.
-- [ ] Сторінка: вміст About me та Contact, новий склад футера.
+- [x] Сторінка: вміст About me.
+- [ ] Сторінка: вміст Contact, новий склад футера.
 - [x] Після зняття Selected work перерахувати підказки в описі `text-tooltip` у CLAUDE.md.
