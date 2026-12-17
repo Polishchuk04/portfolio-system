@@ -115,20 +115,24 @@
 
 **Зміст**
 
-- H2: `My design approach`
-- **Understand**: `I learn who the product is for, what people need to get done and where they get stuck.`
-- **Structure**: `I organise content and map user journeys, so that every feature has a clear place.`
-- **Prototype**: `I turn ideas into interactive prototypes, test them and refine what is unclear.`
+- Підпис: `MY DESIGN APPROACH` (`text-caption`, `ink-muted`)
+- H2: `From problem to prototype`, слово `prototype` курсивом (`font-serif text-display` 400, `accent`)
+- Три етапи: курсивний номер `01`–`03`, назва (`font-serif text-heading` 400, `accent`), три дії без маркерів і курсивний результат (`font-serif text-lead`, `accent`) з тонкою бордовою стрілочкою ↳ перед ним
+- **Understand**: `Explore the problem` · `Review existing solutions` · `Identify what needs to change` → `A clearly defined problem`
+- **Structure**: `Define key screens` · `Establish visual hierarchy` · `Create wireframes` → `A coherent interface structure`
+- **Prototype**: `Connect screens` · `Explore interaction states` · `Test and refine prototypes` → `An interactive prototype`
+- Помітка `review & improve` (`text-card-title`) в один рядок біля стрілки (на 768px і від 1280px праворуч від дуги, на 375 і 1024–1279px над нею); бордова стрілка, така сама як у `start here`, веде від кінця результату назад до дії `Test and refine prototypes`; шрифт і колір як у `start here` в About me, без повороту; однаково на всіх ширинах
+- Графіка мінімальна: одна тонка лінія `line` з бордовою точкою на початку кожного етапу
 
 Кнопки `Get in touch` у секції немає (наявну прибрати під час реалізації).
 
 **Поведінка**
 
-- **375px:** три етапи вертикально
-- **768px:** три етапи вертикально
-- **1024px:** три етапи в ряд
-- **1200px:** три етапи в ряд
-- **1440px:** три етапи в ряд
+- **375px:** три етапи вертикально, у кожного своя лінія, без наконечника
+- **768px:** три етапи вертикально, у кожного своя лінія, без наконечника
+- **1024px:** три етапи в ряд, лінія спільна, зі стрілкою в кінці
+- **1200px:** три етапи в ряд, лінія спільна, зі стрілкою в кінці
+- **1440px:** три етапи в ряд, лінія спільна, зі стрілкою в кінці
 
 **Компоненти:** не потрібні, розмітка з наявними токенами.
 
