@@ -160,6 +160,7 @@
 ## Посилання
 
 - Навігація і футер, спільні для всіх сторінок: [docs/layout.md](docs/layout.md)
+- Опис сторінки About (`/about`): [docs/about.md](docs/about.md)
 - Production website: https://portfolio-system-blue.vercel.app
 - Published Storybook: https://portfolio-system-blue.vercel.app/storybook/
 - GitHub repository: https://github.com/Polishchuk04/portfolio-system
