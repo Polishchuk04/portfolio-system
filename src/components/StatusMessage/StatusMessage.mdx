@@ -1,0 +1,57 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+
+import * as StatusMessageStories from './StatusMessage.stories';
+
+<Meta of={StatusMessageStories} />
+
+# StatusMessage
+
+The result of sending a form. A success message replaces the form; a failure message appears above it and the typed data stays.
+
+## Props
+
+- `status`: `'success'` or `'failure'`.
+- `children`: the message. Say what happened and, for a failure, what to do next.
+- `ref`: lets the page move focus to the message when the result is known.
+- `className` is not accepted.
+
+## States
+
+- **Success**: `surface` fill, `accent` check icon. `role="status"`: read politely.
+- **Failure**: `danger` border, `danger` alert icon. `role="alert"`: read at once.
+- **Focus**: the page focuses the message when it appears (`tabIndex={-1}`), with an `accent` outline.
+
+The state is also in the words and the icon, not in color alone.
+
+## Contrast
+
+- **Text**: `ink` on `surface`, 13.9:1; `ink` on `canvas`, 15.2:1.
+- **Icons**: `accent` on `surface`, 9.57:1 (success); `danger` on `canvas`, 4.98:1 (failure).
+- **Focus outline against the page**: `accent`, 10.46:1.
+
+## Tokens
+
+- Colors: `ink`, `surface`, `canvas`, `accent`, `danger`.
+- Text: `text-body`, `font-sans`. Radius: `rounded-card`. Spacing steps: `3`, `6`. Icon: `size-4`.
+
+## When to use
+
+- After a form is sent or failed to send.
+
+## When not to use
+
+- For problems with fields: use `ErrorSummary` and the `FormField` error.
+- For explaining an unavailable control: use `Tooltip`.
+
+## Use in code
+
+```tsx
+<StatusMessage status="success">Thanks — your message is on its way.</StatusMessage>
+<StatusMessage status="failure">Something went wrong. Try again in a moment.</StatusMessage>
+```
+
+## Playground
+
+<Canvas of={StatusMessageStories.Playground} />
+
+<Controls of={StatusMessageStories.Playground} />

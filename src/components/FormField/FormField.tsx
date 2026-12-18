@@ -27,19 +27,19 @@ type MultiLineProps = CommonProps &
 export type FormFieldProps = SingleLineProps | MultiLineProps;
 
 const base =
-  "w-full rounded-control border font-sans text-body placeholder:text-ink-muted focus-visible:border-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent focus-visible:accent-glow";
+  "w-full rounded-control border font-sans text-body placeholder:text-ink-muted focus-visible:border-accent focus-visible:outline-accent focus-visible:accent-glow";
 
 const fills = { neutral: "bg-surface", accent: "bg-canvas" };
 
 const states = {
   neutral: {
-    default: "border-ink-muted text-ink outline-accent hover:border-accent",
-    error: "border-danger text-ink outline-accent",
+    default: "border-ink-muted text-ink outline-accent focus-visible:-outline-offset-2 focus-visible:outline-2 hover:border-accent",
+    error: "border-danger text-ink outline-accent focus-visible:-outline-offset-2 focus-visible:outline-2",
     disabled: "cursor-not-allowed border-dashed border-ink-muted text-ink-muted",
   },
   accent: {
-    default: "border-accent text-ink outline-accent hover:accent-glow",
-    error: "border-danger text-ink outline-accent",
+    default: "border-accent text-ink outline-accent -outline-offset-2 hover:outline-1 hover:outline-accent/85 focus-visible:outline-1 focus-visible:outline-accent",
+    error: "border-danger text-ink outline-accent focus-visible:-outline-offset-2 focus-visible:outline-1",
     disabled: "cursor-not-allowed border-dashed border-ink-muted text-ink-muted",
   },
 };

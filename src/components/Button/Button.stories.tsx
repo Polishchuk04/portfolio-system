@@ -10,11 +10,14 @@ const meta = {
     size: { control: 'select', options: ['md', 'lg'] },
     disabled: { control: 'boolean' },
     disabledReason: { control: 'text' },
+    loading: { control: 'boolean' },
+    loadingLabel: { control: 'text' },
+    fullWidth: { control: 'boolean', description: 'Full width below `md`, the width of its content from `md`.' },
     asLink: { control: 'boolean', description: 'Story only: passes `href`, so the Button renders as a link.' },
   },
-  args: { children: 'Contact me', variant: 'primary', size: 'md', disabled: false, disabledReason: 'This action is not available right now.', asLink: false },
+  args: { children: 'Contact me', variant: 'primary', size: 'md', disabled: false, disabledReason: 'This action is not available right now.', loading: false, loadingLabel: 'Sending…', fullWidth: false, asLink: false },
   parameters: {
-    controls: { include: ['variant', 'size', 'disabled', 'disabledReason', 'asLink'] },
+    controls: { include: ['variant', 'size', 'disabled', 'disabledReason', 'loading', 'loadingLabel', 'fullWidth', 'asLink'] },
   },
   render: ({ asLink, ...args }) => {
     const props = args as ButtonProps;

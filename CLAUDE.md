@@ -99,22 +99,26 @@
 
 ## Компоненти
 
-Шість компонентів у `src/components/<Назва>/`: `<Назва>.tsx`, `<Назва>.stories.tsx` (одна інтерактивна історія `Playground` з Controls), `<Назва>.mdx`. `className` компоненти не приймають (`Tooltip` теж). Зміна компонента означає оновлення історії, документації й цієї таблиці.
+Вісім компонентів у `src/components/<Назва>/`: `<Назва>.tsx`, `<Назва>.stories.tsx` (одна інтерактивна історія `Playground` з Controls), `<Назва>.mdx`. `className` компоненти не приймають (`Tooltip` теж). Зміна компонента означає оновлення історії, документації й цієї таблиці.
 
 | Компонент | Варіанти та пропси | Стани | Правила |
 | --- | --- | --- | --- |
-| `Button` | `variant` `primary`/`secondary`, `size` `md`/`lg`, `href`, `disabledReason` | default, hover, focus, disabled | Одна основна кнопка на екран або секцію. `disabledReason=""` лише коли причину пояснює `Tooltip` |
+| `Button` | `variant` `primary`/`secondary`, `size` `md`/`lg`, `href`, `disabledReason`, `loading`, `loadingLabel`, `fullWidth` | default, hover, focus, loading, disabled | Одна основна кнопка на екран або секцію. `disabledReason=""` лише коли причину пояснює `Tooltip`. `fullWidth` — на всю ширину нижче `md` |
 | `FormField` | `label`, `tone` `neutral`/`accent`, `multiline`, `hint`, `placeholder`, `error`, `errorText`, `disabledReason` та атрибути `input`/`textarea` | default, hover, focus, заповнене, error, disabled | Один рядок, а з `multiline` — багаторядкове поле з розтягуванням лише по вертикалі; `placeholder` не замінює підпис; `accent` — у секції Contact |
 | `WorkCard` | `cover`, `title`, `description`, `href`, `unavailableReason` | default, hover, focus, disabled (без `href`) | Без вкладених кнопок і посилань; під заголовком секції рівня 2 |
 | `Navigation` | `active`, `unavailable`, `hidden`, `cvHref` (`null`, поки файлу немає) | default, hover, pressed, focus, active, unavailable, відкрите меню | Один раз на сторінці; бокові поля задає сторінка |
 | `TextLink` | `size` `body`/`caption`, `tone` `default`/`light`, `href`, `disabled`, `disabledReason` | default, hover, pressed, focus, disabled | Окремі дії («Get in touch»); не основна дія й не всередині тексту; `light` — на фоні `accent` (футер) |
+| `ErrorSummary` | `errors` (`id` поля й `message`), `title`, `ref` | прихований, показаний, фокус | Над формою після невдалої відправки; кожне повідомлення — посилання на поле; текст біля поля дублює `FormField` |
+| `StatusMessage` | `status` `success`/`failure`, `children`, `ref` | успіх, збій, фокус | Результат надсилання форми: успіх замінює форму, збій стоїть над нею, дані лишаються |
 | `Tooltip` | `id`, `text`, `position` `fixed`/`cursor`, `inset`, `fill` | прихований, показаний, закритий | Лише пояснення недоступного; усередині один фокусований елемент |
 
 ## Вигляд і поведінка
 
 - `Button` secondary: бордові текст і межа, без заливки. Це дизайнерське рішення, не замінюй на `ink` чи `ink-muted`. Hover: `surface`.
 - `Button` primary hover: `accent-darkened` з плавним переходом.
-- `FormField`: `neutral` — межа `ink-muted`, фон `surface`, hover — межа `accent`; `accent` (Contact) — межа `accent`, фон `canvas`, підпис `text-caption` капсом `accent`, hover — `accent-glow`; focus — одна рамка 2px `accent` і `accent-glow`; error — `danger`, іконка й повідомлення; disabled — пунктирна межа й пояснення.
+- `Button` loading: ті самі колір і межа, що в default, без hover, курсор `progress`; напис `loadingLabel`; `aria-busy` і `aria-disabled`, у порядку Tab залишається, повторні натискання заблоковані.
+- Форма Contact: помилки лише після `Send enquiry` (`noValidate`, власна перевірка в `src/lib/enquiry.ts`): `ErrorSummary` над формою з фокусом на ньому, біля поля текст з іконкою, `aria-invalid`. Дані при помилці не очищаються. Тимчасова заглушка надсилання (`sendEnquiry`): у розробці успіх через 1,2 с, збій при `?sendStub=fail`; у продакшн-збірці завжди збій, доки не підключено Resend.
+- `FormField`: `neutral` — межа `ink-muted`, фон `surface`, hover — межа `accent`; `accent` (Contact) — межа `accent`, фон `canvas`, підпис `text-caption` капсом `accent`, hover — тонка внутрішня лінія 1px `accent` на 85% поруч із межею, без зміни заливки й без підсвітки; focus — повна внутрішня лінія (рамка 2px разом) і єдиний стан із `accent-glow`; error — `danger`, іконка й повідомлення; disabled — пунктирна межа й пояснення.
 - Меню: hover — тонке підкреслення; активний пункт — постійне бордове підкреслення, насиченість 400. Мобільне меню відкривається поверх сторінки, «Download CV» у ньому рядком під лінією.
 - `WorkCard` hover (лише з `href`): бордова назва з тонким підкресленням і стрілка ↗.
 - `WorkCard` disabled: обкладинка й назва не змінюють кольору.
@@ -130,7 +134,7 @@
 ## Доступність
 
 - Контраст тексту не менше 4,5:1, індикатора фокусу не менше 3:1. Перевіряй у всіх робочих станах компонента (default, hover, pressed, focus, active, заповнене, error, відкрите меню, підказка), а не лише default; читабельність disabled теж.
-- Фокус видимий: `outline-2` кольору `accent` (`outline-offset-2`; у полі — всередину).
+- Фокус видимий: `outline-2` кольору `accent` (`outline-offset-2`; у полі — всередину; у `FormField` `tone="accent"` — `outline-1` під межею 1px, разом 2px, плюс `accent-glow`).
 - Ціль натискання кнопок, полів, пунктів меню й `TextLink` не менше 48px.
 - Недоступні кнопка, посилання, пункт меню й картка: `aria-disabled`, лишаються в порядку Tab, пояснення через `aria-describedby`. `FormField` використовує нативний `disabled` і виходить з порядку Tab.
 - Підказка показується при наведенні, фокусі й дотику; Escape її закриває. Escape закриває мобільне меню й повертає фокус на кнопку.

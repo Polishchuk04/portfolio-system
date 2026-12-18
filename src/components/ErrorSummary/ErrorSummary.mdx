@@ -1,0 +1,64 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+
+import * as ErrorSummaryStories from './ErrorSummary.stories';
+
+<Meta of={ErrorSummaryStories} />
+
+# ErrorSummary
+
+A box above a form that lists everything wrong after a failed submit. Each message is a link that moves focus to its field. Next to each field, `FormField` shows the same text with an icon.
+
+## Props
+
+- `errors`: one item per invalid field, in page order: `{ id, message }`. `id` is the `id` of the field. With an empty list nothing is shown.
+- `title`: heading of the box. Default: "There is a problem".
+- `ref`: lets the page move focus to the box after a failed submit.
+- `className` is not accepted.
+
+## States
+
+- **Hidden**: no errors.
+- **Shown**: `danger` border, an icon, the title and the links. It has `role="alert"`, so a screen reader reads it when it appears.
+- **Focus**: the page focuses the box after each failed submit (`tabIndex={-1}`), with an `accent` outline. Each link has its own `accent` outline too.
+- **Link hover**: the underline goes away.
+
+## Contrast
+
+- **Message and icon**: `danger` on `canvas`, 4.98:1 for text.
+- **Title**: `ink` on `canvas`, 15.2:1.
+- **Focus outline against the page**: `accent`, 10.46:1.
+- **Border**: `danger` is not the only signal: the icon and the title name the problem.
+
+## Tokens
+
+- Colors: `danger`, `ink`, `canvas`, `accent`.
+- Text: `text-card-title` for the title, `text-body` for the links, `font-sans`.
+- Radius: `rounded-card`. Spacing steps: `2`, `3`, `6`; link height step `12` (48px target).
+- Icon: `size-4`.
+
+## When to use
+
+- At the top of a form, after the user presses the send button and some fields are wrong.
+
+## When not to use
+
+- Before the first submit: errors appear only after it.
+- For a failed send that is not about fields: use `StatusMessage`.
+
+## Use in code
+
+```tsx
+const summaryRef = useRef<HTMLDivElement>(null);
+
+<ErrorSummary
+  ref={summaryRef}
+  errors={[{ id: 'contact-name', message: 'Enter your name' }]}
+/>
+// after a failed submit: summaryRef.current?.focus()
+```
+
+## Playground
+
+<Canvas of={ErrorSummaryStories.Playground} />
+
+<Controls of={ErrorSummaryStories.Playground} />

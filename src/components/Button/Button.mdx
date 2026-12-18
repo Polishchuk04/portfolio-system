@@ -14,6 +14,9 @@ A control for actions, or for navigation when it gets an `href`. It renders a re
 - `size`: `'md'` (default) or `'lg'`.
 - `disabled`: `false` (default). Blocks the action and keeps the control focusable.
 - `disabledReason`: text shown under a disabled control. Default: "This action is not available right now." Always pass a specific reason. Pass `""` only when a `Tooltip` gives the reason instead, as "Download CV" in Navigation does (link it with `aria-describedby`).
+- `loading`: `false` (default). An action is in progress: the label becomes `loadingLabel`, repeated presses are blocked and focus stays on the button.
+- `loadingLabel`: label while `loading`. Default: "Loading…". Say what is happening, for example "Sending…".
+- `fullWidth`: `false` (default). Full width below `md` (768px), the width of its content from `md`.
 - `href`: when set, the component is a Next.js link; without it, a button.
 - `children`: the label.
 - Other attributes of `<button>` or `Link` (`onClick`, `type`, `target`, `aria-label` and so on) are passed through. `type` defaults to `'button'`; use `type="submit"` in forms. `className` is not accepted.
@@ -31,6 +34,7 @@ Design decision: the secondary button is burgundy (`accent`) in both text and bo
 - **Default, border against the page**: primary `accent`, 10.46:1; secondary `accent`, 10.46:1.
 - **Hover, label**: primary `canvas` on darkened `accent`, 12.81:1; secondary `accent` on `surface`, 9.57:1.
 - **Focus outline against the page**: primary `accent`, 10.46:1; secondary `accent`, 10.46:1.
+- **Loading, label**: the same as default, primary `canvas` on `accent`, 10.46:1; secondary `accent` on `canvas`, 10.46:1.
 - **Disabled, label**: primary `ink-muted` on `surface`, 5.39:1; secondary the same.
 - **Explanation under disabled**: primary `ink-muted` on `canvas`, 5.9:1; secondary the same.
 
@@ -45,6 +49,8 @@ Design decision: the secondary button is burgundy (`accent`) in both text and bo
 - **Hover**: primary darkens `accent` by 20% (`accent-darkened` utility in `globals.css`, not a separate color token), with a smooth color transition; secondary gets a `surface` fill.
 - **Focus** (keyboard): an `accent` outline around the control. Press Tab in the preview to see it.
 - **Disabled**: `surface` fill, dashed `ink-muted` border, label in `ink-muted`, explanation below. The control uses `aria-disabled`, not the `disabled` attribute, so it stays in the Tab order and the explanation is announced through `aria-describedby`. Clicks, Enter, Space and form submission are blocked. A disabled link has no `href`, so it cannot be opened in a new tab either. Nothing inside a disabled Button moves on hover, icons included.
+
+- **Loading**: same fill, border and label colors as default, so nothing flashes; the cursor shows progress and there is no hover change. The control uses `aria-disabled` and `aria-busy`, stays focusable, and ignores clicks, Enter, Space and form submission. Pair it with a `role="status"` line that announces the action, as Contact does. If `disabled` is also set, the disabled state wins.
 
 ## Tokens
 
@@ -71,6 +77,9 @@ import { Button } from '@/components/Button/Button';
 
 <Button onClick={send}>Send message</Button>
 <Button href="/projects" variant="secondary" size="lg">View projects</Button>
+<Button type="submit" loading={sending} loadingLabel="Sending…" fullWidth>
+  Send enquiry
+</Button>
 <Button type="submit" disabled={!isValid} disabledReason="Fill in your email to send.">
   Send
 </Button>

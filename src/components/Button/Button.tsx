@@ -12,6 +12,12 @@ type CommonProps = {
   disabled?: boolean;
   /** Explanation shown under a disabled control and announced with it. */
   disabledReason?: ReactNode;
+  /** An action is in progress: shows `loadingLabel`, blocks repeated presses, keeps focus. */
+  loading?: boolean;
+  /** Label shown while `loading`. */
+  loadingLabel?: ReactNode;
+  /** Full width below `md`, the width of its content from `md`. */
+  fullWidth?: boolean;
   children: ReactNode;
 };
 
@@ -35,6 +41,11 @@ const variants = {
 const disabledClasses =
   "cursor-not-allowed border-dashed border-ink-muted bg-surface text-ink-muted";
 
+const loadingClasses = {
+  primary: "cursor-progress border-accent bg-accent text-canvas",
+  secondary: "cursor-progress border-accent text-accent",
+};
+
 const sizes = {
   md: "min-h-12 px-4 py-2",
   lg: "min-h-12 px-8 py-4",
@@ -48,11 +59,19 @@ export function Button({
   size = "md",
   disabled = false,
   disabledReason = "This action is not available right now.",
+  loading = false,
+  loadingLabel = "Loading…",
+  fullWidth = false,
   children,
   ...rest
 }: ButtonProps) {
   const reasonId = useId();
-  const classes = `${base} ${sizes[size]} ${disabled ? disabledClasses : `cursor-pointer ${variants[variant]}`}`;
+  // A disabled control wins over loading; both block the action.
+  const inProgress = loading && !disabled;
+  const blocked = disabled || inProgress;
+  const state = disabled ? disabledClasses : inProgress ? loadingClasses[variant] : `cursor-pointer ${variants[variant]}`;
+  const classes = `${base} ${sizes[size]} ${state} ${fullWidth ? "w-full md:w-auto" : ""}`;
+  const label = inProgress ? loadingLabel : children;
   const describedBy =
     [rest["aria-describedby"], disabled && disabledReason ? reasonId : undefined]
       .filter(Boolean)
@@ -72,14 +91,15 @@ export function Button({
         {...props}
         type={type}
         className={classes}
-        aria-disabled={disabled || undefined}
+        aria-disabled={blocked || undefined}
+        aria-busy={inProgress || undefined}
         aria-describedby={describedBy}
-        onClick={disabled ? block : onClick}
+        onClick={blocked ? block : onClick}
       >
-        {children}
+        {label}
       </button>
     );
-  } else if (disabled) {
+  } else if (blocked) {
     // Without href the browser cannot follow it, including middle click and "open in new tab".
     control = (
       <a
@@ -92,19 +112,19 @@ export function Button({
         className={classes}
         onClick={block}
       >
-        {children}
+        {label}
       </a>
     );
   } else {
     control = (
       <Link {...(rest as ComponentProps<typeof Link>)} className={classes} aria-describedby={describedBy}>
-        {children}
+        {label}
       </Link>
     );
   }
 
   return (
-    <span className="inline-flex flex-col items-start gap-2">
+    <span className={fullWidth ? "flex w-full flex-col items-start gap-2 md:inline-flex md:w-auto" : "inline-flex flex-col items-start gap-2"}>
       {control}
       {disabled && disabledReason ? (
         <span id={reasonId} className="font-sans text-caption text-ink-muted">
