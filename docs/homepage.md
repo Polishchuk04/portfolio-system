@@ -200,7 +200,7 @@
 
 **Зміст**
 
-- `Vladyslava Polishchuk` (`font-serif text-heading font-normal italic`)
+- `Vladyslava Polishchuk` (`text-brand font-normal`: розмір як в імені шапки, насиченість 400; колір `canvas`)
 - `UI/UX Designer · Based in London` (`text-caption`)
 - `LinkedIn` ↗: адресу буде надано окремо; доти недоступне, з підказкою `Coming soon`
 
@@ -210,7 +210,7 @@
 
 - **375px:** елементи вертикально
 - **768px:** імʼя, під ним роль і LinkedIn в один ряд, з переносом, якщо бракує місця
-- **1024px, 1200px, 1440px:** дві рівні половини: ліворуч імʼя, праворуч роль і LinkedIn
+- **1024px, 1200px, 1440px:** три рівні колонки: ліворуч імʼя, посередині роль (по центру сторінки), праворуч LinkedIn, притиснутий до правого краю контенту
 
 **Компоненти:** розмітка сторінки та `TextLink` `tone="light"`.
 
