@@ -6,7 +6,8 @@ import { Button } from "@/components/Button/Button";
 import { ErrorSummary } from "@/components/ErrorSummary/ErrorSummary";
 import { FormField } from "@/components/FormField/FormField";
 import { StatusMessage } from "@/components/StatusMessage/StatusMessage";
-import { sendEnquiry, validateEnquiry, type EnquiryErrors } from "@/lib/enquiry";
+import { submitEnquiry } from "@/app/actions";
+import { HONEYPOT_FIELD, validateEnquiry, type EnquiryErrors } from "@/lib/enquiry";
 
 type Status = "idle" | "sending" | "sent" | "failed";
 
@@ -53,8 +54,27 @@ export function Contact() {
     sending.current = true;
     setStatus("sending");
     try {
-      await sendEnquiry(values);
-      setStatus("sent");
+      const stub =
+        process.env.NODE_ENV !== "production" &&
+        new URLSearchParams(window.location.search).get("sendStub") === "fail"
+          ? "fail"
+          : undefined;
+      // The server checks everything again; the trap field travels with the values.
+      const result = await submitEnquiry({
+        ...values,
+        [HONEYPOT_FIELD]: String(data.get(HONEYPOT_FIELD) ?? ""),
+        stub,
+      });
+      if (result.status === "sent") {
+        setStatus("sent");
+      } else if (result.status === "invalid") {
+        // Same display as the client check: the fields keep what was typed.
+        setErrors(result.errors);
+        setStatus("idle");
+        setInvalidAttempt((count) => count + 1);
+      } else {
+        setStatus("failed");
+      }
     } catch {
       // The fields keep what was typed: they are never reset.
       setStatus("failed");
@@ -102,6 +122,14 @@ export function Contact() {
           <p role="status" className="sr-only">
             {status === "sending" ? "Sending…" : ""}
           </p>
+
+          {/* Trap for bots: hidden from sight, assistive technology and the Tab order. */}
+          <div className="sr-only" aria-hidden="true">
+            <label>
+              Leave this field empty
+              <input type="text" name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" defaultValue="" />
+            </label>
+          </div>
 
           <div className="grid gap-6 md:grid-cols-2 md:gap-8">
             <FormField
