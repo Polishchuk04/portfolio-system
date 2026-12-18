@@ -54,16 +54,10 @@ export function Contact() {
     sending.current = true;
     setStatus("sending");
     try {
-      const stub =
-        process.env.NODE_ENV !== "production" &&
-        new URLSearchParams(window.location.search).get("sendStub") === "fail"
-          ? "fail"
-          : undefined;
       // The server checks everything again; the trap field travels with the values.
       const result = await submitEnquiry({
         ...values,
         [HONEYPOT_FIELD]: String(data.get(HONEYPOT_FIELD) ?? ""),
-        stub,
       });
       if (result.status === "sent") {
         setStatus("sent");

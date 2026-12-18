@@ -19,7 +19,7 @@ export type EnquiryResult =
   | { status: "invalid"; errors: EnquiryErrors }
   | { status: "failed" };
 
-type Deliver = (values: EnquiryValues, simulate?: "fail") => Promise<void>;
+type Deliver = (values: EnquiryValues) => Promise<void>;
 
 function text(value: unknown): string | null {
   return typeof value === "string" ? value : null;
@@ -54,11 +54,8 @@ export async function processEnquiry(input: unknown, deliver: Deliver = deliverE
   const errors = validateEnquiry(values);
   if (Object.keys(errors).length > 0) return { status: "invalid", errors };
 
-  // The test switch works only outside production.
-  const simulate = process.env.NODE_ENV !== "production" && raw.stub === "fail" ? "fail" : undefined;
-
   try {
-    await deliver(values, simulate);
+    await deliver(values);
     return { status: "sent" };
   } catch (error) {
     // Log the reason only, never the visitor's data.
