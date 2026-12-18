@@ -98,6 +98,8 @@
 
 Кожна секція головної — окремий компонент у `src/components/sections/`; `page.tsx` лише складає їх. Секції не є компонентами дизайн-системи: історій і сторінок у Storybook для них не створюй. Ширина контенту й відстані між секціями — лише через токени розкладки.
 
+- Шапка і футер — лише в `src/app/layout.tsx`, сторінки їх не повторюють.
+
 ## Компоненти
 
 Вісім компонентів у `src/components/<Назва>/`: `<Назва>.tsx`, `<Назва>.stories.tsx` (одна інтерактивна історія `Playground` з Controls), `<Назва>.mdx`. `className` компоненти не приймають (`Tooltip` теж). Зміна компонента означає оновлення історії, документації й цієї таблиці.
@@ -144,7 +146,7 @@
 
 ## Шляхи
 
-- Сторінка й layout: `src/app/page.tsx`, `src/app/layout.tsx`
+- Сторінка й layout (шапка, футер, обгортка): `src/app/page.tsx`, `src/app/layout.tsx`
 - Токени й шрифти: `src/app/globals.css`, `src/app/fonts.ts`
 - Компоненти, історії та документація: `src/components/`
 - Сторінка токенів Storybook: `src/foundations/Tokens.mdx`
@@ -157,6 +159,7 @@
 
 ## Посилання
 
+- Навігація і футер, спільні для всіх сторінок: [docs/layout.md](docs/layout.md)
 - Production website: https://portfolio-system-blue.vercel.app
 - Published Storybook: https://portfolio-system-blue.vercel.app/storybook/
 - GitHub repository: https://github.com/Polishchuk04/portfolio-system
