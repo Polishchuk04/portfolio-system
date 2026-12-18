@@ -58,11 +58,13 @@ export function Approach() {
                   {stage.steps.map((step, stepIndex) => (
                     <li key={step} className="relative w-fit">
                       {step}
-                      {/* Points back at testing. Hidden when the content is too narrow to fit the label. */}
+                      {/* Points back at testing. Hidden when the content is too narrow to fit the label; the label
+                          takes two lines where one line would run into the side margins. */}
                       {last && stepIndex === stage.steps.length - 1 && (
                         <span className="absolute inset-y-0 left-full ml-2 hidden w-8 @xs:block">
                           <span className="absolute bottom-full left-0 -ml-2 translate-y-2 font-serif text-card-title whitespace-nowrap italic text-ink-muted md:left-full md:ml-4 md:translate-y-4 lg:left-0 lg:ml-0 lg:translate-y-2 xl:left-full xl:ml-4 xl:translate-y-4">
-                            review &amp; improve
+                            <span className="block md:inline lg:block @7xl:inline">review &amp;</span>{" "}
+                            <span className="block md:inline lg:block @7xl:inline">improve</span>
                           </span>
                           <svg
                             viewBox="0 0 32 32"

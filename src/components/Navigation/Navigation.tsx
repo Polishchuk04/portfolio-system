@@ -79,7 +79,8 @@ export function Navigation({ active, cvHref = "/cv.pdf", unavailable = [], hidde
 
   return (
     <header onBlur={onBlur} className="relative flex items-center justify-between gap-4 py-4 font-sans">
-      <Link href="/#hero" className={`text-brand text-accent ${pressed} ${focusRing}`}>
+      {/* 48px tall hit area; the header centres it, so the name does not move. */}
+      <Link href="/#hero" className={`inline-flex min-h-12 items-center text-brand text-accent ${pressed} ${focusRing}`}>
         Vladyslava Polishchuk
       </Link>
 
