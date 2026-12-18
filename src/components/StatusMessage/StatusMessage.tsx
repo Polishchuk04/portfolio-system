@@ -27,10 +27,12 @@ export function StatusMessage({ status, children, ref }: StatusMessageProps) {
       tabIndex={-1}
       className={`flex items-start gap-3 rounded-card p-6 font-sans text-body text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${styles[status]}`}
     >
+      {/* One text line high, so the icon is centred on the first line. */}
+      <span className="flex h-6 shrink-0 items-center">
       {success ? (
         <svg
           aria-hidden="true"
-          className="mt-2 size-4 shrink-0 text-accent"
+          className="size-4 text-accent"
           viewBox="0 0 16 16"
           fill="none"
           stroke="currentColor"
@@ -43,7 +45,7 @@ export function StatusMessage({ status, children, ref }: StatusMessageProps) {
       ) : (
         <svg
           aria-hidden="true"
-          className="mt-2 size-4 shrink-0 text-danger"
+          className="size-4 text-danger"
           viewBox="0 0 16 16"
           fill="none"
           stroke="currentColor"
@@ -54,6 +56,7 @@ export function StatusMessage({ status, children, ref }: StatusMessageProps) {
           <path d="M8 4.5v4M8 11.5v0" />
         </svg>
       )}
+      </span>
       <p>{children}</p>
     </div>
   );
