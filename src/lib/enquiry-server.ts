@@ -7,6 +7,7 @@ import {
   type EnquiryValues,
 } from "./enquiry";
 import { deliverEnquiry } from "./mail";
+import { allowEnquiry } from "./rate-limit";
 
 /**
  * What the form gets back.
@@ -27,9 +28,15 @@ function text(value: unknown): string | null {
 
 /**
  * Handles one enquiry on the server. The request is untrusted, so every field is checked again,
- * whatever the form already checked. `deliver` is a parameter only so it can be replaced in checks.
+ * whatever the form already checked. `visitor` is the client address, used for the rate limit.
+ * `deliver` and `allow` are parameters only so they can be replaced in checks.
  */
-export async function processEnquiry(input: unknown, deliver: Deliver = deliverEnquiry): Promise<EnquiryResult> {
+export async function processEnquiry(
+  input: unknown,
+  visitor: string,
+  deliver: Deliver = deliverEnquiry,
+  allow: (visitor: string) => boolean = allowEnquiry,
+): Promise<EnquiryResult> {
   if (typeof input !== "object" || input === null) return { status: "failed" };
   const raw = input as Record<string, unknown>;
 
@@ -53,6 +60,12 @@ export async function processEnquiry(input: unknown, deliver: Deliver = deliverE
 
   const errors = validateEnquiry(values);
   if (Object.keys(errors).length > 0) return { status: "invalid", errors };
+
+  // Too many enquiries: same answer as a delivery failure, so the form keeps what was typed.
+  if (!allow(visitor)) {
+    console.error("Enquiry rejected: rate limit reached.");
+    return { status: "failed" };
+  }
 
   try {
     await deliver(values);
