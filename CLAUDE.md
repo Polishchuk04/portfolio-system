@@ -41,7 +41,7 @@
 | `ink-muted` | `#6b625d` | другорядний і недоступний текст, межі полів, фон `Tooltip` |
 | `line` | `#ddd2cb` | лише декоративні лінії |
 | `surface` | `#f7f3f1` | фон полів, hover і disabled |
-| `danger` | `#b45309` | лише помилки |
+| `danger` | `#d71920` | лише помилки |
 
 Похідні від `accent`, не нові кольори: `accent-darkened` (на 20% темніший, hover основної кнопки), `accent-glow` (підсвітка 22%, фокус поля).
 
@@ -117,7 +117,7 @@
 - `Button` secondary: бордові текст і межа, без заливки. Це дизайнерське рішення, не замінюй на `ink` чи `ink-muted`. Hover: `surface`.
 - `Button` primary hover: `accent-darkened` з плавним переходом.
 - `Button` loading: ті самі колір і межа, що в default, без hover, курсор `progress`; напис `loadingLabel`; `aria-busy` і `aria-disabled`, у порядку Tab залишається, повторні натискання заблоковані.
-- Форма Contact: помилки лише після `Send enquiry` (`noValidate`, власна перевірка в `src/lib/enquiry.ts`): `ErrorSummary` над формою з фокусом на ньому, біля поля текст з іконкою, `aria-invalid`. Дані при помилці не очищаються. Дані йдуть у Server Function `submitEnquiry` (`src/app/actions.ts`), яка повторно перевіряє всі поля на сервері (`src/lib/enquiry-server.ts`), має honeypot-поле `website` і повертає `sent`/`invalid`/`failed`. Доставка — тимчасова заглушка `deliverEnquiry` (`src/lib/mail.ts`): у розробці успіх через 1,2 с, збій при `?sendStub=fail`; у продакшн-збірці завжди збій, доки не підключено Resend.
+- Форма Contact: помилки лише після `Send enquiry` (`noValidate`, власна перевірка в `src/lib/enquiry.ts`): `ErrorSummary` над формою з фокусом на ньому, біля поля текст з іконкою, `aria-invalid`. Дані при помилці не очищаються. Дані йдуть у Server Function `submitEnquiry` (`src/app/actions.ts`), яка повторно перевіряє всі поля на сервері (`src/lib/enquiry-server.ts`), має honeypot-поле `website` і повертає `sent`/`invalid`/`failed`. Доставка — `deliverEnquiry` (`src/lib/mail.ts`) через Resend; змінні `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` читаються лише на сервері; email відвідувача в `replyTo`; успіх показується лише після відповіді Resend без помилки, інакше збій.
 - `FormField`: `neutral` — межа `ink-muted`, фон `surface`, hover — межа `accent`; `accent` (Contact) — межа `accent`, фон `canvas`, підпис `text-caption` капсом `accent`, hover — тонка внутрішня лінія 1px `accent` на 85% поруч із межею, без зміни заливки й без підсвітки; focus — повна внутрішня лінія (рамка 2px разом) і єдиний стан із `accent-glow`; error — `danger`, іконка й повідомлення; disabled — пунктирна межа й пояснення.
 - Меню: hover — тонке підкреслення; активний пункт — постійне бордове підкреслення, насиченість 400. Мобільне меню відкривається поверх сторінки, «Download CV» у ньому рядком під лінією.
 - `WorkCard` hover (лише з `href`): бордова назва з тонким підкресленням і стрілка ↗.
