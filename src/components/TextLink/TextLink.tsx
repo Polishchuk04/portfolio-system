@@ -8,6 +8,8 @@ type TextLinkProps = {
   href?: ComponentProps<typeof Link>["href"];
   /** `body` for calls to action, `caption` for secondary links such as in a section header. */
   size?: "body" | "caption";
+  /** `light` is for an `accent` background, such as the footer. */
+  tone?: "default" | "light";
   /** The page does not exist yet: muted, stays focusable, but is not a link. */
   disabled?: boolean;
   /** Hint shown in a Tooltip on a disabled link. */
@@ -18,12 +20,18 @@ type TextLinkProps = {
 const sizes = { body: "text-body", caption: "text-caption" };
 
 const base =
-  "inline-flex min-h-12 items-center gap-2 rounded-control font-sans focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "inline-flex min-h-12 items-center gap-2 rounded-control font-sans focus-visible:outline-2 focus-visible:outline-offset-2";
+
+const tones = {
+  default: { link: "text-accent focus-visible:outline-accent", disabled: "text-ink-muted focus-visible:outline-accent" },
+  light: { link: "text-canvas focus-visible:outline-canvas", disabled: "text-line focus-visible:outline-canvas" },
+};
 
 /** A standalone text link with an up-right arrow. */
 export function TextLink({
   href,
   size = "body",
+  tone = "default",
   disabled = false,
   disabledReason = "Coming soon",
   children,
@@ -39,7 +47,7 @@ export function TextLink({
           aria-disabled="true"
           aria-describedby={reasonId}
           tabIndex={0}
-          className={`${base} ${sizes[size]} cursor-not-allowed text-ink-muted`}
+          className={`${base} ${sizes[size]} ${tones[tone].disabled} cursor-not-allowed`}
         >
           {children}
           {arrow}
@@ -49,7 +57,7 @@ export function TextLink({
   }
 
   return (
-    <Link href={href} className={`group ${base} ${sizes[size]} text-accent active:opacity-60`}>
+    <Link href={href} className={`group ${base} ${sizes[size]} ${tones[tone].link} active:opacity-60`}>
       {/* Only the label is underlined; the arrow grows, like the icon of "Download CV". */}
       <span className="underline-offset-8 group-hover:underline">{children}</span>
       <span

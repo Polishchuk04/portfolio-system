@@ -7,16 +7,26 @@ const meta = {
   component: TextLink,
   argTypes: {
     size: { control: 'select', options: ['body', 'caption'] },
+    tone: { control: 'select', options: ['default', 'light'] },
     disabled: { control: 'boolean' },
     disabledReason: { control: 'text' },
   },
-  args: { children: 'Get in touch', href: '#contact', size: 'body', disabled: false, disabledReason: 'Coming soon' },
+  args: { children: 'Get in touch', href: '#contact', size: 'body', tone: 'default', disabled: false, disabledReason: 'Coming soon' },
   parameters: {
-    controls: { include: ['size', 'disabled', 'disabledReason'] },
+    controls: { include: ['size', 'tone', 'disabled', 'disabledReason'] },
   },
 } satisfies Meta<typeof TextLink>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Playground: Story = {};
+export const Playground: Story = {
+  // The light tone is for an `accent` background, so the canvas follows the control.
+  decorators: [
+    (Story, { args }) => (
+      <div className={args.tone === 'light' ? 'bg-accent p-6' : ''}>
+        <Story />
+      </div>
+    ),
+  ],
+};

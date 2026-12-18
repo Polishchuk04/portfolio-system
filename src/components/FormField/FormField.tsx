@@ -1,8 +1,12 @@
 import { useId, type ComponentProps, type ReactNode } from "react";
 
-export type FormFieldProps = Omit<ComponentProps<"input">, "className" | "children"> & {
+type CommonProps = {
   /** Visible label above the field. */
   label: ReactNode;
+  /** `neutral` is the quiet default; `accent` has an `accent` border and a small `accent` label in capitals. */
+  tone?: "neutral" | "accent";
+  /** Short helper text under the field, linked to it. */
+  hint?: ReactNode;
   /** Marks the value as invalid: `danger` border and a message under the field. */
   error?: boolean;
   /** Message shown with an icon under an invalid field. */
@@ -11,31 +15,60 @@ export type FormFieldProps = Omit<ComponentProps<"input">, "className" | "childr
   disabledReason?: ReactNode;
 };
 
+type SingleLineProps = CommonProps &
+  Omit<ComponentProps<"input">, "className" | "children"> & { multiline?: false };
+
+type MultiLineProps = CommonProps &
+  Omit<ComponentProps<"textarea">, "className" | "children"> & {
+    /** A text area for longer answers; it can be stretched vertically. */
+    multiline: true;
+  };
+
+export type FormFieldProps = SingleLineProps | MultiLineProps;
+
 const base =
-  "h-12 w-full rounded-control border bg-surface px-4 font-sans text-body placeholder:text-ink-muted focus-visible:border-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent focus-visible:accent-glow";
+  "w-full rounded-control border font-sans text-body placeholder:text-ink-muted focus-visible:border-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent focus-visible:accent-glow";
+
+const fills = { neutral: "bg-surface", accent: "bg-canvas" };
 
 const states = {
-  default: "border-ink-muted text-ink outline-accent hover:border-accent",
-  error: "border-danger text-ink outline-accent",
-  disabled: "cursor-not-allowed border-dashed border-ink-muted text-ink-muted",
+  neutral: {
+    default: "border-ink-muted text-ink outline-accent hover:border-accent",
+    error: "border-danger text-ink outline-accent",
+    disabled: "cursor-not-allowed border-dashed border-ink-muted text-ink-muted",
+  },
+  accent: {
+    default: "border-accent text-ink outline-accent hover:accent-glow",
+    error: "border-danger text-ink outline-accent",
+    disabled: "cursor-not-allowed border-dashed border-ink-muted text-ink-muted",
+  },
+};
+
+const labels = {
+  neutral: "text-body text-ink",
+  accent: "text-caption uppercase text-accent",
 };
 
 /**
- * Single-line text input with a label above it.
+ * Text input with a label above it: one line, or a text area with `multiline`.
  */
-export function FormField({
-  label,
-  error = false,
-  errorText = "Check this field.",
-  disabled = false,
-  disabledReason = "This field is not available right now.",
-  id,
-  type = "text",
-  "aria-describedby": ariaDescribedBy,
-  ...rest
-}: FormFieldProps) {
+export function FormField(props: FormFieldProps) {
+  const {
+    label,
+    tone = "neutral",
+    hint,
+    error = false,
+    errorText = "Check this field.",
+    disabled = false,
+    disabledReason = "This field is not available right now.",
+    id,
+    "aria-describedby": ariaDescribedBy,
+    multiline,
+    ...rest
+  } = props;
   const generatedId = useId();
   const inputId = id ?? generatedId;
+  const hintId = `${inputId}-hint`;
   const errorId = `${inputId}-error`;
   const reasonId = `${inputId}-reason`;
   // A disabled field cannot be corrected, so it shows no error.
@@ -43,27 +76,46 @@ export function FormField({
   const describedBy =
     [
       ariaDescribedBy,
+      hint ? hintId : undefined,
       invalid && errorText ? errorId : undefined,
       disabled && disabledReason ? reasonId : undefined,
     ]
       .filter(Boolean)
       .join(" ") || undefined;
   const state = disabled ? "disabled" : invalid ? "error" : "default";
+  const shared = {
+    id: inputId,
+    disabled,
+    "aria-invalid": invalid || undefined,
+    "aria-describedby": describedBy,
+  };
+  const classes = `${base} ${fills[tone]} ${states[tone][state]}`;
 
   return (
     <div className="flex w-full flex-col gap-2 font-sans">
-      <label htmlFor={inputId} className="text-body text-ink">
+      <label htmlFor={inputId} className={labels[tone]}>
         {label}
       </label>
-      <input
-        {...rest}
-        id={inputId}
-        type={type}
-        disabled={disabled}
-        aria-invalid={invalid || undefined}
-        aria-describedby={describedBy}
-        className={`${base} ${states[state]}`}
-      />
+      {multiline ? (
+        <textarea
+          rows={3}
+          {...(rest as Omit<ComponentProps<"textarea">, "className" | "children">)}
+          {...shared}
+          className={`${classes} resize-y px-4 py-3`}
+        />
+      ) : (
+        <input
+          type="text"
+          {...(rest as Omit<ComponentProps<"input">, "className" | "children">)}
+          {...shared}
+          className={`${classes} h-12 px-4`}
+        />
+      )}
+      {hint ? (
+        <p id={hintId} className="text-caption text-ink-muted">
+          {hint}
+        </p>
+      ) : null}
       {disabled && disabledReason ? (
         <p id={reasonId} className="text-caption text-ink-muted">
           {disabledReason}

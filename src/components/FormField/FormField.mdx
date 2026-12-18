@@ -6,29 +6,37 @@ import * as FormFieldStories from './FormField.stories';
 
 # FormField
 
-A single-line text input with a visible label above it and an optional message below. It renders a real `<label>` and `<input>`, so clicking the label focuses the field and screen readers announce both.
+A text input with a visible label above it and optional messages below: one line, or a text area with `multiline`. It renders a real `<label>` and `<input>` or `<textarea>`, so clicking the label focuses the field and screen readers announce both.
 
 ## Props
 
 - `label`: required. The text above the field.
+- `tone`: `'neutral'` (default) or `'accent'`. See Variants.
+- `multiline`: `false` (default). `true` renders a text area, 3 rows high at first, that the user can stretch vertically. Use it for longer answers, such as a message; it takes the attributes of `<textarea>` (`rows`, `maxLength`) instead of `<input>`.
+- `hint`: short helper text under the field, for example "Maximum 1,000 characters." It is linked to the field with `aria-describedby`.
 - `error`: `false` (default). Marks the value as invalid.
 - `errorText`: message under an invalid field. Default: "Check this field." Always pass a specific message that says how to fix the value.
 - `disabled`: `false` (default). The field cannot be edited or focused.
 - `disabledReason`: text under a disabled field. Default: "This field is not available right now." Always pass a specific reason.
 - `placeholder`: example of the expected value, shown while the field is empty. None by default.
 - `defaultValue` or `value` with `onChange`: the content of the field. The "value" control in the Controls panel sets the starting content.
-- `type`: `'text'` by default.
-- Other attributes of `<input>` (`name`, `required`, `autoComplete`, `onBlur` and so on) are passed through. `className` is not accepted.
+- `type`: `'text'` by default (single-line only).
+- Other attributes of `<input>` or `<textarea>` (`name`, `required`, `autoComplete`, `onBlur` and so on) are passed through. `className` is not accepted.
 
 ## Variants
 
-One variant. The width follows the container.
+The width follows the container. Two tones:
+
+- **`neutral`** (default): `surface` fill, `ink-muted` border, label in `text-body` and `ink`.
+- **`accent`**: `canvas` fill, `accent` border, label in small capitals (`text-caption`, `accent`). Hover adds the soft `accent` glow instead of changing the border, because the border is already `accent`. Focus, error and disabled behave as in `neutral`. It is used in the Contact section.
 
 ## Contrast
 
-- **Label** against the page: `ink` on `canvas`, 15.2:1.
+- **Label** against the page: `ink` on `canvas`, 15.2:1; in the `accent` tone `accent` on `canvas`, 10.46:1.
 - **Value**: `ink` on `surface`, 13.9:1.
-- **Placeholder**: `ink-muted` on `surface`, 5.39:1.
+- **Placeholder**: `ink-muted` on `surface`, 5.39:1; in the `accent` tone `ink-muted` on `canvas`, 5.9:1.
+- **Helper text**: `ink-muted` on `canvas`, 5.9:1.
+- **Border of the `accent` tone** against the page: `accent`, 10.46:1.
 - **Default border** against the page: `ink-muted`, 5.9:1.
 - **Hover border**: `accent` on `canvas`, 10.46:1; against the field fill `surface`, 9.57:1.
 - **Focus frame** against the page: `accent`, 10.46:1; against the field fill `surface`, 9.57:1. The soft glow is decoration and is not counted as the indicator.
@@ -39,8 +47,8 @@ One variant. The width follows the container.
 
 ## States
 
-- **Default**: `surface` fill, `ink-muted` border.
-- **Hover**: the border turns `accent`, as in `Button`. A disabled or invalid field does not change.
+- **Default**: `surface` fill and `ink-muted` border (`neutral`); `canvas` fill and `accent` border (`accent`).
+- **Hover**: the border turns `accent`, as in `Button` (`neutral`); the `accent` tone gets the soft glow. A disabled or invalid field does not change.
 - **Focus**: a single thick `accent` frame on the edge of the field with a soft `accent` glow around it (`accent-glow` utility in `globals.css`). The field does not change size. On an invalid field the frame replaces the `danger` border; the message stays. Click the field or press Tab to see it.
 - **Focus on an invalid field** keeps the error message and icon, so the error does not rely on the border color.
 - **Filled**: the value is shown in `ink`. Type in the field or use the "value" control.
@@ -49,18 +57,18 @@ One variant. The width follows the container.
 
 ## Tokens
 
-- Colors: `ink`, `ink-muted`, `surface`, `accent`, `danger`.
-- Text: `text-body` for the label and value, `text-caption` for the error message and the explanation, `font-sans`.
+- Colors: `ink`, `ink-muted`, `surface`, `canvas`, `accent`, `danger`.
+- Text: `text-body` for the label and value, `text-caption` for the error message, helper text, explanation and the `accent` label, `font-sans`.
 - Radius: `rounded-control`.
-- Spacing steps: `2`, `4`; field height step `12`.
+- Spacing steps: `2`, `3`, `4`; field height step `12`; the text area has no fixed height.
 
 ## When to use
 
-- For a short, single-line answer: name, email, subject.
+- For a short answer: name, email, subject.
+- With `multiline`, for a longer answer such as a message.
 
 ## When not to use
 
-- For long text, such as a message: this component is a single line.
 - For a choice from a list, use a select, radio buttons or checkboxes.
 - Don't replace the label with a placeholder. The placeholder disappears when the user types.
 
@@ -71,6 +79,14 @@ import { FormField } from '@/components/FormField/FormField';
 
 <FormField label="Name" name="name" autoComplete="name" />
 <FormField label="Email" placeholder="name@example.com" />
+<FormField
+  tone="accent"
+  multiline
+  label="Message"
+  name="message"
+  hint="Maximum 1,000 characters."
+  maxLength={1000}
+/>
 <FormField label="Email" disabled disabledReason="Email cannot be changed here." />
 <FormField
   label="Email"

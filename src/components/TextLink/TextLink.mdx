@@ -12,6 +12,7 @@ A standalone text link with an up-right arrow, for a quieter action next to a Bu
 
 - `href`: where the link leads. Without it the link is disabled.
 - `size`: `'body'` (default) or `'caption'`.
+- `tone`: `'default'` (`accent` text) or `'light'` (`canvas` text for an `accent` background, such as the footer).
 - `disabled`: `false` (default). Also applies when there is no `href`.
 - `disabledReason`: hint shown in a Tooltip on hover, focus and tap. Default: "Coming soon".
 - `children`: the label. The arrow is added by the component and hidden from screen readers.
@@ -22,16 +23,18 @@ A standalone text link with an up-right arrow, for a quieter action next to a Bu
 - **Hover**: thin underline under the label only; the arrow grows slightly, as the icon of "Download CV" does.
 - **Pressed**: fades briefly.
 - **Focus** (keyboard): an `accent` outline; the arrow grows too. With reduced motion, it changes size without animation. A disabled link never moves.
-- **Disabled**: `ink-muted`, "not allowed" cursor, Tooltip with the reason; focusable, announced as a disabled link.
+- **Disabled**: `ink-muted` (`line` in the light tone), "not allowed" cursor, Tooltip with the reason; focusable, announced as a disabled link.
+- **Light tone**: the same states in `canvas`; the focus outline is `canvas`.
 
 ## Contrast
 
 - `accent` on `canvas`, 10.46:1.
 - Disabled: `ink-muted` on `canvas`, 5.9:1.
+- Light tone: `canvas` on `accent`, 10.46:1; disabled `line` on `accent`, 7.1:1; focus outline `canvas` on `accent`, 10.46:1.
 
 ## Tokens
 
-- Colors: `accent`, `ink-muted`.
+- Colors: `accent`, `ink-muted`, `canvas`, `line` (light tone only).
 - Text: `text-body`, `text-caption`, `font-sans`; the disabled hint comes from `Tooltip`.
 - Radius: `rounded-control`.
 - Spacing step `2`; minimum height step `12`.
@@ -39,6 +42,7 @@ A standalone text link with an up-right arrow, for a quieter action next to a Bu
 ## When to use
 
 - "Get in touch", "View all projects".
+- With `tone="light"`, the LinkedIn link in the footer.
 
 ## When not to use
 
@@ -52,6 +56,7 @@ import { TextLink } from '@/components/TextLink/TextLink';
 
 <TextLink href="/#work">Explore</TextLink>
 <TextLink disabled size="caption">View all projects</TextLink>
+<TextLink tone="light" href="https://www.linkedin.com/in/…">LinkedIn</TextLink>
 ```
 
 ## Playground

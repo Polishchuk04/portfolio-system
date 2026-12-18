@@ -53,7 +53,7 @@
 | `text-caption` | 15px / 400 | описи, пояснення під полями й кнопками |
 | `text-body` | 16px / 400 | основний текст, кнопки, меню |
 | `text-card-title` | 18px / 400 | назва проєкту |
-| `text-brand` | 20px / 600 | імʼя в шапці й футері |
+| `text-brand` | 20px / 600 | імʼя в шапці |
 | `text-lead` | 22px / 400 | вступний абзац |
 | `text-heading` | 28px / 600 | заголовки секцій, з `font-serif` |
 | `text-display` | 68px (40px на ≤1000px) / 700 | головний заголовок, з `font-serif` |
@@ -62,7 +62,7 @@
 
 Шрифти (`src/app/fonts.ts`): `font-sans` Inter, `font-serif` Playfair Display.
 
-У секціях сторінки `font-serif` використовується також: заголовки секцій About me і My design approach — `text-display font-normal`; назви етапів — `text-heading font-normal`; виділені фрази й результати етапів — `text-lead italic`; номери етапів і помітки зі стрілкою (`start here`, `review & improve`) — `text-card-title italic`.
+У секціях сторінки `font-serif` використовується також: заголовки секцій About me і My design approach — `text-display font-normal`; слоган Contact — питання `text-heading font-normal` (`ink`) і курсивна відповідь `text-display font-normal` (`accent`); назви етапів — `text-heading font-normal`; виділені фрази й результати етапів — `text-lead italic`; номери етапів і помітки зі стрілкою (`start here`, `review & improve`) — `text-card-title italic`.
 
 ### Форма та layout
 
@@ -104,17 +104,17 @@
 | Компонент | Варіанти та пропси | Стани | Правила |
 | --- | --- | --- | --- |
 | `Button` | `variant` `primary`/`secondary`, `size` `md`/`lg`, `href`, `disabledReason` | default, hover, focus, disabled | Одна основна кнопка на екран або секцію. `disabledReason=""` лише коли причину пояснює `Tooltip` |
-| `FormField` | `label`, `placeholder`, `error`, `errorText`, `disabledReason` та атрибути `input` | default, hover, focus, заповнене, error, disabled | Лише один рядок; `placeholder` не замінює підпис |
+| `FormField` | `label`, `tone` `neutral`/`accent`, `multiline`, `hint`, `placeholder`, `error`, `errorText`, `disabledReason` та атрибути `input`/`textarea` | default, hover, focus, заповнене, error, disabled | Один рядок, а з `multiline` — багаторядкове поле з розтягуванням лише по вертикалі; `placeholder` не замінює підпис; `accent` — у секції Contact |
 | `WorkCard` | `cover`, `title`, `description`, `href`, `unavailableReason` | default, hover, focus, disabled (без `href`) | Без вкладених кнопок і посилань; під заголовком секції рівня 2 |
 | `Navigation` | `active`, `unavailable`, `hidden`, `cvHref` (`null`, поки файлу немає) | default, hover, pressed, focus, active, unavailable, відкрите меню | Один раз на сторінці; бокові поля задає сторінка |
-| `TextLink` | `size` `body`/`caption`, `href`, `disabled`, `disabledReason` | default, hover, pressed, focus, disabled | Окремі дії («Get in touch»); не основна дія й не всередині тексту |
+| `TextLink` | `size` `body`/`caption`, `tone` `default`/`light`, `href`, `disabled`, `disabledReason` | default, hover, pressed, focus, disabled | Окремі дії («Get in touch»); не основна дія й не всередині тексту; `light` — на фоні `accent` (футер) |
 | `Tooltip` | `id`, `text`, `position` `fixed`/`cursor`, `inset`, `fill` | прихований, показаний, закритий | Лише пояснення недоступного; усередині один фокусований елемент |
 
 ## Вигляд і поведінка
 
 - `Button` secondary: бордові текст і межа, без заливки. Це дизайнерське рішення, не замінюй на `ink` чи `ink-muted`. Hover: `surface`.
 - `Button` primary hover: `accent-darkened` з плавним переходом.
-- `FormField`: межа `ink-muted`; hover — межа `accent`; focus — одна рамка 2px `accent` і `accent-glow`; error — `danger`, іконка й повідомлення; disabled — пунктирна межа й пояснення.
+- `FormField`: `neutral` — межа `ink-muted`, фон `surface`, hover — межа `accent`; `accent` (Contact) — межа `accent`, фон `canvas`, підпис `text-caption` капсом `accent`, hover — `accent-glow`; focus — одна рамка 2px `accent` і `accent-glow`; error — `danger`, іконка й повідомлення; disabled — пунктирна межа й пояснення.
 - Меню: hover — тонке підкреслення; активний пункт — постійне бордове підкреслення, насиченість 400. Мобільне меню відкривається поверх сторінки, «Download CV» у ньому рядком під лінією.
 - `WorkCard` hover (лише з `href`): бордова назва з тонким підкресленням і стрілка ↗.
 - `WorkCard` disabled: обкладинка й назва не змінюють кольору.
@@ -125,7 +125,7 @@
   - Не змінюй позиціонування й затримку `Tooltip` без мого погодження.
 - Недоступне на сайті (немає сторінки чи файлу): приглушене, без переходу, без постійних підписів; «Coming soon» лише в `Tooltip`.
 - «Download CV» вмикається сам, коли зʼявиться `public/cv.pdf` (перевірка під час збірки).
-- Footer (секція `sections/Footer.tsx`, не компонент системи): смуга `accent` на всю ширину, текст `canvas`, без кнопок і посилань. Заголовок — `font-serif text-heading font-normal`, імʼя — `text-brand`, решта тексту 400.
+- Footer (секція `sections/Footer.tsx`, не компонент системи): смуга `accent` на всю ширину, текст `canvas`, без кнопок і закликів до співпраці. Дві рівні половини від 1024px: ліворуч імʼя (`font-serif text-heading font-normal italic`), праворуч роль (`text-caption`) і LinkedIn (`TextLink` `tone="light"`; недоступний з підказкою `Coming soon`, доки немає адреси).
 
 ## Доступність
 

@@ -6,8 +6,11 @@ const meta = {
   title: 'Components/FormField',
   component: FormField,
   argTypes: {
+    tone: { control: 'select', options: ['neutral', 'accent'] },
+    multiline: { control: 'boolean' },
     value: { control: 'text' },
     placeholder: { control: 'text' },
+    hint: { control: 'text' },
     error: { control: 'boolean' },
     errorText: { control: 'text' },
     disabled: { control: 'boolean' },
@@ -15,6 +18,9 @@ const meta = {
   },
   args: {
     label: 'Email',
+    tone: 'neutral',
+    multiline: false,
+    hint: '',
     value: '',
     placeholder: 'name@example.com',
     error: false,
@@ -23,7 +29,9 @@ const meta = {
     disabledReason: 'Email cannot be changed here.',
   },
   parameters: {
-    controls: { include: ['value', 'placeholder', 'error', 'errorText', 'disabled', 'disabledReason'] },
+    controls: {
+      include: ['tone', 'multiline', 'value', 'placeholder', 'hint', 'error', 'errorText', 'disabled', 'disabledReason'],
+    },
   },
   // The control sets the starting text, so the field stays editable; a new key remounts it.
   render: ({ value, ...args }) => <FormField {...args} key={String(value)} defaultValue={value} />,
