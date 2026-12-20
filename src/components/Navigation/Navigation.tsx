@@ -8,7 +8,7 @@ import { Tooltip } from "@/components/Tooltip/Tooltip";
 
 const items = [
   { id: "work", label: "Work", href: "/#work" },
-  { id: "about", label: "About", href: "/#about" },
+  { id: "about", label: "About", href: "/about" },
   { id: "contact", label: "Contact", href: "/#contact" },
 ] as const;
 
