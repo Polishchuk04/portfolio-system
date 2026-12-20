@@ -40,7 +40,7 @@
 
 **Зміст**
 
-- `Vladyslava Polishchuk` (`text-brand font-normal`: розмір як в імені шапки, насиченість 400; колір `canvas`)
+- `Vladyslava Polishchuk` (`text-brand font-normal`: розмір як в імені шапки, насиченість 400; колір `canvas`): посилання на початок головної (`/#hero`), як імʼя в шапці; hover — підкреслення, фокус — контур `canvas`
 - `UI/UX Designer · Based in London` (`text-caption`)
 - `LinkedIn` ↗: адреса в `src/lib/profiles.ts`, відкривається в новій вкладці
 
