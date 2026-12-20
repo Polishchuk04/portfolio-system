@@ -17,7 +17,7 @@ export function AboutCta() {
         </em>
       </p>
       <div className="w-full md:w-auto lg:shrink-0">
-        <Button href="/#contact" fullWidth>
+        <Button href="/contact" fullWidth>
           Contact me
         </Button>
       </div>

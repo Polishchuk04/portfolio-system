@@ -10,6 +10,8 @@ type TextLinkProps = {
   size?: "body" | "caption";
   /** `light` is for an `accent` background, such as the footer. */
   tone?: "default" | "light";
+  /** `inline` hugs its content; `row` fills the width of its parent, with a divider above and the arrow at the end. */
+  layout?: "inline" | "row";
   /** The page does not exist yet: muted, stays focusable, but is not a link. */
   disabled?: boolean;
   /** Hint shown in a Tooltip on a disabled link. */
@@ -19,8 +21,14 @@ type TextLinkProps = {
 
 const sizes = { body: "text-body", caption: "text-caption" };
 
-const base =
-  "inline-flex min-h-12 items-center gap-2 rounded-control font-sans focus-visible:outline-2 focus-visible:outline-offset-2";
+const base = "min-h-12 items-center gap-2 font-sans focus-visible:outline-2 focus-visible:outline-offset-2";
+
+// `row` is always `text-body`; the divider follows the tone.
+const layouts = {
+  inline: { box: "inline-flex rounded-control", text: null },
+  row: { box: "flex w-full justify-between border-t py-3", text: "text-body" },
+};
+const dividers = { default: "border-line", light: "border-canvas/30" };
 
 const tones = {
   default: { link: "text-accent focus-visible:outline-accent", disabled: "text-ink-muted focus-visible:outline-accent" },
@@ -32,22 +40,27 @@ export function TextLink({
   href,
   size = "body",
   tone = "default",
+  layout = "inline",
   disabled = false,
   disabledReason = "Coming soon",
   children,
 }: TextLinkProps) {
   const reasonId = useId();
   const arrow = <span aria-hidden="true">↗</span>;
+  const row = layout === "row";
+  // Addresses on other sites open in a new tab.
+  const external = typeof href === "string" && /^https?:\/\//.test(href);
+  const box = `${base} ${layouts[layout].box} ${layouts[layout].text ?? sizes[size]} ${row ? dividers[tone] : ""}`;
 
   if (disabled || href === undefined) {
     return (
-      <Tooltip id={reasonId} text={disabledReason} inset>
+      <Tooltip id={reasonId} text={disabledReason} inset fill={row}>
         <span
           role="link"
           aria-disabled="true"
           aria-describedby={reasonId}
           tabIndex={0}
-          className={`${base} ${sizes[size]} ${tones[tone].disabled} cursor-not-allowed`}
+          className={`${box} ${tones[tone].disabled} cursor-not-allowed`}
         >
           {children}
           {arrow}
@@ -57,7 +70,11 @@ export function TextLink({
   }
 
   return (
-    <Link href={href} className={`group ${base} ${sizes[size]} ${tones[tone].link} active:opacity-60`}>
+    <Link
+      href={href}
+      {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+      className={`group ${box} ${tones[tone].link} active:opacity-60`}
+    >
       {/* Only the label is underlined; the arrow grows, like the icon of "Download CV". */}
       <span className="underline-offset-8 group-hover:underline">{children}</span>
       <span

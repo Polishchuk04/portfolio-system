@@ -18,7 +18,7 @@
 
 - `Vladyslava Polishchuk` ліворуч, веде на `/#hero`
 - `About` → `/about` (сторінка About)
-- `Contact` → `/#contact`
+- `Contact` → `/contact` (сторінка Contact, [contact.md](contact.md))
 - `Download CV` → `/cv.pdf`; недоступне з підказкою `Coming soon`, доки немає `public/cv.pdf`, далі вмикається саме
 - Пункт `Work` прихований до повернення Selected work (тижні 5–6)
 
@@ -42,7 +42,7 @@
 
 - `Vladyslava Polishchuk` (`text-brand font-normal`: розмір як в імені шапки, насиченість 400; колір `canvas`)
 - `UI/UX Designer · Based in London` (`text-caption`)
-- `LinkedIn` ↗: адресу буде надано окремо; доти недоступне, з підказкою `Coming soon`
+- `LinkedIn` ↗: адреса в `src/lib/profiles.ts`, відкривається в новій вкладці
 
 Фон `accent`, текст `canvas`. Закликів до співпраці (`Have a project in mind?`, `Let’s talk about how I can help.`) немає.
 

@@ -8,12 +8,13 @@ const meta = {
   argTypes: {
     size: { control: 'select', options: ['body', 'caption'] },
     tone: { control: 'select', options: ['default', 'light'] },
+    layout: { control: 'select', options: ['inline', 'row'] },
     disabled: { control: 'boolean' },
     disabledReason: { control: 'text' },
   },
-  args: { children: 'Get in touch', href: '#contact', size: 'body', tone: 'default', disabled: false, disabledReason: 'Coming soon' },
+  args: { children: 'Get in touch', href: '#contact', size: 'body', tone: 'default', layout: 'inline', disabled: false, disabledReason: 'Coming soon' },
   parameters: {
-    controls: { include: ['size', 'tone', 'disabled', 'disabledReason'] },
+    controls: { include: ['size', 'tone', 'layout', 'disabled', 'disabledReason'] },
   },
 } satisfies Meta<typeof TextLink>;
 

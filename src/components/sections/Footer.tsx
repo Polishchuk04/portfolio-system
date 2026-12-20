@@ -1,7 +1,5 @@
 import { TextLink } from "@/components/TextLink/TextLink";
-
-// The LinkedIn address will be provided separately. Until then the link is shown as unavailable.
-const linkedinHref: string | null = null;
+import { linkedinHref } from "@/lib/profiles";
 
 export function Footer() {
   return (
@@ -11,7 +9,7 @@ export function Footer() {
         <div className="flex flex-col md:flex-row md:flex-wrap md:items-center md:gap-6 lg:contents">
           <p className="text-caption lg:text-center">UI/UX Designer · Based in London</p>
           <div className="lg:justify-self-end">
-            <TextLink tone="light" size="body" href={linkedinHref ?? undefined} disabled={linkedinHref === null}>
+            <TextLink tone="light" size="body" href={linkedinHref}>
               LinkedIn
             </TextLink>
           </div>

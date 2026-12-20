@@ -43,7 +43,7 @@
 | `surface` | `#f7f3f1` | фон полів, hover і disabled |
 | `danger` | `#d71920` | лише помилки |
 
-Похідні від `accent`, не нові кольори: `accent-darkened` (на 20% темніший, hover основної кнопки), `accent-glow` (підсвітка 22%, фокус поля).
+Похідні від `accent`, не нові кольори: `accent-darkened` (на 20% темніший, hover основної кнопки), `accent-glow` (підсвітка 22%, фокус поля). Також напівпрозорі варіанти `canvas` на фоні `accent` (сторінка Contact): `canvas/30` для розділювачів рядків, `canvas/40` для контуру маркера, `canvas/70` для мітки `FIND ME ONLINE` (контраст ≈5,7:1); мітка, текст і маркер на панелі — суцільний `canvas`.
 
 ### Текст (стандартні розміри Tailwind скинуті)
 
@@ -76,7 +76,7 @@
 - Відступи: кроки `2`, `3`, `4`, `6`, `8` (8, 12, 16, 24, 32px).
 - `12` (48px) лише для висоти кнопок, полів і посилань (`h-12`, `min-h-12`).
 - Іконки `size-4`, трикутник підказки `size-2`.
-- Декоративна графіка в секціях сторінки (`aria-hidden`, не інтерактивна), лише кроками цієї шкали: рукописні стрілки, овал і значки інструментів `size-8` (32px), знак Figma `h-8 w-6` (24×32px, пропорція знака), стрілка результату етапу `size-4`, крапка етапу `size-2 rounded-full`. Овал і стрілки зміщуються відступами цієї ж шкали. На сторінці About також: короткий розділювач між абзацами `h-px w-8 bg-accent` і заокруглена стрілка біля `equally important` 64×32px з двох половинок `size-8`. Інших розмірів не вводь. Службові значення позиціонування всередині `Tooltip` не переносити в інші місця.
+- Декоративна графіка в секціях сторінки (`aria-hidden`, не інтерактивна), лише кроками цієї шкали: рукописні стрілки, овал і значки інструментів `size-8` (32px), знак Figma `h-8 w-6` (24×32px, пропорція знака), стрілка результату етапу `size-4`, крапка етапу `size-2 rounded-full`. Овал і стрілки зміщуються відступами цієї ж шкали. На сторінці About також: короткий розділювач між абзацами `h-px w-8 bg-accent` і заокруглена стрілка біля `equally important` 64×32px з двох половинок `size-8`. На сторінці Contact: круглий маркер перед `Open to new opportunities` на бордовій панелі: кільце `size-4 rounded-full border border-canvas/40` з крапкою `size-2 bg-canvas`. Інших розмірів не вводь. Службові значення позиціонування всередині `Tooltip` не переносити в інші місця.
 
 ## Адаптивність
 
@@ -96,7 +96,7 @@
 
 ## Секції сторінки
 
-Кожна секція головної — окремий компонент у `src/components/sections/`; `page.tsx` лише складає їх. Секції не є компонентами дизайн-системи: історій і сторінок у Storybook для них не створюй. Ширина контенту й відстані між секціями — лише через токени розкладки.
+Форма Contact — спільний `EnquiryForm` у `src/components/sections/EnquiryForm.tsx` (проп `headingId`), її використовують секція головної й сторінка `/contact`; усю логіку форми змінюй лише там. Кожна секція головної — окремий компонент у `src/components/sections/`; `page.tsx` лише складає їх. Секції не є компонентами дизайн-системи: історій і сторінок у Storybook для них не створюй. Ширина контенту й відстані між секціями — лише через токени розкладки.
 
 - Шапка і футер — лише в `src/app/layout.tsx`, сторінки їх не повторюють.
 
@@ -109,8 +109,8 @@
 | `Button` | `variant` `primary`/`secondary`, `size` `md`/`lg`, `href`, `disabledReason`, `loading`, `loadingLabel`, `fullWidth` | default, hover, focus, loading, disabled | Одна основна кнопка на екран або секцію. `disabledReason=""` лише коли причину пояснює `Tooltip`. `fullWidth` — на всю ширину нижче `md` |
 | `FormField` | `label`, `tone` `neutral`/`accent`, `multiline`, `hint`, `placeholder`, `error`, `errorText`, `disabledReason` та атрибути `input`/`textarea` | default, hover, focus, заповнене, error, disabled | Один рядок, а з `multiline` — багаторядкове поле з розтягуванням лише по вертикалі; `placeholder` не замінює підпис; `accent` — у секції Contact |
 | `WorkCard` | `cover`, `title`, `description`, `href`, `unavailableReason` | default, hover, focus, disabled (без `href`) | Без вкладених кнопок і посилань; під заголовком секції рівня 2 |
-| `Navigation` | `active`, `unavailable`, `hidden`, `cvHref` (`null`, поки файлу немає) | default, hover, pressed, focus, active, unavailable, відкрите меню | Один раз на сторінці; бокові поля задає сторінка |
-| `TextLink` | `size` `body`/`caption`, `tone` `default`/`light`, `href`, `disabled`, `disabledReason` | default, hover, pressed, focus, disabled | Окремі дії («Get in touch»); не основна дія й не всередині тексту; `light` — на фоні `accent` (футер) |
+| `Navigation` | `active`, `unavailable`, `hidden`, `cvHref` (`null`, поки файлу немає); адреси пунктів: `/#work`, `/about`, `/contact` | default, hover, pressed, focus, active, unavailable, відкрите меню | Один раз на сторінці; бокові поля задає сторінка |
+| `TextLink` | `size` `body`/`caption`, `tone` `default`/`light`, `layout` `inline`/`row`, `href`, `disabled`, `disabledReason` | default, hover, pressed, focus, disabled | Окремі дії («Get in touch»); не основна дія й не всередині тексту; `light` — на фоні `accent` (футер); `row` — рядок на всю ширину з розділювачем і стрілкою в кінці (профілі на Contact); адреси `http(s)://` відкриваються в новій вкладці |
 | `ErrorSummary` | `errors` (`id` поля й `message`), `title`, `ref` | прихований, показаний, фокус | Над формою після невдалої відправки; кожне повідомлення — посилання на поле; текст біля поля дублює `FormField` |
 | `StatusMessage` | `status` `success`/`failure`, `children`, `ref` | успіх, збій, фокус | Результат надсилання форми: успіх замінює форму, збій стоїть над нею, дані лишаються |
 | `Tooltip` | `id`, `text`, `position` `fixed`/`cursor`, `inset`, `fill` | прихований, показаний, закритий | Лише пояснення недоступного; усередині один фокусований елемент |
@@ -132,7 +132,7 @@
   - Не змінюй позиціонування й затримку `Tooltip` без мого погодження.
 - Недоступне на сайті (немає сторінки чи файлу): приглушене, без переходу, без постійних підписів; «Coming soon» лише в `Tooltip`.
 - «Download CV» вмикається сам, коли зʼявиться `public/cv.pdf` (перевірка під час збірки).
-- Footer (секція `sections/Footer.tsx`, не компонент системи): смуга `accent` на всю ширину, текст `canvas`, без кнопок і закликів до співпраці. Три рівні колонки від 1024px: ліворуч імʼя (`text-brand font-normal`, колір `canvas`), посередині роль (`text-caption`, по центру сторінки), праворуч, до правого краю контенту, LinkedIn (`TextLink` `tone="light"`; недоступний з підказкою `Coming soon`, доки немає адреси).
+- Footer (секція `sections/Footer.tsx`, не компонент системи): смуга `accent` на всю ширину, текст `canvas`, без кнопок і закликів до співпраці. Три рівні колонки від 1024px: ліворуч імʼя (`text-brand font-normal`, колір `canvas`), посередині роль (`text-caption`, по центру сторінки), праворуч, до правого краю контенту, LinkedIn (`TextLink` `tone="light"`; адреса в `src/lib/profiles.ts`, спільна зі сторінкою Contact).
 
 ## Доступність
 
@@ -161,6 +161,7 @@
 
 - Навігація і футер, спільні для всіх сторінок: [docs/layout.md](docs/layout.md)
 - Опис сторінки About (`/about`): [docs/about.md](docs/about.md)
+- Опис сторінки Contact (`/contact`): [docs/contact.md](docs/contact.md)
 - Production website: https://portfolio-system-blue.vercel.app
 - Published Storybook: https://portfolio-system-blue.vercel.app/storybook/
 - GitHub repository: https://github.com/Polishchuk04/portfolio-system
