@@ -67,7 +67,7 @@
 
 ## Безпека та інфраструктура
 
-- Server Function викликається з адреси `/contact`, тому правило Vercel Firewall (зараз POST `/`, 10 запитів за 60 с з IP, HTTP 429) треба поширити на шлях `/contact`. Це налаштування в дашборді Vercel, його робить власниця сайту. До цього відправки з `/contact` лімітує лише лімітер у памʼяті (`src/lib/rate-limit.ts`).
+- Server Function викликається з адреси сторінки, тому правило Vercel Firewall `Rate limit POST to root` має дві групи умов: POST `/` і POST `/contact` (fixed window 60 с, 10 запитів з однієї IP, HTTP 429). Конфігурацію перевірено через Vercel CLI 20 грудня 2026. Лімітер у памʼяті (`src/lib/rate-limit.ts`) лишається додатковим рівнем.
 - Тестові відправки з реальною доставкою на пошту лише після окремої згоди.
 
 ## Токени
@@ -78,4 +78,4 @@
 
 - Сторінка, `EnquiryForm`, `TextLink layout="row"` (історія, mdx), `Navigation` (`/contact`), CTA на About, адреси профілів у `src/lib/profiles.ts` (також у Footer) реалізовані.
 - Документація синхронізована: `CLAUDE.md`, `homepage.md`, `layout.md`, `about.md`, `site-plan.html`.
-- Правило Vercel Firewall для шляху `/contact` в дашборді: **не підтверджено**, налаштування робить власниця сайту.
+- Правило Vercel Firewall для POST `/contact`: налаштоване й перевірене через Vercel CLI.
