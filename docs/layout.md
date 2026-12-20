@@ -1,6 +1,6 @@
 # Спільне для всіх сторінок
 
-Шапка (Navigation) і футер (Footer) живуть лише в `src/app/layout.tsx`, разом зі спільною обгорткою сторінки (`max-w-layout`, бокові поля `layout-gutter`). Сторінки їх не повторюють і віддають лише `<main>`. Навігація веде на сторінки (`/about`, `/contact`); якорі в її посиланнях пишуться з `/` (зарезервований `/#work`), щоб працювали з будь-якої сторінки. Правило переходів до контактів: на головній кнопка hero веде якорем `#contact` на форму, у спільній навігації та в CTA сторінки About перехід веде на `/contact`.
+Шапка (Navigation) і футер (Footer) живуть лише в `src/app/site-shell.tsx` (його використовує `src/app/(site)/layout.tsx`), разом зі спільною обгорткою сторінки (`max-w-layout`, бокові поля `layout-gutter`). Сторінки їх не повторюють і віддають лише `<main>`. Навігація веде на сторінки (`/about`, `/contact`); якорі в її посиланнях пишуться з `/` (зарезервований `/#work`), щоб працювали з будь-якої сторінки. Правило переходів до контактів: на головній кнопка hero веде якорем `#contact` на форму, у спільній навігації та в CTA сторінки About перехід веде на `/contact`.
 
 | Секція | id |
 | --- | --- |
@@ -37,7 +37,7 @@
 
 ## Сторінка 404
 
-**Файл:** `src/app/not-found.tsx` (для будь-якої неіснуючої адреси; шапка й футер ті самі, з `layout.tsx`).
+**Файл:** `src/app/(site)/not-found.tsx` (для будь-якої неіснуючої адреси через `src/app/global-not-found.tsx`; шапка й футер ті самі, з `site-shell.tsx`).
 
 **Зміст:** `404` (`text-body`, `ink`), `h1` `Page not found.` (`font-serif text-display font-normal`, `accent`), `The page you're looking for may have moved or no longer exists.` (`text-lead`, `max-w-lead`), `Button` `Back to home` → `/`. Відступи як у hero: зверху `layout-hero-top`, знизу `layout-section-gap`. Нових токенів, ілюстрацій і декору немає; відповідь сервера 404, назва вкладки `Page not found — Vladyslava Polishchuk`.
 

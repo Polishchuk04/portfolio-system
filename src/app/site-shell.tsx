@@ -1,19 +1,16 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
-import type { Metadata } from "next";
+import type { ReactNode } from "react";
 
 import { Footer } from "@/components/sections/Footer";
 import { Header } from "@/components/sections/Header";
 import { inter, playfairDisplay } from "./fonts";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: "Vladyslava Polishchuk — UI/UX Designer",
-  description: "Portfolio of Vladyslava Polishchuk, a UI/UX designer based in London.",
-};
-
-export default function RootLayout({ children }: LayoutProps<"/">) {
+// Root document of the public site: header, page container, footer.
+// Shared by the (site) layout and global-not-found, so unmatched URLs look the same.
+export function SiteShell({ children }: { children: ReactNode }) {
   // "Download CV" turns on by itself once public/cv.pdf is added (checked at build time).
   const cvHref = existsSync(join(process.cwd(), "public", "cv.pdf")) ? "/cv.pdf" : null;
 

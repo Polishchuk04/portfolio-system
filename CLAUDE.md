@@ -7,9 +7,10 @@
 ## Стек
 
 - Next.js 16.5.1 (App Router, `cacheComponents`), React 19.3.1, TypeScript 5.
+- Keystatic (`@keystatic/core`, `@keystatic/next`): адмінка контенту, поки що локальний режим (`storage: local`); GitHub підключимо пізніше.
 - Tailwind CSS 4.3.3: токени в `@theme`, файлу `tailwind.config` немає.
 - Storybook 11 (`@storybook/nextjs-vite`, addon-docs, addon-a11y).
-- Команди: `npm run dev` (3000), `npm run storybook` (6006), `npm run lint`, `npm run build`, `npm run build-storybook` (у `public/storybook`, не комітиться).
+- Команди: `npm run dev` (3000; адмінка на `/keystatic`), `npm run storybook` (6006), `npm run lint`, `npm run build`, `npm run build-storybook` (у `public/storybook`, не комітиться).
 
 ## Git і публікація
 
@@ -97,8 +98,8 @@
 
 Форма Contact — спільний `EnquiryForm` у `src/components/sections/EnquiryForm.tsx` (проп `headingId`), її використовують секція головної й сторінка `/contact`; усю логіку форми змінюй лише там. Рядок `For other ways to get in touch, visit the Contact page.` під формою стоїть лише в секції Contact головної (`Contact.tsx`), не в `EnquiryForm`. Кожна секція головної — окремий компонент у `src/components/sections/`; `page.tsx` лише складає їх. Секції не є компонентами дизайн-системи: історій і сторінок у Storybook для них не створюй. Ширина контенту й відстані між секціями — лише через токени розкладки.
 
-- Шапка і футер — лише в `src/app/layout.tsx`, сторінки їх не повторюють. `body` — `flex min-h-dvh flex-col`, обгортка сторінки `flex-1`: на коротких сторінках футер прилягає до низу viewport, на довгих лишається в потоці після контенту (без `fixed`/`absolute`).
-- Сторінка 404 — `src/app/not-found.tsx` (`404`, `h1` `Page not found.` `text-display font-normal` `accent`, `text-lead`, `Button` `Back to home`), докладніше в [docs/layout.md](docs/layout.md).
+- Шапка і футер — лише в `src/app/site-shell.tsx` (його використовує `src/app/(site)/layout.tsx`), сторінки їх не повторюють. `body` — `flex min-h-dvh flex-col`, обгортка сторінки `flex-1`: на коротких сторінках футер прилягає до низу viewport, на довгих лишається в потоці після контенту (без `fixed`/`absolute`).
+- Сторінка 404 — `src/app/(site)/not-found.tsx` (`404`, `h1` `Page not found.` `text-display font-normal` `accent`, `text-lead`, `Button` `Back to home`), докладніше в [docs/layout.md](docs/layout.md).
 
 ## Компоненти
 
@@ -145,9 +146,19 @@
 - Стан не передається лише кольором. У disabled нічого не рухається. Анімації руху (масштаб, зсув) мають `motion-reduce`.
 - Декоративні іконки `aria-hidden`; декоративні обкладинки з порожнім `alt`.
 
+## Контент і адмінка (Keystatic)
+
+- Два кореневі layout через route groups: `src/app/(site)/layout.tsx` — сайт (шапка, футер, стилі), `src/app/(keystatic)/layout.tsx` — адмінка на весь екран без шапки, футера й стилів сайту. Адреси не змінюються (групи в URL не входять).
+- Оболонка сайту (`<html>`, шапка, футер) — `src/app/site-shell.tsx`; її використовують `(site)/layout.tsx` і `src/app/global-not-found.tsx`. Через кілька кореневих layout 404 для невідомих адрес робить `global-not-found.tsx` (у `next.config.ts` `experimental.globalNotFound`), він рендерить ту саму `(site)/not-found.tsx`.
+- Адмінка: `src/app/(keystatic)/keystatic/` (`layout.tsx`, клієнтський `keystatic.tsx`, `[[...params]]/page.tsx`) і API `src/app/api/keystatic/[...params]/route.ts`. Конфіг — `keystatic.config.tsx` у корені.
+- Колекція `work` (Work): `title` (slug-поле, обовʼязкове), `slug` (вводиться вручну, лише `a-z`, цифри й дефіси, регулярний вираз), `role`, `year` (ціле), `order` (обовʼязкове ціле), `tags` (список тексту), `shortDescription`, `coverImage`, `coverAlt`, `caseStudy` (`fields.markdoc` із зображеннями, не `fields.document`), `draft` (прапорець, за замовчуванням `false`), `ogImage`. Редактор по центру (`entryLayout: "content"`), решта полів збоку; у списку колонки Order і Draft. Інтерфейс, назви й підказки англійською.
+- Файли кейсів: `src/content/work/<slug>/index.mdoc` (`path: "src/content/work/*/"`). Зображення: `public/images/work/<slug>/` (Keystatic сам додає папку зі slug, змінну slug у `directory` не використовуй; `publicPath` — `/images/work/`; у файлі шлях виглядає як `/images/work/<slug>/coverImage.webp`, зображення з тексту кейсу зберігають оригінальне імʼя).
+- Сторінки кейсів на сайті ще не зроблені: колекція лише наповнюється в адмінці.
+
 ## Шляхи
 
-- Сторінки й layout (шапка, футер, обгортка): `src/app/page.tsx`, `src/app/about/page.tsx`, `src/app/contact/page.tsx`, `src/app/not-found.tsx` (404), `src/app/layout.tsx`
+- Сторінки й layout: `src/app/(site)/page.tsx`, `src/app/(site)/about/page.tsx`, `src/app/(site)/contact/page.tsx`, `src/app/(site)/not-found.tsx` (404), `src/app/(site)/layout.tsx` (шапка, футер, обгортка через `src/app/site-shell.tsx`), `src/app/global-not-found.tsx`
+- Server Function форми: `src/app/actions.ts`
 - Токени й шрифти: `src/app/globals.css`, `src/app/fonts.ts`
 - Компоненти, історії та документація: `src/components/`
 - Сторінка токенів Storybook: `src/foundations/Tokens.mdx`

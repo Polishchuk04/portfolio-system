@@ -221,5 +221,5 @@
 - [x] Сторінка: вміст About me.
 - [x] Сторінка: вміст My design approach.
 - [x] Сторінка: вміст Contact, новий склад футера.
-- [x] Сторінка `/about`: чотири секції `AboutIntro`, `AboutExperience`, `AboutFacts`, `AboutCta` у `src/components/sections/`, склад у `src/app/about/page.tsx`; фінальний дизайн затверджено й опубліковано (типографіка Introduction, список проєктів в Experience, стрілка й колонки в Beyond design, CTA `Let's connect.` з кнопкою `Contact me`).
+- [x] Сторінка `/about`: чотири секції `AboutIntro`, `AboutExperience`, `AboutFacts`, `AboutCta` у `src/components/sections/`, склад у `src/app/(site)/about/page.tsx`; фінальний дизайн затверджено й опубліковано (типографіка Introduction, список проєктів в Experience, стрілка й колонки в Beyond design, CTA `Let's connect.` з кнопкою `Contact me`).
 - [x] Після зняття Selected work перерахувати підказки в описі `text-tooltip` у CLAUDE.md.
