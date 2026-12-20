@@ -78,4 +78,5 @@
 
 - Сторінка, `EnquiryForm`, `TextLink layout="row"` (історія, mdx), `Navigation` (`/contact`), CTA на About, адреси профілів у `src/lib/profiles.ts` (також у Footer) реалізовані.
 - Документація синхронізована: `CLAUDE.md`, `homepage.md`, `layout.md`, `about.md`, `site-plan.html`.
-- Правило Vercel Firewall для POST `/contact`: налаштоване й перевірене через Vercel CLI.
+- Правило Vercel Firewall для POST `/contact`: налаштоване, перевірене через Vercel CLI і на живому сайті 20 грудня 2026 (запити 1–10 отримали 200, з 11-го HTTP 429).
+- Тестові відправки з живого сайту (20 грудня 2026): по одному повідомленню з `/contact` і з головної, обидві показали успіх.
