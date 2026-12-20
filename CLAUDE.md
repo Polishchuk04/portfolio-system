@@ -62,7 +62,7 @@
 
 Шрифти (`src/app/fonts.ts`): `font-sans` Inter, `font-serif` Playfair Display.
 
-У секціях сторінки `font-serif` використовується також: заголовки секцій About me і My design approach — `text-display font-normal`; слоган Contact — питання `text-heading font-normal` (`ink`) і курсивна відповідь `text-display font-normal` (`accent`); назви етапів — `text-heading font-normal`; виділені фрази й результати етапів — `text-lead italic`; номери етапів і помітки зі стрілкою (`start here`, `review & improve`) — `text-card-title italic`.
+У секціях сторінки `font-serif` використовується також: заголовки секцій About me і My design approach — `text-display font-normal`; слоган Contact — питання `text-heading font-normal` (`ink`) і курсивна відповідь `text-display font-normal` (`accent`); на сторінці About: `h1` як у Hero, слогани секцій `text-display font-normal`, виділення в біо Introduction `text-heading`, в Experience `text-lead`, CTA — перший рядок `text-heading` (`ink`) і `Let's connect.` `text-display` курсивом (`accent`), докладніше в [docs/about.md](docs/about.md); назви етапів — `text-heading font-normal`; виділені фрази й результати етапів — `text-lead italic`; номери етапів і помітки зі стрілкою (`start here`, `review & improve`) — `text-card-title italic`.
 
 ### Форма та layout
 
@@ -76,7 +76,7 @@
 - Відступи: кроки `2`, `3`, `4`, `6`, `8` (8, 12, 16, 24, 32px).
 - `12` (48px) лише для висоти кнопок, полів і посилань (`h-12`, `min-h-12`).
 - Іконки `size-4`, трикутник підказки `size-2`.
-- Декоративна графіка в секціях сторінки (`aria-hidden`, не інтерактивна), лише кроками цієї шкали: рукописні стрілки, овал і значки інструментів `size-8` (32px), знак Figma `h-8 w-6` (24×32px, пропорція знака), стрілка результату етапу `size-4`, крапка етапу `size-2 rounded-full`. Овал і стрілки зміщуються відступами цієї ж шкали. Інших розмірів не вводь. Службові значення позиціонування всередині `Tooltip` не переносити в інші місця.
+- Декоративна графіка в секціях сторінки (`aria-hidden`, не інтерактивна), лише кроками цієї шкали: рукописні стрілки, овал і значки інструментів `size-8` (32px), знак Figma `h-8 w-6` (24×32px, пропорція знака), стрілка результату етапу `size-4`, крапка етапу `size-2 rounded-full`. Овал і стрілки зміщуються відступами цієї ж шкали. На сторінці About також: короткий розділювач між абзацами `h-px w-8 bg-accent` і заокруглена стрілка біля `equally important` 64×32px з двох половинок `size-8`. Інших розмірів не вводь. Службові значення позиціонування всередині `Tooltip` не переносити в інші місця.
 
 ## Адаптивність
 

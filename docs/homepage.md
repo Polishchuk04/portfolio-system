@@ -186,7 +186,7 @@
 | `/cv.pdf` | файлу ще немає, посилання вмикається саме |
 | LinkedIn | адресу буде надано окремо |
 | Сторінки кейсів | не реалізовані, головна до тижнів 5–6 на них не посилається |
-| Сторінка `/about` | реалізована ([about.md](about.md)); головна на неї поки не посилається |
+| Сторінка `/about` | реалізована й опублікована ([about.md](about.md)); пункт About у шапці веде на неї, CTA сторінки веде на `/#contact` |
 
 ## Майбутні завдання
 
@@ -214,5 +214,5 @@
 - [x] Сторінка: вміст About me.
 - [x] Сторінка: вміст My design approach.
 - [x] Сторінка: вміст Contact, новий склад футера.
-- [x] Сторінка `/about`: чотири секції `AboutIntro`, `AboutExperience`, `AboutFacts`, `AboutCta` у `src/components/sections/`, склад у `src/app/about/page.tsx`.
+- [x] Сторінка `/about`: чотири секції `AboutIntro`, `AboutExperience`, `AboutFacts`, `AboutCta` у `src/components/sections/`, склад у `src/app/about/page.tsx`; фінальний дизайн затверджено й опубліковано (типографіка Introduction, список проєктів в Experience, стрілка й колонки в Beyond design, CTA `Let's connect.` з кнопкою `Contact me`).
 - [x] Після зняття Selected work перерахувати підказки в описі `text-tooltip` у CLAUDE.md.
