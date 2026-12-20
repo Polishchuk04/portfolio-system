@@ -15,6 +15,8 @@
 | 5 | Contact | `contact` |
 
 - Текст сторінки англійською. Тексти в цьому файлі переносяться дослівно.
+- **Розподіл ролей.** Головна показує підхід до роботи, інструменти й освіту (About me, My design approach). Сторінка About ([about.md](about.md)) розкриває особистість, досвід, проєкти та інтереси. Інструменти й освіта лишаються лише на головній; біо, проєкти й особисті інтереси лише на `/about`. З About me веде посилання `More about me` на `/about`.
+- **Правило переходів до контактів.** Там, де на сторінці є контактна форма (головна), CTA веде якорем на неї: кнопка hero — `#contact`. У спільній навігації (`Contact`) і в CTA сторінки About (`Contact me`) перехід веде на сторінку `/contact` ([contact.md](contact.md)).
 - Бокові поля: 24px на 375 і 768px, 80px на 1024, 1200 і 1440px. Ширина сторінки: `max-w-layout`.
 - Брейкпоінти: `md` (768), `lg` (1024), `hero` (1200), `xl` (1280, стандартний), поріг ≤1000px.
 - Перевірка на 320, 375, 768, 1024, 1200 і 1440px, без горизонтального скролу.
@@ -32,7 +34,7 @@
 - Eyebrow: `UI/UX Designer · Based in London`
 - H1: `Making feature-rich digital products easier to navigate`
 - Lead: `I help product teams create intuitive interfaces, simplify user journeys and bring ideas to life through interactive prototypes.`
-- Основна кнопка: `Get in touch` → `#contact`
+- Основна кнопка: `Get in touch` → `#contact` (форма на цій сторінці; див. правило переходів до контактів у розділі «Загальне»)
 - Портрет, `aspect-portrait`
 
 Кнопки `Explore my work` і текстового посилання `Get in touch` немає.
@@ -55,7 +57,7 @@
 
 **Зміст**
 
-- Мітка над заголовком: `ABOUT ME` (`text-caption`, `ink-muted`)
+- Мітка над заголовком: `About me` з класом `uppercase`, тобто `ABOUT ME` (`text-caption`, `ink-muted`)
 - H2: `Before the interface,` / `there is a task to understand.` — Playfair Display 400, `text-display`, `accent`, другий рядок курсивом
 - Слово `understand.` обведене рукописним овалом із хвостиком; овал не торкається літер
 - Від `md` праворуч над овалом: `start here` зі стрілкою. Овал, підпис і стрілка декоративні (`aria-hidden`)
@@ -79,6 +81,7 @@
 **Картка `EDUCATION`** (фон `accent`, текст `canvas`, компактна горизонтальна): ліворуч `EDUCATION` і `UI/UX Design`, праворуч `GoIT` (Playfair Display 400, `text-heading`).
 
 - Без фото: портрет лише в Hero
+- Під трьома картками, ліворуч, `mt-6`: текстове посилання `More about me` → `/about` (`TextLink` `tone="default"` `size="body"`, `arrow="right"`, стрілка →, бо перехід усередині сайту)
 
 **Поведінка**
 
@@ -86,7 +89,7 @@
 - **768px:** одна колонка, той самий порядок. `understand.` у потоці заголовка, зʼявляється `start here`
 - **1024px, 1200px, 1440px:** дві колонки 60/40: ліворуч `My focus` з інструментами, праворуч `How I think` і під нею `Education`; низ колонок вирівняний
 
-**Компоненти:** не потрібні, розмітка з наявними токенами.
+**Компоненти:** `TextLink` (`More about me`); решта — розмітка з наявними токенами.
 
 ## 4. My design approach
 
@@ -182,7 +185,8 @@
 
 | Посилання | Стан |
 | --- | --- |
-| `#about`, `#contact` | активуються після появи секцій |
+| `#contact` | активний: кнопка hero веде на форму головної |
+| `#about` | не використовується: пункт About у шапці веде на `/about` |
 | `/cv.pdf` | файлу ще немає, посилання вмикається саме |
 | LinkedIn, Behance | адреси в `src/lib/profiles.ts` |
 | Сторінки кейсів | не реалізовані, головна до тижнів 5–6 на них не посилається |

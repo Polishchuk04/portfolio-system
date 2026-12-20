@@ -37,7 +37,7 @@ export default function ContactPage() {
         </p>
         {/* Auto margins space the italic line and the paragraph evenly between the heading and the links. */}
         <p className="my-auto max-w-lead py-6 text-body xl:w-2/3">
-          I&apos;d welcome the opportunity to discuss UX/UI and product design.
+          I&apos;d welcome the opportunity to discuss UI/UX and product design.
         </p>
         <div>
           <p className="mb-2 text-caption uppercase text-canvas/70">Find me online</p>

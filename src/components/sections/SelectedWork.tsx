@@ -30,7 +30,7 @@ export function SelectedWork() {
         <h2 id="work-heading" className="font-serif text-heading text-accent">
           Selected work
         </h2>
-        <TextLink disabled size="caption">
+        <TextLink disabled size="caption" arrow="right">
           View all projects
         </TextLink>
       </div>

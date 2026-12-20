@@ -10,6 +10,8 @@ type TextLinkProps = {
   size?: "body" | "caption";
   /** `light` is for an `accent` background, such as the footer. */
   tone?: "default" | "light";
+  /** `up-right` (↗) for links to other sites; `right` (→) for links within the site. */
+  arrow?: "up-right" | "right";
   /** `inline` hugs its content; `row` fills the width of its parent, with a divider above and the arrow at the end. */
   layout?: "inline" | "row";
   /** The page does not exist yet: muted, stays focusable, but is not a link. */
@@ -18,6 +20,8 @@ type TextLinkProps = {
   disabledReason?: string;
   children: ReactNode;
 };
+
+const arrows = { "up-right": "↗", right: "→" };
 
 const sizes = { body: "text-body", caption: "text-caption" };
 
@@ -35,18 +39,19 @@ const tones = {
   light: { link: "text-canvas focus-visible:outline-canvas", disabled: "text-line focus-visible:outline-canvas" },
 };
 
-/** A standalone text link with an up-right arrow. */
+/** A standalone text link with an arrow: ↗ for other sites, → for links within the site. */
 export function TextLink({
   href,
   size = "body",
   tone = "default",
   layout = "inline",
+  arrow = "up-right",
   disabled = false,
   disabledReason = "Coming soon",
   children,
 }: TextLinkProps) {
   const reasonId = useId();
-  const arrow = <span aria-hidden="true">↗</span>;
+  const arrowMark = <span aria-hidden="true">{arrows[arrow]}</span>;
   const row = layout === "row";
   // Addresses on other sites open in a new tab.
   const external = typeof href === "string" && /^https?:\/\//.test(href);
@@ -63,7 +68,7 @@ export function TextLink({
           className={`${box} ${tones[tone].disabled} cursor-not-allowed`}
         >
           {children}
-          {arrow}
+          {arrowMark}
         </span>
       </Tooltip>
     );
@@ -81,7 +86,7 @@ export function TextLink({
         aria-hidden="true"
         className="transition-transform group-hover:scale-125 group-focus-within:scale-125 motion-reduce:transition-none"
       >
-        ↗
+        {arrows[arrow]}
       </span>
     </Link>
   );

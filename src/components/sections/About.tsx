@@ -1,3 +1,5 @@
+import { TextLink } from "@/components/TextLink/TextLink";
+
 function FigmaMark() {
   return (
     <svg viewBox="0 0 38 57" fill="currentColor" aria-hidden="true" className="h-8 w-6">
@@ -19,7 +21,7 @@ const tools = [
 export function About() {
   return (
     <section id="about" aria-labelledby="about-heading" className="border-t border-line pt-8 pb-layout-section-gap">
-      <p className="text-caption text-ink-muted">ABOUT ME</p>
+      <p className="text-caption uppercase text-ink-muted">About me</p>
       <h2 id="about-heading" className="mt-2 font-serif text-display font-normal text-accent">
         <span className="block">Before the interface,</span>{" "}
         <em className="mt-4 block">
@@ -128,6 +130,12 @@ export function About() {
             <p className="font-serif text-heading font-normal">GoIT</p>
           </div>
         </div>
+      </div>
+
+      <div className="mt-6">
+        <TextLink href="/about" arrow="right">
+          More about me
+        </TextLink>
       </div>
     </section>
   );

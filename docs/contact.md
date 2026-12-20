@@ -27,7 +27,7 @@
 - Мітка: `CONTACT` усередині панелі (`text-caption uppercase`, суцільний `canvas`, без прозорості).
 - `h1`: `Let's turn ideas` і курсивом `into possibilities.` (`font-serif text-display font-normal`, `canvas`).
 - Курсивний рядок: `Open to new opportunities` (`font-serif text-card-title italic`) із круглим маркером перед ним (кільце `size-4 rounded-full border border-canvas/40`, усередині крапка `size-2 bg-canvas`, `aria-hidden`).
-- Текст: `I'd welcome the opportunity to discuss UX/UI and product design.` (`text-body`, `max-w-lead`; від `xl` шириною `w-2/3` панелі, природно на два рядки).
+- Текст: `I'd welcome the opportunity to discuss UI/UX and product design.` (`text-body`, `max-w-lead`; від `xl` шириною `w-2/3` панелі, природно на два рядки).
 - Курсивний рядок і основний текст розподілені рівномірно між `h1` і блоком посилань: три однакові проміжки (автоматичні відступи, мінімум `pt-6`/`py-6`); блок посилань притиснутий до низу панелі, усередині її відступу.
 - Мітка `FIND ME ONLINE` над посиланнями (`text-caption uppercase text-canvas/70`, звичайна вага, `mb-2`).
 - Посилання (`ul`, `aria-label="Profiles"`): `LinkedIn` і `Behance`, окремі рядки на всю ширину панелі, `text-body`, стрілка ↗ праворуч, тонкий розділювач `border-canvas/30` над кожним рядком і під останнім. Кожен рядок ≥48px.
