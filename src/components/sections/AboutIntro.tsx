@@ -52,6 +52,7 @@ export function AboutIntro() {
         src={portrait}
         alt="Portrait of Vladyslava Polishchuk, smiling slightly with her chin resting on her hand, in a black coat by a window onto a tree-lined street."
         sizes="(min-width: 64rem) 33vw, (min-width: 48rem) 50vw, (max-width: 24rem) 100vw, 24rem"
+        preload
         className="aspect-portrait h-auto w-full max-w-portrait shrink-0 rounded-card object-cover md:w-1/2 lg:w-1/3 lg:max-w-none"
       />
     </section>

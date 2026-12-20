@@ -7,6 +7,7 @@
 | Navigation | `nav` |
 | Footer | `footer` |
 
+- Футер прилягає до нижньої межі viewport, якщо контент коротший за екран (`body` `flex min-h-dvh flex-col`, обгортка `flex-1`); на довгих сторінках іде в потоці після контенту, без `fixed`/`absolute`.
 - Бокові поля: 24px на 375 і 768px, 80px на 1024, 1200 і 1440px. Ширина сторінки: `max-w-layout`; футер — смуга `accent` на всю ширину поза обгорткою.
 - Перевірка на 320, 375, 768, 1024, 1200 і 1440px, без горизонтального скролу.
 
@@ -34,6 +35,12 @@
 
 **Компоненти:** `Navigation` (всередині `Button` secondary і `Tooltip`).
 
+## Сторінка 404
+
+**Файл:** `src/app/not-found.tsx` (для будь-якої неіснуючої адреси; шапка й футер ті самі, з `layout.tsx`).
+
+**Зміст:** `404` (`text-body`, `ink`), `h1` `Page not found.` (`font-serif text-display font-normal`, `accent`), `The page you're looking for may have moved or no longer exists.` (`text-lead`, `max-w-lead`), `Button` `Back to home` → `/`. Відступи як у hero: зверху `layout-hero-top`, знизу `layout-section-gap`. Нових токенів, ілюстрацій і декору немає; відповідь сервера 404, назва вкладки `Page not found — Vladyslava Polishchuk`.
+
 ## Footer
 
 **id:** `footer`
@@ -42,7 +49,7 @@
 
 - `Vladyslava Polishchuk` (`text-brand font-normal`: розмір як в імені шапки, насиченість 400; колір `canvas`): посилання на `/` (верх головної), як імʼя в шапці; hover — підкреслення, фокус — контур `canvas`
 - `UI/UX Designer · Based in London` (`text-caption`)
-- `About` → `/about` і `Contact` → `/contact` (`TextLink` `tone="light"`, `arrow="right"`, бо це переходи всередині сайту), у `nav` з `aria-label="Footer"`; ціль натискання 48px, не менше 24 × 24px
+- `About` → `/about` і `Contact` → `/contact` (`TextLink` `tone="light"`, `arrow="right"`, бо це переходи всередині сайту), у `nav` з `aria-label="Footer"`; ціль натискання 48px, не менше 24 × 24px. Посилання на відкриту сторінку має `aria-current="page"` (`/about`, `/contact`; на `/` жодне), без зміни вигляду: `FooterNav` бере маршрут через `usePathname`
 - `LinkedIn` ↗: адреса в `src/lib/profiles.ts`, відкривається в новій вкладці
 
 Фон `accent`, текст `canvas`. Закликів до співпраці (`Have a project in mind?`, `Let’s talk about how I can help.`) немає.

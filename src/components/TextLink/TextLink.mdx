@@ -26,6 +26,7 @@ Set `arrow` by where the link leads, not by taste. The arrow is the same size in
 - `layout`: `'inline'` (default) or `'row'`. A row fills the width of its parent, is always `text-body`, has a divider above it (`line`, or `canvas` at 30% in the light tone) and puts the arrow at the end. A list of rows closes with a divider under the last one, set by the list.
 - `disabled`: `false` (default). Also applies when there is no `href`.
 - `disabledReason`: hint shown in a Tooltip on hover, focus and tap. Default: "Coming soon".
+- `current`: `false` (default). Marks the link to the open page with `aria-current="page"`. No visual change; the footer sets it from the route.
 - Addresses starting with `http://` or `https://` open in a new tab (`rel="noopener noreferrer"`).
 - `children`: the label. The arrow is added by the component and hidden from screen readers.
 
@@ -33,7 +34,7 @@ Set `arrow` by where the link leads, not by taste. The arrow is the same size in
 
 - **Default**: `accent`, no underline.
 - **Hover**: thin underline under the label only; the arrow grows slightly, as the icon of "Download CV" does.
-- **Pressed**: fades briefly.
+- **Pressed**: fades briefly (`opacity-80`, text contrast stays above 4.5:1).
 - **Focus** (keyboard): an `accent` outline; the arrow grows too. With reduced motion, it changes size without animation. A disabled link never moves.
 - **Disabled**: `ink-muted` (`line` in the light tone), "not allowed" cursor, Tooltip with the reason; focusable, announced as a disabled link.
 - **Light tone**: the same states in `canvas`; the focus outline is `canvas`.

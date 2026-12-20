@@ -1,6 +1,5 @@
 import { HomeLink } from "@/components/sections/HomeLink";
-import { TextLink } from "@/components/TextLink/TextLink";
-import { linkedinHref } from "@/lib/profiles";
+import { FooterNav } from "@/components/sections/FooterNav";
 
 export function Footer() {
   return (
@@ -11,25 +10,7 @@ export function Footer() {
         <div className="flex flex-col md:flex-row md:flex-wrap md:items-center md:gap-6 lg:contents">
           <p className="text-caption lg:text-center">UI/UX Designer · Based in London</p>
           {/* About and Contact are pages of this site (→); LinkedIn is another site (↗). */}
-          <nav aria-label="Footer" className="lg:justify-self-end">
-            <ul className="flex flex-wrap items-center gap-x-6 md:gap-x-4 lg:flex-nowrap lg:gap-x-3 xl:gap-x-4">
-              <li>
-                <TextLink tone="light" size="body" arrow="right" href="/about">
-                  About
-                </TextLink>
-              </li>
-              <li>
-                <TextLink tone="light" size="body" arrow="right" href="/contact">
-                  Contact
-                </TextLink>
-              </li>
-              <li>
-                <TextLink tone="light" size="body" href={linkedinHref}>
-                  LinkedIn
-                </TextLink>
-              </li>
-            </ul>
-          </nav>
+          <FooterNav />
         </div>
       </div>
     </footer>

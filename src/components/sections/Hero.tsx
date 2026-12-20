@@ -9,7 +9,7 @@ export function Hero() {
       <div className="flex-1">
         <p className="mb-6 text-body text-ink">UI/UX Designer · Based in London</p>
         <h1 className="text-balance font-serif text-display text-accent">
-          Making feature-rich digital products easier to navigate
+          Making <span className="whitespace-nowrap">feature-rich</span> digital products easier to navigate
         </h1>
         <p className="mt-8 max-w-lead text-lead text-ink">
           I help product teams create intuitive interfaces, simplify user journeys and bring ideas

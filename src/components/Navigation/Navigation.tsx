@@ -47,7 +47,7 @@ const downloadIcon = (
 );
 
 // Short press feedback, mainly for touch screens, where there is no hover.
-const pressed = "active:opacity-60";
+const pressed = "active:opacity-80";
 
 const focusRing =
   "rounded-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";

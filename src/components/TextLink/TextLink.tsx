@@ -18,6 +18,8 @@ type TextLinkProps = {
   disabled?: boolean;
   /** Hint shown in a Tooltip on a disabled link. */
   disabledReason?: string;
+  /** Marks the link to the page that is open now (`aria-current="page"`). No visual change. */
+  current?: boolean;
   children: ReactNode;
 };
 
@@ -48,6 +50,7 @@ export function TextLink({
   arrow = "up-right",
   disabled = false,
   disabledReason = "Coming soon",
+  current = false,
   children,
 }: TextLinkProps) {
   const reasonId = useId();
@@ -77,8 +80,9 @@ export function TextLink({
   return (
     <Link
       href={href}
+      {...(current && { "aria-current": "page" as const })}
       {...(external && { target: "_blank", rel: "noopener noreferrer" })}
-      className={`group ${box} ${tones[tone].link} active:opacity-60`}
+      className={`group ${box} ${tones[tone].link} active:opacity-80`}
     >
       {/* Only the label is underlined; the arrow grows, like the icon of "Download CV". */}
       <span className="underline-offset-8 group-hover:underline">{children}</span>

@@ -19,8 +19,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
   return (
     <html lang="en" className={`${inter.variable} ${playfairDisplay.variable}`}>
-      <body>
-        <div className="mx-auto max-w-layout px-layout-gutter">
+      <body className="flex min-h-dvh flex-col">
+        <div className="mx-auto w-full max-w-layout flex-1 px-layout-gutter">
           <Header cvHref={cvHref} />
           {children}
         </div>

@@ -12,10 +12,11 @@ const meta = {
     layout: { control: 'select', options: ['inline', 'row'] },
     disabled: { control: 'boolean' },
     disabledReason: { control: 'text' },
+    current: { control: 'boolean' },
   },
-  args: { children: 'Get in touch', href: '#contact', size: 'body', tone: 'default', arrow: 'up-right', layout: 'inline', disabled: false, disabledReason: 'Coming soon' },
+  args: { children: 'Get in touch', href: '#contact', size: 'body', tone: 'default', arrow: 'up-right', layout: 'inline', disabled: false, disabledReason: 'Coming soon', current: false },
   parameters: {
-    controls: { include: ['size', 'tone', 'arrow', 'layout', 'disabled', 'disabledReason'] },
+    controls: { include: ['size', 'tone', 'arrow', 'layout', 'disabled', 'disabledReason', 'current'] },
   },
 } satisfies Meta<typeof TextLink>;
 

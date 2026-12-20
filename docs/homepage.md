@@ -32,7 +32,7 @@
 **Зміст**
 
 - Eyebrow: `UI/UX Designer · Based in London`
-- H1: `Making feature-rich digital products easier to navigate`
+- H1: `Making feature-rich digital products easier to navigate` (`feature-rich` не переноситься по дефісу: `whitespace-nowrap`)
 - Lead: `I help product teams create intuitive interfaces, simplify user journeys and bring ideas to life through interactive prototypes.`
 - Основна кнопка: `Get in touch` → `#contact` (форма на цій сторінці; див. правило переходів до контактів у розділі «Загальне»)
 - Портрет, `aspect-portrait`

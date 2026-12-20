@@ -40,7 +40,7 @@ Menu items:
 
 - **Default**: `accent` label, no underline.
 - **Hover**: a thin underline in `accent`, with no fill. Only on devices that can hover (`@media (hover: hover)`, built into the Tailwind `hover:` variant), so it does not stick after a tap.
-- **Pressed** (`:active`): the item fades briefly while pressed. The name, the hamburger button and "Download CV" do the same.
+- **Pressed** (`:active`): the item fades briefly while pressed (`opacity-80`, text contrast stays above 4.5:1). The name, the hamburger button and "Download CV" do the same.
 - **Focus** (keyboard): an `accent` outline around the item. Press Tab in the preview to see it.
 - **Active** (the item for the open page): the same thin `accent` underline, always visible, so the item does not move; hover only adds the underline to the other items. The weight is the same as for other items. Shown on every device. No fill. It is also marked with `aria-current="page"`, in the header and in the open mobile menu alike. Active and focus stay apart: focus is the outline, active the underline.
 
