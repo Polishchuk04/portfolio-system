@@ -25,7 +25,7 @@ export function AboutIntro() {
             </strong>
             , a{" "}
             <strong className="font-semibold text-accent">
-              UX/UI designer
+              UI/UX designer
             </strong>{" "}
             based in London. I design the structure of digital products:{" "}
             <em className="font-serif text-heading leading-6 font-normal italic text-accent">
@@ -44,7 +44,7 @@ export function AboutIntro() {
             <em className="font-serif text-heading leading-6 font-normal italic text-accent">
               ready to join a product team
             </em>{" "}
-            and to deepen my practice in UX/UI and product design.
+            and to deepen my practice in UI/UX and product design.
           </p>
         </div>
       </div>

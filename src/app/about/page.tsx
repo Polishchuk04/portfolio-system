@@ -7,7 +7,7 @@ import { AboutIntro } from "@/components/sections/AboutIntro";
 
 export const metadata: Metadata = {
   title: "About — Vladyslava Polishchuk",
-  description: "About Vladyslava Polishchuk, a UX/UI designer based in London.",
+  description: "About Vladyslava Polishchuk, a UI/UX designer based in London.",
 };
 
 export default function AboutPage() {

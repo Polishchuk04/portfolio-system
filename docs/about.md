@@ -1,8 +1,8 @@
 # Сторінка About: затверджений опис
 
-Адреса: `/about`. Шапка (`nav`) і футер (`footer`) спільні для всіх сторінок і описані в [layout.md](layout.md); сторінка їх не повторює й віддає лише `<main>`. Текст сторінки англійською (British English), звернення до читача `you`, біо від першої особи. Англомовні тексти нижче затверджені й переносяться дослівно; тексти Experience та Beyond design оновлені за затвердженими референсами.
+Адреса: `/about`. Шапка (`nav`) і футер (`footer`) спільні для всіх сторінок і описані в [layout.md](layout.md); сторінка їх не повторює й віддає лише `<main>`. Текст сторінки англійською (British English), звернення до читача `you`, біо від першої особи. Англомовні тексти нижче затверджені й переносяться дослівно; тексти Experience, Beyond design і CTA оновлені за затвердженими референсами.
 
-Візуально сторінка продовжує головну: та сама типографіка, кольорові токени, сітка й відступи. Нових компонентів системи, кольорів і токенів немає; декоративна графіка (лінія з крапкою, пряма стрілка) лише з розмірів, дозволених у CLAUDE.md. З компонентів системи використовується лише `Button` primary (у `about-cta`); решта секцій — розмітка з наявними токенами. Секції, як і на головній, окремі компоненти в `src/components/sections/`, `src/app/about/page.tsx` їх лише складає. Посилань на CV й окремі кейси поки немає. Головна на `/about` поки не посилається; статус реалізації в `docs/homepage.md` оновлюється після створення сторінки.
+Візуально сторінка продовжує головну: та сама типографіка, кольорові токени, сітка й відступи. Нових компонентів системи, кольорів і токенів немає; декоративна графіка (лінія з крапкою, короткі бордові розділювачі, стрілки) лише з розмірів, дозволених у CLAUDE.md. З компонентів системи використовується лише `Button` primary (у `about-cta`); решта секцій — розмітка з наявними токенами. Секції, як і на головній, окремі компоненти в `src/components/sections/`, `src/app/about/page.tsx` їх лише складає. Посилань на CV й окремі кейси поки немає. Пункт About у шапці веде на `/about`; CTA сторінки веде на `/#contact`.
 
 ## Загальне
 
@@ -25,11 +25,11 @@
 **Зміст**
 
 - Заголовок `h1`: `Helping people find their way through digital products` (`font-serif text-display`, насиченість як у h1 Hero, `accent`; другий рядок `find their way` курсивом окремим рядком)
-- Біо у двох абзацах (`text-lead`, `ink`, `max-w-lead`, `gap-6`, як lead у Hero головної) з короткою бордовою лінією між ними (`aria-hidden`, `h-px w-8 bg-accent`). Виділення: `Vladyslava Polishchuk` і `UX/UI designer` — `font-semibold`, `accent`; `navigation, user flows`, `the logic` і `ready to join a product team` — `font-serif text-heading leading-6 font-normal italic`, `accent` (більші за lead-текст, як виділення на головній більші за body):
+- Біо у двох абзацах (`text-lead`, `ink`, `max-w-lead`, `gap-6`, як lead у Hero головної) з короткою бордовою лінією між ними (`aria-hidden`, `h-px w-8 bg-accent`). Виділення: `Vladyslava Polishchuk` і `UI/UX designer` — `font-semibold`, `accent`; `navigation, user flows`, `the logic` і `ready to join a product team` — `font-serif text-heading leading-6 font-normal italic`, `accent` (більші за lead-текст, як виділення на головній більші за body):
 
-> I'm Vladyslava Polishchuk, a UX/UI designer based in London. I design the structure of digital products: navigation, user flows and the logic that connects them.
+> I'm Vladyslava Polishchuk, a UI/UX designer based in London. I design the structure of digital products: navigation, user flows and the logic that connects them.
 
-> I'm particularly interested in where users lose their way and how interface design can help. I'm ready to join a product team and to deepen my practice in UX/UI and product design.
+> I'm particularly interested in where users lose their way and how interface design can help. I'm ready to join a product team and to deepen my practice in UI/UX and product design.
 
 - Фото: `src/assets/portrait.jpg`, `aspect-portrait`, `rounded-card`, `object-cover`; нижче `md` до `max-w-portrait`, від `md` `w-1/2`, від `lg` `w-1/3`. Оригінал і його вигляд у Hero не змінюються.
 - Alt: `Portrait of Vladyslava Polishchuk, smiling slightly with her chin resting on her hand, in a black coat by a window onto a tree-lined street.`
@@ -93,14 +93,14 @@
 
 **Зміст**
 
-- Текст (`font-serif text-heading font-normal`, `ink`, фраза `I'd be glad to talk.` курсивом `accent`, id `about-cta-text`): `Looking for a designer for your product team? I'd be glad to talk.`
-- Кнопка: `Button` primary `Get in touch`, `href="/#contact"`. Однакове з головною `Get in touch` — свідоме рішення. Додаткового кольорового фону немає.
+- Текст (`font-serif text-heading font-normal`, `ink`, фраза `Let's connect.` окремим рядком курсивом `text-display font-normal`, `accent`, як курсивна відповідь у слогані Contact на головній; id `about-cta-text`): `Open to new opportunities in UI/UX and product design. Let's connect.`
+- Кнопка: `Button` primary `Contact me`, `href="/#contact"`. Додаткового кольорового фону немає.
 
 **Поведінка**
 
 - **320px, 375px:** вертикально, вирівнювання ліворуч; кнопка на всю ширину (`fullWidth`)
 - **768px:** вертикально, вирівнювання ліворуч; кнопка за шириною вмісту
-- **1024px, 1200px, 1440px:** текст ліворуч, кнопка праворуч (`justify-between`, по центру вертикально); кнопка за шириною вмісту
+- **1024px, 1200px, 1440px:** текст ліворуч, кнопка праворуч (`justify-between`, по нижньому краю блоку, `lg:items-end`); кнопка за шириною вмісту
 
 ## Компоненти
 
@@ -111,7 +111,7 @@
 Затверджено, діють як частина опису:
 
 - Біо в Introduction: `text-lead`, як lead у Hero; виділення в ньому `text-heading`. Текст в Experience: `text-body`, виділення `text-lead`, як в About на головній.
-- Текст CTA: `font-serif text-heading font-normal`, `ink`; фраза `I'd be glad to talk.` курсивом `accent`.
+- Текст CTA: `font-serif text-heading font-normal`, `ink`; фраза `Let's connect.` окремим рядком, `text-display font-normal` курсивом `accent`.
 - Beyond design: без рамки, дві колонки з лінією й крапкою над кожною, як у My design approach (див. розділ 3).
 - Experience і Beyond design: тексти й розкладка за затвердженими референсами (слоган, текст під ним).
 - Секція CTA без заголовка: `aria-labelledby` вказує на текст (`about-cta-text`); в усіх інших секціях `aria-labelledby` вказує на id заголовка.
