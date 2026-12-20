@@ -14,7 +14,7 @@
 | 4 | Contact CTA | `about-cta` | без заголовка; `aria-labelledby` вказує на текст, `about-cta-text` |
 
 - Кожна секція — `<section id=… aria-labelledby=…>`.
-- Відстані: як на головній. Перша секція — `pt-layout-hero-top pb-layout-section-gap` (як hero); Experience і Contact CTA — `border-t border-line pt-8 pb-layout-section-gap` (як секції головної); Beyond design — у рамці (розділ 3).
+- Відстані: як на головній. Перша секція — `pt-layout-hero-top pb-layout-section-gap` (як hero); Experience, Beyond design і Contact CTA — `border-t border-line pt-8 pb-layout-section-gap` (як секції головної).
 - Ширини перевірки: 320, 375, 768, 1024, 1200 і 1440 px, без горизонтального скролу. Брейкпоінти: `md` (768) і `lg` (1024); `hero:` не використовується.
 - Усі id унікальні й не збігаються з id головної (`about`, `contact`).
 
@@ -48,19 +48,23 @@
 
 - Підпис `h2`: `Experience` (`text-caption uppercase`, `ink-muted`).
 - Слоган (`font-serif text-display font-normal`, `accent`, від `lg` `lg:w-3/5`, ширина рядків як у заголовках головної): `I design for clarity across mobile` і курсивом `and web.`
-- Текст під слоганом (`text-lead`, `ink`, `max-w-lead`, `gap-4`):
+- Два блоки в сітці `grid gap-8`, від `lg` `lg:grid-cols-5` і `lg:gap-layout-hero-gap` (`min-w-0` на елементах сітки, щоб не було горизонтального скролу):
+  - Ліворуч (`lg:col-span-2`, `max-w-lead`, `text-lead`, `ink`, `gap-4`):
 
-> My portfolio projects cover three products: FixItMate, a mobile app for finding home services; BookwormHub, a web service for readers; and a redesign of the website for The KIDS Place, a children's centre.
+> My portfolio spans mobile and web experiences across different products and audiences.
 
 > I focus on *clear structure and navigation* that fit each product and its audience.
 
-- Виділена фраза `clear structure and navigation` — `italic`, `accent` (Inter курсивом).
-- Проєкти названі лише portfolio projects, без комерційного статусу. Посилань на кейси немає. Рамок і ліній усередині секції немає, лише `border-t` зверху.
+  - Виділена фраза `clear structure and navigation`: `font-serif text-lead leading-6 font-normal italic`, `accent`, як виділення на головній (Playfair курсивом).
+  - Праворуч (`lg:col-span-3`) список проєктів (`ul`), верх списку на одному рівні з першим рядком тексту (без верхньої лінії). Кожен проєкт — рядок `flex items-end justify-between gap-6`, між рядками `border-b border-line`, `py-6` (у першого без верхнього відступу): ліворуч тип (`text-caption uppercase`, `ink-muted`) над назвою (`font-serif text-heading font-normal`, `accent`), праворуч опис (`text-body italic`, `ink-muted`) із бордовою стрілкою ← перед ним.
+  - Проєкти: `FixItMate` (Mobile app, `Home services`), `BookwormHub` (Web service, `Reading platform`), `The KIDS Place` (Website redesign, `Children's centre`).
+  - Стрілка ←: пряма, `accent`, штрих 1,5px; від `md` наконечник `size-4` і лінія `h-4 w-8`, нижче `md` лише наконечник (інакше горизонтальний скрол на 320px). Опис вирівняний по нижньому краю рядка.
+- Проєкти названі лише portfolio projects, без комерційного статусу. Посилань на кейси немає.
 
 **Поведінка**
 
-- Усі ширини: один стовпець, слоган, під ним текст; слоган від `lg` обмежений `lg:w-3/5`, текст — `max-w-lead`
-- **320px, 375px, 768px:** слоган на всю ширину контенту
+- **320px, 375px, 768px:** один стовпець: слоган на всю ширину контенту, текст, під ним список проєктів; у рядку проєкту опис праворуч, стрілка лише наконечником
+- **1024px, 1200px, 1440px:** слоган `lg:w-3/5`; під ним п'ять колонок: текст ліворуч (2), список проєктів праворуч (3)
 
 ## 3. Beyond design
 
@@ -68,13 +72,13 @@
 
 **Зміст**
 
-- Секція в рамці `rounded-card border border-line` (`px-6 pt-8 pb-8`, від `lg` `px-8`).
+- Секція без рамки, як решта: `border-t border-line pt-8 pb-layout-section-gap`, щоб бокові відступи й відстані між секціями збігалися на всій сторінці.
 - Підпис `h2`: `Beyond design` (`text-caption uppercase`, `ink-muted`).
 - Слоган (`font-serif text-display font-normal`, `accent`, від `lg` `lg:w-3/5`): `Digital products should be both` і курсивом `usable and secure.`
-- Помітка `equally important` (`font-serif text-card-title italic`, `ink-muted`) із прямою бордовою стрілкою (`accent`, штрих 1,5px, як у ↳ й `review & improve`; довжина 48px: наконечник `size-4` і лінія `w-8`). Від `lg` стрілка ліворуч, на тому ж рівні, що й останній рядок слогана, і показує на `usable and secure.`; нижче `lg` помітка під слоганом праворуч, стрілка вгору (лінія `h-8`).
+- Помітка `equally important` (`font-serif text-card-title italic`, `ink-muted`) із бордовою заокругленою стрілкою (`accent`, штрих 1,5px, закруглені кінці): одна крива лінія 64×32px з двох половинок `size-8`, що стикуються; починається майже вертикально під нотаткою, плавно загинається вліво й закінчується наконечником, симетричним відносно напрямку кривої. Від `lg` помітка праворуч від слогана (`lg:pl-6`, `lg:pb-4`), стрілка під нею веде вниз-ліворуч до кінця `usable and secure.`; нижче `lg` помітка під слоганом праворуч, стрілка над нею віддзеркалена по вертикалі (веде вгору до слогана).
 - Дві колонки з заголовками `font-serif text-heading font-normal`, `accent`:
   - `Technology`: `Alongside design, I study Computer Science, with an interest in` і результат `Cybersecurity and its role in digital products.`
-  - `Personal interests`: `Outside my studies and design, I like to spend my free time` і результат `Reading and exploring new places and cultures.`
+  - `Personal interests`: `Outside my studies and design, I like to spend my free time` і результат `Reading and exploring new places & cultures.`
 - Під кожним заголовком лінія з крапкою, як у My design approach: крапка `size-2 rounded-full bg-accent` і тонка лінія `h-px bg-line`; відступ від заголовка `mt-4`, до тексту `mt-6`. Від `lg` лінія наскрізна: одна безперервна лінія через обидві колонки, крапка на початку кожної; відступ `lg:pr-8` має лише текст під лінією, не сама лінія.
 - Розміри ті самі, що в етапах My design approach: заголовок колонки `font-serif text-heading font-normal`, текст `text-body`, `ink`, результат `font-serif text-lead italic`, `accent`, зі стрілкою ↳ (`size-4`, штрих 1,5px) перед ним; відступ до результату `mt-6`.
 
@@ -108,6 +112,6 @@
 
 - Біо в Introduction: `text-lead`, як lead у Hero.
 - Текст CTA: `font-serif text-heading font-normal`, `ink`; фраза `I'd be glad to talk.` курсивом `accent`.
-- Beyond design: у рамці, дві колонки з лінією й крапкою над кожною, як у My design approach (див. розділ 3).
+- Beyond design: без рамки, дві колонки з лінією й крапкою над кожною, як у My design approach (див. розділ 3).
 - Experience і Beyond design: тексти й розкладка за затвердженими референсами (слоган, текст під ним).
 - Секція CTA без заголовка: `aria-labelledby` вказує на текст (`about-cta-text`); в усіх інших секціях `aria-labelledby` вказує на id заголовка.

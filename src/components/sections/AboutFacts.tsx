@@ -7,7 +7,7 @@ const facts = [
   {
     title: "Personal interests",
     text: "Outside my studies and design, I like to spend my free time",
-    result: "Reading and exploring new places and cultures.",
+    result: "Reading and exploring new places & cultures.",
   },
 ];
 
@@ -16,9 +16,12 @@ export function AboutFacts() {
     <section
       id="about-facts"
       aria-labelledby="about-facts-heading"
-      className="mb-layout-section-gap rounded-card border border-line px-6 pt-8 pb-8 lg:px-8"
+      className="border-t border-line pt-8 pb-layout-section-gap"
     >
-      <h2 id="about-facts-heading" className="text-caption uppercase text-ink-muted">
+      <h2
+        id="about-facts-heading"
+        className="text-caption uppercase text-ink-muted"
+      >
         Beyond design
       </h2>
 
@@ -26,36 +29,46 @@ export function AboutFacts() {
         <p className="font-serif text-display font-normal text-accent lg:w-3/5 lg:shrink-0">
           Digital products should be both <em>usable and secure.</em>
         </p>
-        {/* Straight arrow pointing at the statement: up below lg, left from lg. */}
-        <p className="mt-4 flex items-center justify-end gap-2 lg:mt-0 lg:pb-2 font-serif text-card-title italic text-ink-muted">
-          <span aria-hidden="true" className="flex shrink-0 flex-col items-center text-accent lg:flex-row">
+        {/* Rounded arrow from the note down to the statement. Below lg the note sits under the statement, so the arrow flips and points up. */}
+        <p className="mt-4 flex flex-col-reverse items-end gap-2 font-serif text-card-title font-normal italic text-ink-muted lg:mt-0 lg:shrink-0 lg:flex-col lg:items-start lg:pb-4">
+          <span className="lg:pl-6">equally important</span>
+          <span
+            aria-hidden="true"
+            className="flex shrink-0 -scale-y-100 text-accent lg:scale-y-100"
+          >
+            {/* One sweeping arrow drawn across two 32px halves. */}
             <svg
-              viewBox="0 0 16 16"
+              viewBox="0 0 32 32"
               fill="none"
               stroke="currentColor"
               strokeWidth="1.5"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="size-4 shrink-0 rotate-90 lg:rotate-0"
+              className="size-8 shrink-0"
             >
-              <path d="M10 3L3 8l7 5M3 8h13" />
+              <path d="M62 1C61 13 52 23 36 25.5C24 27 10 25.5 2 22M10.4 18.7L2 22L5.3 30.4" />
             </svg>
-            {/* Shaft drawn as SVG so it has the same 1.5px stroke as the head. */}
-            <svg viewBox="0 0 16 32" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-8 w-4 lg:hidden">
-              <path d="M8 0V32" />
-            </svg>
-            <svg viewBox="0 0 32 16" fill="none" stroke="currentColor" strokeWidth="1.5" className="hidden h-4 w-8 lg:block">
-              <path d="M0 8H32" />
+            <svg
+              viewBox="32 0 32 32"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="size-8 shrink-0"
+            >
+              <path d="M62 1C61 13 52 23 36 25.5C24 27 10 25.5 2 22M10.4 18.7L2 22L5.3 30.4" />
             </svg>
           </span>
-          equally important
         </p>
       </div>
 
       <ul className="mt-8 grid gap-8 lg:grid-cols-2 lg:gap-0">
         {facts.map((fact) => (
           <li key={fact.title} className="flex flex-col">
-            <h3 className="font-serif text-heading font-normal text-accent">{fact.title}</h3>
+            <h3 className="font-serif text-heading font-normal text-accent">
+              {fact.title}
+            </h3>
             <div aria-hidden="true" className="mt-4 flex h-2 items-center">
               <span className="size-2 shrink-0 rounded-full bg-accent" />
               <span className="h-px flex-1 bg-line" />
