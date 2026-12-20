@@ -153,6 +153,7 @@
 - Адмінка: `src/app/(keystatic)/keystatic/` (`layout.tsx`, клієнтський `keystatic.tsx`, `[[...params]]/page.tsx`) і API `src/app/api/keystatic/[...params]/route.ts`. Конфіг — `keystatic.config.tsx` у корені.
 - Колекція `work` (Work): `title` (slug-поле, обовʼязкове), `slug` (вводиться вручну, лише `a-z`, цифри й дефіси, регулярний вираз), `role`, `year` (ціле), `order` (обовʼязкове ціле), `tags` (список тексту), `shortDescription`, `coverImage`, `coverAlt`, `caseStudy` (`fields.markdoc` із зображеннями, не `fields.document`), `draft` (прапорець, за замовчуванням `false`), `ogImage`. Редактор по центру (`entryLayout: "content"`), решта полів збоку; у списку колонки Order і Draft. Інтерфейс, назви й підказки англійською.
 - Файли кейсів: `src/content/work/<slug>/index.mdoc` (`path: "src/content/work/*/"`). Зображення: `public/images/work/<slug>/` (Keystatic сам додає папку зі slug, змінну slug у `directory` не використовуй; `publicPath` — `/images/work/`; у файлі шлях виглядає як `/images/work/<slug>/coverImage.webp`, зображення з тексту кейсу зберігають оригінальне імʼя).
+- Поки storage локальний, у продакшні (`NODE_ENV=production`) адмінка й API закриті: `/keystatic` і `/api/keystatic/*` дають 404 (перевірки в `src/app/(keystatic)/keystatic/layout.tsx` і `src/app/api/keystatic/[...params]/route.ts`). Адмінка працює лише в `npm run dev`. Коли підключимо GitHub, ці перевірки треба зняти й захистити доступ.
 - Сторінки кейсів на сайті ще не зроблені: колекція лише наповнюється в адмінці.
 
 ## Шляхи
