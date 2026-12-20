@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type FocusEvent } from "react";
 
 import { Button } from "@/components/Button/Button";
@@ -13,7 +14,7 @@ const items = [
 ] as const;
 
 type NavigationProps = {
-  /** Menu item for the current page or section. None by default. */
+  /** Menu item to mark as current. By default the item whose page is open is marked, from the route. */
   active?: (typeof items)[number]["id"];
   /** Address of the CV file behind "Download CV". `null` while there is no file yet. */
   cvHref?: string | null;
@@ -56,7 +57,14 @@ const focusRing =
  */
 export function Navigation({ active, cvHref = "/cv.pdf", unavailable = [], hidden = [] }: NavigationProps) {
   const [open, setOpen] = useState(false);
+  // `usePathname` is null where there is no router, such as in Storybook: then no item comes from the route.
+  const pathname = usePathname() ?? "";
   const panelId = useId();
+  // The page that is open, from the route. Items with an anchor (`/#work`) are sections of the home page, never a page of their own.
+  const routeItem = items.find(
+    (item) => !item.href.includes("#") && (pathname === item.href || pathname.startsWith(`${item.href}/`)),
+  );
+  const currentId = active ?? routeItem?.id;
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -106,7 +114,7 @@ export function Navigation({ active, cvHref = "/cv.pdf", unavailable = [], hidde
         <nav aria-label="Main">
           <ul className="flex flex-col items-start gap-2 md:flex-row md:items-center md:gap-4">
             {items.filter((item) => !hidden.includes(item.id)).map((item) => {
-              const current = item.id === active;
+              const current = item.id === currentId;
 
               if (unavailable.includes(item.id)) {
                 return (

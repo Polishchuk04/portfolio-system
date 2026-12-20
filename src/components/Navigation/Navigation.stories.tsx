@@ -11,6 +11,7 @@ const meta = {
       control: 'select',
       options: ['none', 'work', 'about', 'contact'],
       mapping: { none: undefined, work: 'work', about: 'about', contact: 'contact' },
+      description: 'On the site the active item comes from the route. Storybook is always on `/`, so choose it here.',
     },
     unavailable: {
       control: 'check',
