@@ -60,7 +60,7 @@
 
 ## Звʼязок з рештою сайту
 
-- `Navigation`: пункт `Contact` веде на `/contact` (було `/#contact`). Автоматичного активного пункту, як і раніше, немає.
+- `Navigation`: пункт `Contact` веде на `/contact` (було `/#contact`). Активний пункт визначається за маршрутом: на `/contact` він підкреслений і має `aria-current="page"` ([layout.md](layout.md)).
 - CTA `Contact me` на About веде на `/contact`.
 - Кнопка `Get in touch` у hero лишається `#contact` (секція на головній).
 - Footer без змін, крім адреси LinkedIn. На цій сторінці LinkedIn виходить двічі (панель і футер), це свідоме рішення.

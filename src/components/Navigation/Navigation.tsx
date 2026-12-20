@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, useState, type FocusEvent } from "react";
 
 import { Button } from "@/components/Button/Button";
 import { Tooltip } from "@/components/Tooltip/Tooltip";
+import { scrollTopOnHome } from "@/lib/scroll-top";
 
 const items = [
   { id: "work", label: "Work", href: "/#work" },
@@ -88,7 +89,7 @@ export function Navigation({ active, cvHref = "/cv.pdf", unavailable = [], hidde
   return (
     <header onBlur={onBlur} className="relative flex items-center justify-between gap-4 py-4 font-sans">
       {/* 48px tall hit area; the header centres it, so the name does not move. */}
-      <Link href="/#hero" className={`inline-flex min-h-12 items-center text-brand text-accent ${pressed} ${focusRing}`}>
+      <Link href="/" onClick={(event) => scrollTopOnHome(event, pathname)} className={`inline-flex min-h-12 items-center text-brand text-accent ${pressed} ${focusRing}`}>
         Vladyslava Polishchuk
       </Link>
 

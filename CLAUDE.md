@@ -106,7 +106,7 @@
 
 | Компонент | Варіанти та пропси | Стани | Правила |
 | --- | --- | --- | --- |
-| `Button` | `variant` `primary`/`secondary`, `size` `md`/`lg`, `href`, `disabledReason`, `loading`, `loadingLabel`, `fullWidth` | default, hover, focus, loading, disabled | Одна основна кнопка на екран або секцію. `disabledReason=""` лише коли причину пояснює `Tooltip`. `fullWidth` — на всю ширину нижче `md` |
+| `Button` | `variant` `primary`/`secondary`, `size` `md`/`lg`, `href`, `disabled`, `disabledReason`, `loading`, `loadingLabel`, `fullWidth` | default, hover, focus, loading, disabled | Одна основна кнопка на екран або секцію. `disabledReason=""` лише коли причину пояснює `Tooltip`. `fullWidth` — на всю ширину нижче `md` |
 | `FormField` | `label`, `tone` `neutral`/`accent`, `multiline`, `hint`, `placeholder`, `error`, `errorText`, `disabledReason` та атрибути `input`/`textarea` | default, hover, focus, заповнене, error, disabled | Один рядок, а з `multiline` — багаторядкове поле з розтягуванням лише по вертикалі; `placeholder` не замінює підпис; `accent` — у секції Contact |
 | `WorkCard` | `cover`, `title`, `description`, `href`, `unavailableReason` | default, hover, focus, disabled (без `href`) | Без вкладених кнопок і посилань; під заголовком секції рівня 2 |
 | `Navigation` | `active` (необовʼязковий: без нього пункт береться з маршруту через `usePathname`), `unavailable`, `hidden`, `cvHref` (`null`, поки файлу немає); адреси пунктів: `/#work`, `/about`, `/contact` | default, hover, pressed, focus, active, unavailable, відкрите меню | Один раз на сторінці; бокові поля задає сторінка |
@@ -132,7 +132,7 @@
   - Не змінюй позиціонування й затримку `Tooltip` без мого погодження.
 - Недоступне на сайті (немає сторінки чи файлу): приглушене, без переходу, без постійних підписів; «Coming soon» лише в `Tooltip`.
 - «Download CV» вмикається сам, коли зʼявиться `public/cv.pdf` (перевірка під час збірки).
-- Footer (секція `sections/Footer.tsx`, не компонент системи): смуга `accent` на всю ширину, текст `canvas`, без кнопок і закликів до співпраці. Три рівні колонки від 1024px: ліворуч імʼя (`text-brand font-normal`, колір `canvas`), посередині роль (`text-caption`, по центру сторінки), праворуч, до правого краю контенту, LinkedIn (`TextLink` `tone="light"`; адреса в `src/lib/profiles.ts`, спільна зі сторінкою Contact).
+- Footer (секція `sections/Footer.tsx`, не компонент системи): смуга `accent` на всю ширину, текст `canvas`, без кнопок і закликів до співпраці. Три рівні колонки від 1024px: ліворуч імʼя (`text-brand font-normal`, колір `canvas`; посилання на `/`, верх головної, як імʼя в шапці; hover — підкреслення, фокус — контур `canvas`), посередині роль (`text-caption`, по центру сторінки), праворуч, до правого краю контенту, LinkedIn (`TextLink` `tone="light"`; адреса в `src/lib/profiles.ts`, спільна зі сторінкою Contact).
 
 ## Доступність
 
