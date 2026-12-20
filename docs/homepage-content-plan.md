@@ -19,7 +19,7 @@
 5. **Contact** — слоган, форма Name, Email, Message. Email публічно не показується.
 6. **Footer** — ім'я, позиція, LinkedIn як альтернативний спосіб зв'язку.
 
-**Відкладено до тижнів 5–6:** Selected work — прев'ю трьох кейсів у порядку FixItMate → BookwormHub → The KIDS Place. Компонент `WorkCard`, зображення та матеріали проєктів зберігаються.
+**Відкладено до наступного етапу:** Selected work — прев'ю трьох кейсів у порядку FixItMate → BookwormHub → The KIDS Place. Компонент `WorkCard`, зображення та матеріали проєктів зберігаються.
 
 ## Тексти Hero
 

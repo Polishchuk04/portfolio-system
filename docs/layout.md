@@ -21,7 +21,7 @@
 - `About` → `/about` (сторінка About)
 - `Contact` → `/contact` (сторінка Contact, [contact.md](contact.md))
 - `Download CV` → `/cv.pdf`; недоступне з підказкою `Coming soon`, доки немає `public/cv.pdf`, далі вмикається саме
-- Пункт `Work` прихований до повернення Selected work (тижні 5–6)
+- Пункт `Work` прихований до повернення Selected work (відкладено до наступного етапу)
 
 **Поведінка**
 

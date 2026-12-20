@@ -147,20 +147,22 @@
 
 ## Шляхи
 
-- Сторінка й layout (шапка, футер, обгортка): `src/app/page.tsx`, `src/app/layout.tsx`
+- Сторінки й layout (шапка, футер, обгортка): `src/app/page.tsx`, `src/app/about/page.tsx`, `src/app/contact/page.tsx`, `src/app/not-found.tsx` (404), `src/app/layout.tsx`
 - Токени й шрифти: `src/app/globals.css`, `src/app/fonts.ts`
 - Компоненти, історії та документація: `src/components/`
 - Сторінка токенів Storybook: `src/foundations/Tokens.mdx`
 - Налаштування Storybook: `.storybook/`
 - Зображення: `src/assets/`
-- Затверджений опис головної сторінки (секції, тексти, адаптивність, майбутні зміни компонентів): [docs/homepage.md](docs/homepage.md)
+- Затверджений опис головної сторінки (секції, тексти, адаптивність, журнал змін компонентів): [docs/homepage.md](docs/homepage.md)
 - План сайту: `docs/site-plan.html`
 - Рішення щодо токенів: `docs/design-tokens-draft.md`
 - `docs/visual-audit.md`: історичний аудит старої версії, не інструкція
 
 ## Посилання
 
-- Навігація і футер, спільні для всіх сторінок: [docs/layout.md](docs/layout.md)
+- План сайту (перелік сторінок, статуси, відкладене): [docs/site-plan.html](docs/site-plan.html)
+- Опис головної сторінки (`/`): [docs/homepage.md](docs/homepage.md)
+- Навігація, футер і сторінка 404, спільні для всіх сторінок: [docs/layout.md](docs/layout.md)
 - Опис сторінки About (`/about`): [docs/about.md](docs/about.md)
 - Опис сторінки Contact (`/contact`): [docs/contact.md](docs/contact.md)
 - Production website: https://portfolio-system-blue.vercel.app
