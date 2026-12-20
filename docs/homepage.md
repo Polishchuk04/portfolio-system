@@ -137,6 +137,7 @@
 
 - Основна кнопка: `Send enquiry`; під час надсилання: `Sending…`
 - Праворуч від кнопки: `I aim to respond within two working days.` (`text-caption`, `ink-muted`)
+- Під формою, лише в секції Contact головної (не у спільному `EnquiryForm`, бо ним користується й `/contact`): рядок `For other ways to get in touch, visit the Contact page.` (`text-caption`, `ink-muted`, `mt-6`); `Contact page` — посилання на `/contact` (`accent`, підкреслене, фокус `outline-2` `accent`). Це звичайне посилання в реченні, а не `TextLink`: `TextLink` не вживається всередині тексту.
 - Email-адреса власниці публічно не показується
 
 **Тексти станів**

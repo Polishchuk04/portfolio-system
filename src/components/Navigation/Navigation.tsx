@@ -57,9 +57,12 @@ const focusRing =
  * the menu collapses behind a button and opens over the page.
  */
 export function Navigation({ active, cvHref = "/cv.pdf", unavailable = [], hidden = [] }: NavigationProps) {
-  const [open, setOpen] = useState(false);
   // `usePathname` is null where there is no router, such as in Storybook: then no item comes from the route.
   const pathname = usePathname() ?? "";
+  // The menu is open only on the page where it was opened, so any change of route closes it.
+  const [openedAt, setOpenedAt] = useState<string | null>(null);
+  const open = openedAt === pathname;
+  const setOpen = (value: boolean) => setOpenedAt(value ? pathname : null);
   const panelId = useId();
   // The page that is open, from the route. Items with an anchor (`/#work`) are sections of the home page, never a page of their own.
   const routeItem = items.find(
@@ -73,7 +76,7 @@ export function Navigation({ active, cvHref = "/cv.pdf", unavailable = [], hidde
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.key !== "Escape") return;
-      setOpen(false);
+      setOpenedAt(null);
       toggleRef.current?.focus();
     }
 
@@ -93,14 +96,14 @@ export function Navigation({ active, cvHref = "/cv.pdf", unavailable = [], hidde
         Vladyslava Polishchuk
       </Link>
 
-      <span className={`md:hidden ${pressed}`}>
+      <span className={`lg:hidden ${pressed}`}>
         <Button
           ref={toggleRef}
           variant="secondary"
           aria-label="Menu"
           aria-expanded={open}
           aria-controls={panelId}
-          onClick={() => setOpen((value) => !value)}
+          onClick={() => setOpen(!open)}
         >
           <svg {...iconProps}>
             <path d="M2 4h12M2 8h12M2 12h12" />
@@ -110,10 +113,10 @@ export function Navigation({ active, cvHref = "/cv.pdf", unavailable = [], hidde
 
       <div
         id={panelId}
-        className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full z-10 flex-col items-start gap-4 rounded-card border border-line bg-canvas p-4 md:static md:flex md:flex-row md:items-center md:gap-8 md:border-0 md:p-0`}
+        className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full z-10 flex-col items-start gap-4 rounded-card border border-line bg-canvas p-4 lg:static lg:flex lg:flex-row lg:items-center lg:gap-8 lg:border-0 lg:p-0`}
       >
         <nav aria-label="Main">
-          <ul className="flex flex-col items-start gap-2 md:flex-row md:items-center md:gap-4">
+          <ul className="flex flex-col items-start gap-2 lg:flex-row lg:items-center lg:gap-4">
             {items.filter((item) => !hidden.includes(item.id)).map((item) => {
               const current = item.id === currentId;
 
@@ -152,7 +155,7 @@ export function Navigation({ active, cvHref = "/cv.pdf", unavailable = [], hidde
         </nav>
 
         {/* Narrow menu: a plain row under a divider. Wide header: the secondary Button. */}
-        <div className="mx-3 self-stretch border-t border-line pt-2 md:hidden">
+        <div className="mx-3 self-stretch border-t border-line pt-2 lg:hidden">
           {cvHref === null ? (
             // A wide row is a large object: the hint follows the resting pointer, as on a WorkCard.
             <Tooltip id={`${panelId}-cv-row`} text="Coming soon" position="cursor" fill>
@@ -181,7 +184,7 @@ export function Navigation({ active, cvHref = "/cv.pdf", unavailable = [], hidde
         </div>
 
         {/* `group` drives the icon animation, so only the available button has it. */}
-        <span className={`hidden md:inline-flex ${cvHref === null ? "" : `group ${pressed}`}`}>
+        <span className={`hidden lg:inline-flex ${cvHref === null ? "" : `group ${pressed}`}`}>
           {cvHref === null ? (
             <Tooltip id={`${panelId}-cv`} text="Coming soon">
               {/* Empty reason: the hint explains it, without a caption under the button. */}

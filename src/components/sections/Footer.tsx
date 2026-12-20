@@ -10,11 +10,26 @@ export function Footer() {
         <HomeLink>Vladyslava Polishchuk</HomeLink>
         <div className="flex flex-col md:flex-row md:flex-wrap md:items-center md:gap-6 lg:contents">
           <p className="text-caption lg:text-center">UI/UX Designer · Based in London</p>
-          <div className="lg:justify-self-end">
-            <TextLink tone="light" size="body" href={linkedinHref}>
-              LinkedIn
-            </TextLink>
-          </div>
+          {/* About and Contact are pages of this site (→); LinkedIn is another site (↗). */}
+          <nav aria-label="Footer" className="lg:justify-self-end">
+            <ul className="flex flex-wrap items-center gap-x-6 md:gap-x-4 lg:flex-nowrap lg:gap-x-3 xl:gap-x-4">
+              <li>
+                <TextLink tone="light" size="body" arrow="right" href="/about">
+                  About
+                </TextLink>
+              </li>
+              <li>
+                <TextLink tone="light" size="body" arrow="right" href="/contact">
+                  Contact
+                </TextLink>
+              </li>
+              <li>
+                <TextLink tone="light" size="body" href={linkedinHref}>
+                  LinkedIn
+                </TextLink>
+              </li>
+            </ul>
+          </nav>
         </div>
       </div>
     </footer>

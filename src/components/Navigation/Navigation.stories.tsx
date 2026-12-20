@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import type React from 'react';
+import { userEvent, within } from 'storybook/test';
 
 import { Navigation } from './Navigation';
 
@@ -50,3 +51,42 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+
+// Pinned states, for checking the header on each page (desktop width, from 1024px) and the narrow menu without touching the controls.
+// Storybook has no router, so the open page is chosen with `active`, as the route does on the site.
+const desktop = { viewport: { value: 'desktop', isRotated: false } };
+
+export const Home: Story = {
+  name: 'Page: / (no active item)',
+  args: { active: undefined },
+  globals: desktop,
+};
+
+export const About: Story = {
+  name: 'Page: /about',
+  args: { active: 'about' },
+  globals: desktop,
+};
+
+export const Contact: Story = {
+  name: 'Page: /contact',
+  args: { active: 'contact' },
+  globals: desktop,
+};
+
+const mobile = { viewport: { value: 'mobile1', isRotated: false } };
+
+export const MobileMenuClosed: Story = {
+  name: 'Mobile: menu closed',
+  args: { active: 'about' },
+  globals: mobile,
+};
+
+export const MobileMenuOpen: Story = {
+  name: 'Mobile: menu open',
+  args: { active: 'about' },
+  globals: mobile,
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Menu' }));
+  },
+};

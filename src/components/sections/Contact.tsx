@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { EnquiryForm } from "@/components/sections/EnquiryForm";
 
 export function Contact() {
@@ -13,6 +15,17 @@ export function Contact() {
       <div className="mt-8">
         <EnquiryForm headingId="contact-heading" />
       </div>
+      {/* Only on the home page, so it stays out of the shared form, which `/contact` also uses. */}
+      <p className="mt-6 text-caption text-ink-muted">
+        For other ways to get in touch, visit the{" "}
+        <Link
+          href="/contact"
+          className="rounded-control text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          Contact page
+        </Link>
+        .
+      </p>
     </section>
   );
 }

@@ -19,7 +19,7 @@ The site header: the name, linking to the top of the home page (`/`), then the W
 
 ## Variants
 
-One component with two layouts, switched by screen width at the Tailwind `md` breakpoint:
+One component with two layouts, switched by screen width at the Tailwind `lg` breakpoint (1024px):
 
 - **Wide**: name on the left, links and the "Download CV" secondary Button on the right.
 - **Narrow**: name on the left, hamburger button on the right. The open menu is a panel over the page. In it, "Download CV" is not a button but a row under a thin `line` divider: the label on the left, the icon on the right, a thin underline on hover.
@@ -63,7 +63,14 @@ Hamburger button (named "Menu" for screen readers):
 
 ## Accessibility
 
-The name is a link with a 48px high hit area (the name itself does not move), like the menu items. Everything works with the keyboard. The hamburger button opens the panel with Enter or Space. Escape closes it and returns focus to the button. The panel also closes after choosing an item and when focus moves out of the header.
+The name is a link with a 48px high hit area (the name itself does not move), like the menu items. Everything works with the keyboard. The hamburger button opens the panel with Enter or Space. Escape closes it and returns focus to the button. The panel also closes after choosing an item (including the item for the page that is already open), when the route changes, and when focus moves out of the header.
+
+The narrow menu is a disclosure, not an ARIA menu:
+
+- The hamburger is a real `button` named "Menu", with `aria-expanded` and `aria-controls` pointing at the panel. There is no `role="menu"` or `role="menuitem"`: the items are ordinary links in a `nav` list.
+- Closed, the panel is `display: none`, so none of its links can be reached with Tab.
+- Enter and Space toggle it; Tab and Shift+Tab move through the open items; Escape closes it and returns focus to the button.
+- The button and every item are at least 48px high (the button 50px wide), above the 44px minimum.
 
 ## Tokens
 
@@ -92,6 +99,21 @@ import { Navigation } from '@/components/Navigation/Navigation';
 ```
 
 A server component can render it.
+
+## Page and menu states
+
+Fixed stories for checking the header without touching the controls. Storybook has no router, so the open page is set with `active`, as the route does on the site.
+
+- **Page: /**: no item is active.
+- **Page: /about**: About is active.
+- **Page: /contact**: Contact is active.
+- **Mobile: menu closed** and **Mobile: menu open**: the narrow layout in a phone-sized viewport, with the open story clicking the hamburger button.
+
+<Canvas of={NavigationStories.Home} />
+<Canvas of={NavigationStories.About} />
+<Canvas of={NavigationStories.Contact} />
+<Canvas of={NavigationStories.MobileMenuClosed} />
+<Canvas of={NavigationStories.MobileMenuOpen} />
 
 ## Playground
 
