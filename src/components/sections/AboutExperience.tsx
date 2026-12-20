@@ -27,11 +27,12 @@ export function AboutExperience() {
       </p>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-5 lg:gap-layout-hero-gap">
-        <div className="flex min-w-0 max-w-lead flex-col gap-4 text-lead text-ink lg:col-span-2">
+        <div className="flex min-w-0 max-w-lead flex-col gap-6 text-body text-ink lg:col-span-2">
           <p>
             My portfolio spans mobile and web experiences across different
             products and audiences.
           </p>
+          <span aria-hidden="true" className="h-px w-8 bg-accent" />
           <p>
             I focus on{" "}
             <em className="font-serif text-lead leading-6 font-normal italic text-accent">

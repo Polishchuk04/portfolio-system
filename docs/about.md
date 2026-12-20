@@ -25,7 +25,7 @@
 **Зміст**
 
 - Заголовок `h1`: `Helping people find their way through digital products` (`font-serif text-display`, насиченість як у h1 Hero, `accent`; другий рядок `find their way` курсивом окремим рядком)
-- Біо у двох абзацах (`text-lead`, `ink`, `max-w-lead`, `gap-6`, як lead у Hero):
+- Біо у двох абзацах (`text-lead`, `ink`, `max-w-lead`, `gap-6`, як lead у Hero головної) з короткою бордовою лінією між ними (`aria-hidden`, `h-px w-8 bg-accent`). Виділення: `Vladyslava Polishchuk` і `UX/UI designer` — `font-semibold`, `accent`; `navigation, user flows`, `the logic` і `ready to join a product team` — `font-serif text-heading leading-6 font-normal italic`, `accent` (більші за lead-текст, як виділення на головній більші за body):
 
 > I'm Vladyslava Polishchuk, a UX/UI designer based in London. I design the structure of digital products: navigation, user flows and the logic that connects them.
 
@@ -49,7 +49,7 @@
 - Підпис `h2`: `Experience` (`text-caption uppercase`, `ink-muted`).
 - Слоган (`font-serif text-display font-normal`, `accent`, від `lg` `lg:w-3/5`, ширина рядків як у заголовках головної): `I design for clarity across mobile` і курсивом `and web.`
 - Два блоки в сітці `grid gap-8`, від `lg` `lg:grid-cols-5` і `lg:gap-layout-hero-gap` (`min-w-0` на елементах сітки, щоб не було горизонтального скролу):
-  - Ліворуч (`lg:col-span-2`, `max-w-lead`, `text-lead`, `ink`, `gap-4`):
+  - Ліворуч (`lg:col-span-2`, `max-w-lead`, `text-body`, `ink`, `gap-6`) з тією самою короткою бордовою лінією між абзацами, що в Introduction (`aria-hidden`, `h-px w-8 bg-accent`):
 
 > My portfolio spans mobile and web experiences across different products and audiences.
 
@@ -110,7 +110,7 @@
 
 Затверджено, діють як частина опису:
 
-- Біо в Introduction: `text-lead`, як lead у Hero.
+- Біо в Introduction: `text-lead`, як lead у Hero; виділення в ньому `text-heading`. Текст в Experience: `text-body`, виділення `text-lead`, як в About на головній.
 - Текст CTA: `font-serif text-heading font-normal`, `ink`; фраза `I'd be glad to talk.` курсивом `accent`.
 - Beyond design: без рамки, дві колонки з лінією й крапкою над кожною, як у My design approach (див. розділ 3).
 - Experience і Beyond design: тексти й розкладка за затвердженими референсами (слоган, текст під ним).
