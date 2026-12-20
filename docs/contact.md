@@ -23,7 +23,7 @@
 
 **Зміст**
 
-- Панель: фон `accent`, текст `canvas`, `rounded-card`, внутрішні відступи `p-6`, від `xl` `p-8`; висота за рядком сітки, блок посилань притиснутий донизу (`mt-auto`).
+- Панель: фон `accent`, текст `canvas`, `rounded-card`, внутрішні відступи `p-6`, від `xl` `p-8`; висота за рядком сітки (панель і форма однакової висоти на десктопі).
 - Мітка: `CONTACT` усередині панелі (`text-caption uppercase`, суцільний `canvas`, без прозорості).
 - `h1`: `Let's turn ideas` і курсивом `into possibilities.` (`font-serif text-display font-normal`, `canvas`).
 - Курсивний рядок: `Open to new opportunities` (`font-serif text-card-title italic`) із круглим маркером перед ним (кільце `size-4 rounded-full border border-canvas/40`, усередині крапка `size-2 bg-canvas`, `aria-hidden`).
@@ -54,7 +54,7 @@
 
 ## Поведінка на ширинах
 
-- **320px, 375px, 768px, 1024px, 1200px:** вертикально: панель, під нею форма на всю ширину контенту. На 320px і 375px панель з `p-6`; перевірити, що `possibilities.` не виходить за панель (за потреби зменшити відступ до `p-4` або дозволити перенос слів).
+- **320px, 375px, 768px, 1024px, 1200px:** вертикально: панель, під нею форма на всю ширину контенту. На 320px і 375px панель з `p-6`; `possibilities.` вміщується в панель, горизонтального скролу немає (перевірено).
 - **1280px (`xl`) і 1440px:** дві рівні колонки: панель ліворуч, форма праворуч, `gap-layout-hero-gap`; Name і Email одне під одним.
 - Кнопка `Send enquiry` на всю ширину нижче `md`, далі за шириною вмісту.
 
@@ -72,11 +72,10 @@
 
 ## Токени
 
-Нових токенів немає. Потребує запису в `CLAUDE.md` лише напівпрозорі `canvas/30` (розділювачі рядків), `canvas/40` (контур маркера) і `canvas/70` (мітка `FIND ME ONLINE`, контраст ≈5,7:1) (як `accent-darkened` і `accent-glow`) ; круглий маркер `size-4`/`size-2` додається в перелік декоративної графіки.
+Нових токенів немає. Потребує запису в `CLAUDE.md` лише напівпрозорі `canvas/30` (розділювачі рядків), `canvas/40` (контур маркера) і `canvas/70` (мітка `FIND ME ONLINE`, контраст ≈5,7:1) (як `accent-darkened` і `accent-glow`); круглий маркер `size-4`/`size-2` додається в перелік декоративної графіки.
 
-## Що оновити разом з реалізацією
+## Стан реалізації
 
-- `CLAUDE.md`: посилання на цей файл (додано), таблиця компонентів (`TextLink` `layout`, `Navigation`), перелік похідних кольорів і декору, правило про `EnquiryForm`.
-- `docs/site-plan.html`, `docs/homepage.md`, `docs/layout.md`, `docs/about.md`: відмова від «окремої сторінки немає», нова адреса `Contact`, CTA, LinkedIn у Footer.
-- `Navigation.tsx` і його історія/mdx; `TextLink.tsx`, його історія/mdx; Storybook і сторінка токенів, якщо зміниться перелік похідних.
-- Firewall у дашборді Vercel: шлях `/contact`.
+- Сторінка, `EnquiryForm`, `TextLink layout="row"` (історія, mdx), `Navigation` (`/contact`), CTA на About, адреси профілів у `src/lib/profiles.ts` (також у Footer) реалізовані.
+- Документація синхронізована: `CLAUDE.md`, `homepage.md`, `layout.md`, `about.md`, `site-plan.html`.
+- Правило Vercel Firewall для шляху `/contact` в дашборді: **не підтверджено**, налаштування робить власниця сайту.

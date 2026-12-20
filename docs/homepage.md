@@ -172,7 +172,7 @@
 
 Слоган замінив колишній заголовок `Get in touch`, який тепер стоїть міткою. Розкладка «Стовпчик» обрана з чотирьох: «Дзеркало», «Стовпчик», «Сходи», «Центр».
 
-**Компоненти:** `FormField` (`tone="accent"`, `multiline`, `hint`), `Button` primary (`loading`, `fullWidth`), `ErrorSummary`, `StatusMessage`.
+**Компоненти:** `FormField` (`tone="accent"`, `multiline`, `hint`), `Button` primary (`loading`, `fullWidth`), `ErrorSummary`, `StatusMessage`. Форма винесена в спільний `EnquiryForm` (`src/components/sections/EnquiryForm.tsx`, проп `headingId`), її використовує також сторінка `/contact` ([contact.md](contact.md)). Name і Email стоять поруч, коли сама форма не вужча за близько 42rem (container query): на головній від 768px, як описано вище.
 
 ## Відкладено: Selected work
 
