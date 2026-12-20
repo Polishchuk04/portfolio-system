@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { CopyEmail } from "@/components/sections/CopyEmail";
 import { EnquiryForm } from "@/components/sections/EnquiryForm";
 import { TextLink } from "@/components/TextLink/TextLink";
 import { behanceHref, linkedinHref } from "@/lib/profiles";
@@ -39,7 +40,8 @@ export default function ContactPage() {
         <p className="my-auto max-w-lead py-6 text-body xl:w-2/3">
           I&apos;d welcome the opportunity to discuss UI/UX and product design.
         </p>
-        <div>
+        <CopyEmail />
+        <div className="mt-6">
           <p className="mb-2 text-caption uppercase text-canvas/70">Find me online</p>
           <ul aria-label="Profiles" className="border-b border-canvas/30">
             <li>
