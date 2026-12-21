@@ -1,6 +1,26 @@
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
 import type { NextConfig } from "next";
 
+// Slugs of the published cases (folders in src/content/work without `draft: true`), read when the app is built.
+// `src/proxy.ts` uses them to answer a draft or an unknown /work/<slug> with a real 404 status.
+function publishedWorkSlugs(): string[] {
+  const root = join(process.cwd(), "src", "content", "work");
+  if (!existsSync(root)) return [];
+  return readdirSync(root, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .filter(({ name }) => {
+      const file = join(root, name, "index.mdoc");
+      if (!existsSync(file)) return false;
+      const frontmatter = readFileSync(file, "utf8").split(/^---\s*$/m)[1] ?? "";
+      return !/^draft:\s*true\s*$/m.test(frontmatter);
+    })
+    .map(({ name }) => name);
+}
+
 const nextConfig: NextConfig = {
+  env: { PUBLISHED_WORK_SLUGS: JSON.stringify(publishedWorkSlugs()) },
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,

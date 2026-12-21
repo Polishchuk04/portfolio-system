@@ -10,12 +10,12 @@ The site header: the name, linking to the top of the home page (`/`), then the W
 
 ## Props
 
-- `active`: `'work'`, `'about'` or `'contact'`. Marks that menu item as current. Without it the component reads the route (`usePathname`): `/about` marks About, `/contact` marks Contact, and on `/` no item is marked. Work and other anchor addresses (`/#work`) never become active from the route. Use the prop in Storybook, where the route is `/`.
+- `active`: `'work'`, `'about'` or `'contact'`. Marks that menu item as current. Without it the component reads the route (`usePathname`): `/about` marks About, `/contact` marks Contact, and on `/` no item is marked. `/work` and the case pages under it (`/work/<slug>`) mark Work. Anchor addresses never become active from the route. Use the prop in Storybook, where the route is `/`.
 - `cvHref`: address of the CV file. Default: `'/cv.pdf'`, so put the file in `public`. `null` while there is no file.
 - `unavailable`: list of menu items whose section does not exist yet: shown, but not links. None by default.
 - `hidden`: list of menu items left out of the menu altogether, for example while their section is postponed. None by default.
 
-`className` is not accepted. The menu items and their addresses (`/#work`, `/about`, `/contact`) are fixed inside the component.
+`className` is not accepted. The menu items and their addresses (`/work`, `/about`, `/contact`) are fixed inside the component.
 
 ## Variants
 
@@ -117,7 +117,7 @@ Fixed stories for checking the header without touching the controls. Storybook h
 
 ## Playground
 
-The story starts as the site is now: Work hidden, About and Contact available. Check items in `unavailable` or `hidden`, and turn `cvAvailable` on, to see the other states.
+The story starts as the site is now: Work, About and Contact available. Check items in `unavailable` or `hidden`, and turn `cvAvailable` on, to see the other states.
 
 <Canvas of={NavigationStories.Playground} />
 

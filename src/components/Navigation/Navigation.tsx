@@ -9,7 +9,7 @@ import { Tooltip } from "@/components/Tooltip/Tooltip";
 import { scrollTopOnHome } from "@/lib/scroll-top";
 
 const items = [
-  { id: "work", label: "Work", href: "/#work" },
+  { id: "work", label: "Work", href: "/work" },
   { id: "about", label: "About", href: "/about" },
   { id: "contact", label: "Contact", href: "/contact" },
 ] as const;
@@ -64,7 +64,7 @@ export function Navigation({ active, cvHref = "/cv.pdf", unavailable = [], hidde
   const open = openedAt === pathname;
   const setOpen = (value: boolean) => setOpenedAt(value ? pathname : null);
   const panelId = useId();
-  // The page that is open, from the route. Items with an anchor (`/#work`) are sections of the home page, never a page of their own.
+  // The page that is open, from the route. Items with an anchor are sections of the home page, never a page of their own.
   const routeItem = items.find(
     (item) => !item.href.includes("#") && (pathname === item.href || pathname.startsWith(`${item.href}/`)),
   );

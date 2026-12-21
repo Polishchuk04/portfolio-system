@@ -6,17 +6,20 @@ import * as WorkCardStories from './WorkCard.stories';
 
 # WorkCard
 
-A preview of one project: cover, name and short description. With `href` the whole card is a single link, so there is one Tab stop and one large click target. Without `href` the card is disabled.
+A preview of one project: cover, name, short description, role, year and tags. With `href` the whole card is a single link, so there is one Tab stop and one large click target. Without `href` the card is disabled.
 
 ## Props
 
-`cover`, `title` and `description` are required.
+`cover`, `title` and `description` are required. The grid on the page is a page-level matter: all covers have the same 4:3 frame, so cards in a row have equal image height.
 
 - `href`: where the card leads. Leave it out while the project page does not exist: the card is then disabled.
 - `unavailableReason`: hint in the Tooltip of a disabled card. Default: "Coming soon".
-- `cover`: an imported image from `src/assets`. It is cropped to `aspect-cover`, so prepare covers in that ratio.
+- `cover`: the cover with its real size: `{ src, width, height }`. A static import from `src/assets` fits as it is; on the site the data comes from Keystatic. The cover sits in a 4:3 frame (`aspect-case-cover`) and fills the frame (`object-cover`); if its proportions differ slightly from 4:3, the edges are trimmed, and the image is never stretched. Keep the key content away from the edges, or export covers at 4:3 to avoid any trimming. The real `width` and `height` prevent layout shift. The image is optimized by `next/image` and `sizes` picks the right file for the column.
+- `coverAlt`: describes the cover for screen readers. Empty by default, which marks the cover as decorative.
 - `title`: the project name.
 - `description`: one or two sentences about the task or the project.
+- `role`, `year`, `tags`: optional. Role and year go on one line (`UX/UI Designer · 2026`), tags on the next (`Mobile App · Home Services`). A part that is not given is left out.
+- `headingLevel`: `3` (default) or `2`. Use `3` under a level 2 section heading and `2` directly under the page's `h1`, such as on the Work page.
 
 `className` is not accepted.
 
@@ -40,14 +43,14 @@ One variant. The width follows the container.
 
 ## Accessibility
 
-The link, or the disabled group, is named by the title and described by the description (the disabled card also by the Tooltip). The cover is decorative (empty `alt`), so keep anything important out of the image and in the text. The title is a level 3 heading: place cards under a level 2 section heading.
+The link, or the disabled group, is named by the title and described by the description (the disabled card also by the Tooltip). The link is also described by the role, year and tags line. The cover has the `coverAlt` text, or an empty `alt` if none is given: then keep anything important in the text, not in the image. The title is a level 3 heading by default: place cards under a level 2 section heading, or set `headingLevel={2}` under the page heading.
 
 ## Tokens
 
 - Colors: `ink`, `ink-muted`, `accent`.
-- Text: `text-card-title` for the title, `text-caption` for the description, `font-sans`.
+- Text: `text-card-title` for the title, `text-caption` for the description, role, year and tags, `font-sans`.
 - Radius: `rounded-card`.
-- Aspect ratio: `aspect-cover`.
+- Aspect ratio: `aspect-case-cover` (4:3); background `surface` behind the cover while it loads.
 - Spacing steps: `2`, `3`; arrow size step `4`.
 
 ## When to use
@@ -61,18 +64,21 @@ The link, or the disabled group, is named by the title and described by the desc
 ## Use in code
 
 ```tsx
-import cover from '@/assets/fixitmate-cover.png';
 import { WorkCard } from '@/components/WorkCard/WorkCard';
 
 <WorkCard
-  href="#work"
-  cover={cover}
+  href="/work/fixitmate"
+  cover={{ src: '/images/work/fixitmate/coverImage.webp', width: 3840, height: 3010 }}
+  coverAlt="FixItMate home services application presented on two mobile devices."
   title="FixItMate"
   description="A mobile app that simplifies booking home services."
+  role="UX/UI Designer"
+  year={2026}
+  tags={['Mobile App', 'Home Services']}
 />
 ```
 
-A server component can render it.
+A server component can render it. On the site, `WorkCards` (`src/components/sections/WorkCards.tsx`) renders the published cases from Keystatic (Work) with it.
 
 ## Playground
 

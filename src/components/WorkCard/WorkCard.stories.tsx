@@ -11,6 +11,11 @@ const meta = {
   argTypes: {
     title: { control: 'text' },
     description: { control: 'text' },
+    coverAlt: { control: 'text' },
+    role: { control: 'text' },
+    year: { control: 'number' },
+    tags: { control: 'object' },
+    headingLevel: { control: 'inline-radio', options: [2, 3] },
     href: { control: 'text' },
     unavailableReason: { control: 'text' },
     disabled: { control: 'boolean' },
@@ -19,12 +24,19 @@ const meta = {
     cover,
     title: 'FixItMate',
     description: 'A mobile app that simplifies booking home services.',
+    coverAlt: 'FixItMate home services application presented on two mobile devices.',
+    role: 'UX/UI Designer',
+    year: 2026,
+    tags: ['Mobile App', 'Home Services', 'UX/UI Design'],
+    headingLevel: 3,
     href: '#work',
     unavailableReason: 'Coming soon',
     disabled: false,
   },
   parameters: {
-    controls: { include: ['disabled', 'title', 'description', 'href', 'unavailableReason'] },
+    controls: {
+      include: ['disabled', 'title', 'description', 'coverAlt', 'role', 'year', 'tags', 'headingLevel', 'href', 'unavailableReason'],
+    },
   },
   render: ({ disabled, href, ...args }) => <WorkCard {...args} href={disabled ? undefined : href} />,
 } satisfies Meta<React.ComponentProps<typeof WorkCard> & { disabled: boolean }>;

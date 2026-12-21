@@ -22,11 +22,11 @@ const meta = {
     hidden: {
       control: 'check',
       options: ['work', 'about', 'contact'],
-      description: 'Checked items are left out of the menu. The site now has Work checked.',
+      description: 'Checked items are left out of the menu. The site has none checked.',
     },
     cvAvailable: { control: 'boolean', description: 'Off: there is no CV file yet, as on the site now.' },
   },
-  args: { active: undefined, unavailable: [], hidden: ['work'], cvAvailable: false },
+  args: { active: undefined, unavailable: [], hidden: [], cvAvailable: false },
   parameters: {
     controls: { include: ['active', 'unavailable', 'hidden', 'cvAvailable'] },
   },
@@ -59,6 +59,12 @@ const desktop = { viewport: { value: 'desktop', isRotated: false } };
 export const Home: Story = {
   name: 'Page: / (no active item)',
   args: { active: undefined },
+  globals: desktop,
+};
+
+export const Work: Story = {
+  name: 'Page: /work',
+  args: { active: 'work' },
   globals: desktop,
 };
 

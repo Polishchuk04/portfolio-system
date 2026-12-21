@@ -61,6 +61,7 @@
   /* Пропорції зображень (стандартні не скидаються) */
   --aspect-cover: 1230 / 411;
   --aspect-portrait: 17 / 20;
+  --aspect-case-cover: 4 / 3;
 
   /* Від цієї ширини (1200px) hero стає двоколонковим; стандартні брейкпоінти не скидаються */
   --breakpoint-hero: 75rem;
@@ -75,6 +76,8 @@
   /* rem, як у стандартних max-w-2xl і max-w-sm, які вони замінили: 672px і 384px */
   --container-lead: 42rem;
   --container-portrait: 24rem;
+  /* 960px: найбільша ширина зображень усередині тексту кейсу */
+  --container-case-media: 60rem;
 }
 
 /* inline: значення посилаються на змінні next/font з fonts.ts */

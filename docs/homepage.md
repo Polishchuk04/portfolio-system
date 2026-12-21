@@ -2,7 +2,7 @@
 
 Остаточний опис головної за рішеннями заняття 7 та уточненнями після його звірки. Якщо `docs/site-plan.html` або `docs/homepage-content-plan.md` розходяться з цим файлом, діє цей файл.
 
-Опис відповідає реалізованій сторінці; відкладено лише Selected work. Хронологія виконаних і відкладених змін — у розділі «Майбутні завдання».
+Опис відповідає реалізованій сторінці. Selected work повернуто: опис у [work.md](work.md). Хронологія виконаних змін — у розділі «Майбутні завдання».
 
 ## Загальне
 
@@ -11,8 +11,9 @@
 | — | Navigation, Footer | `nav`, `footer` (див. [layout.md](layout.md)) |
 | 2 | Hero | `hero` |
 | 3 | About me | `about` |
-| 4 | My design approach | `approach` |
-| 5 | Contact | `contact` |
+| 4 | Selected work | `work` (див. [work.md](work.md)) |
+| 5 | My design approach | `approach` |
+| 6 | Contact | `contact` |
 
 - Текст сторінки англійською. Тексти в цьому файлі переносяться дослівно.
 - **Розподіл ролей.** Головна показує підхід до роботи, інструменти й освіту (About me, My design approach). Сторінка About ([about.md](about.md)) розкриває особистість, досвід, проєкти та інтереси. Інструменти й освіта лишаються лише на головній; біо, проєкти й особисті інтереси лише на `/about`. З About me веде посилання `More about me` на `/about`.
@@ -178,9 +179,9 @@
 
 **Компоненти:** `FormField` (`tone="accent"`, `multiline`, `hint`), `Button` primary (`loading`, `fullWidth`), `ErrorSummary`, `StatusMessage`. Форма винесена в спільний `EnquiryForm` (`src/components/sections/EnquiryForm.tsx`, проп `headingId`), її використовує також сторінка `/contact` ([contact.md](contact.md)). Name і Email стоять поруч, коли сама форма не вужча за близько 42rem (container query): на головній від 768px, як описано вище.
 
-## Відкладено: Selected work
+## Selected work
 
-До наступного етапу секції на сторінці немає, разом із `View all projects` і без порожнього місця. `WorkCard`, обкладинки й матеріали проєктів зберігаються. id `work` зарезервований. Порядок при поверненні: FixItMate → BookwormHub → The KIDS Place.
+Секція повернута й описана в [work.md](work.md): картки опублікованих кейсів з Keystatic за `order`, `View all projects` → `/work`. Чернетки (зараз The KIDS Place) не показуються.
 
 ## Посилання на нереалізоване
 
@@ -190,7 +191,7 @@
 | `#about` | не використовується: пункт About у шапці веде на `/about` |
 | `/cv.pdf` | файлу ще немає, посилання вмикається саме |
 | LinkedIn, Behance | адреси в `src/lib/profiles.ts` |
-| Сторінки кейсів | відкладено до наступного етапу, головна на них не посилається |
+| `/work`, `/work/[slug]` | реалізовані ([work.md](work.md)); картки Selected work ведуть на кейси |
 | Сторінка `/about` | реалізована й опублікована ([about.md](about.md)); пункт About у шапці веде на неї, CTA сторінки веде на `/contact` |
 | Сторінка `/contact` | реалізована ([contact.md](contact.md)); пункт Contact у шапці веде на неї, `Get in touch` у hero лишається `#contact` |
 
@@ -223,3 +224,4 @@
 - [x] Сторінка: вміст Contact, новий склад футера.
 - [x] Сторінка `/about`: чотири секції `AboutIntro`, `AboutExperience`, `AboutFacts`, `AboutCta` у `src/components/sections/`, склад у `src/app/(site)/about/page.tsx`; фінальний дизайн затверджено й опубліковано (типографіка Introduction, список проєктів в Experience, стрілка й колонки в Beyond design, CTA `Let's connect.` з кнопкою `Contact me`).
 - [x] Після зняття Selected work перерахувати підказки в описі `text-tooltip` у CLAUDE.md.
+- [x] Selected work повернуто на головну (дані з Keystatic), сторінки `/work` і `/work/[slug]`, пункт Work у навігації.

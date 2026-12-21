@@ -1,4 +1,4 @@
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import { useId, type ComponentProps } from "react";
 
@@ -7,12 +7,22 @@ import { Tooltip } from "@/components/Tooltip/Tooltip";
 type WorkCardProps = {
   /** Where the card leads, usually the project page. Without it the card is not a link. */
   href?: ComponentProps<typeof Link>["href"];
-  /** Imported cover image. It is cropped to `aspect-cover`. */
-  cover: StaticImageData;
+  /** Cover image with its real size. It fills a 4:3 frame (`object-cover`): slightly different proportions are trimmed at the edges, never stretched. A static import fits. */
+  cover: { src: string; width: number; height: number };
+  /** Describes the cover for screen readers. Empty (default) marks the cover as decorative. */
+  coverAlt?: string;
   /** Project name. */
   title: string;
   /** One or two sentences about the project. */
   description: string;
+  /** Your role on the project. */
+  role?: string;
+  /** Year of the project. */
+  year?: number;
+  /** Short labels, such as "Mobile app". */
+  tags?: readonly string[];
+  /** Level of the title: 3 under a level 2 section heading (default), 2 directly under the page heading. */
+  headingLevel?: 2 | 3;
   /** Hint shown in a Tooltip on a card without `href`. */
   unavailableReason?: string;
 };
@@ -24,34 +34,44 @@ type WorkCardProps = {
 export function WorkCard({
   href,
   cover,
+  coverAlt = "",
   title,
   description,
+  role,
+  year,
+  tags = [],
+  headingLevel = 3,
   unavailableReason = "Coming soon",
 }: WorkCardProps) {
   const titleId = useId();
   const descriptionId = useId();
+  const metaId = useId();
+  const Heading = `h${headingLevel}` as const;
+  const meta = [role, year].filter(Boolean).join(" · ");
   const hintId = useId();
   const linked = href !== undefined;
 
   const content = (
     <>
-      {/* Empty alt: the title and description already name the project. */}
+      {/* Real width and height prevent layout shift; `sizes` picks the right file for the column. The frame is 4:3 and the image fills it (`object-cover`), so there are no empty strips. */}
       <Image
-        src={cover}
-        alt=""
-        sizes="(max-width: 1024px) 100vw, 33vw"
-        className="aspect-cover h-auto w-full rounded-card object-cover"
+        src={cover.src}
+        width={cover.width}
+        height={cover.height}
+        alt={coverAlt}
+        sizes="(max-width: 1023px) 100vw, 33vw"
+        className="aspect-case-cover w-full rounded-card bg-surface object-cover"
       />
       <span className="flex flex-col gap-2">
         <span
           className={`flex items-center gap-2 text-ink ${linked ? "transition-colors group-hover:text-accent" : ""}`}
         >
-          <h3
+          <Heading
             id={titleId}
             className={`text-card-title ${linked ? "decoration-1 underline-offset-8 group-hover:underline" : ""}`}
           >
             {title}
-          </h3>
+          </Heading>
           {/* Always takes its place, so nothing moves when it appears on hover. */}
           {linked ? (
             <svg
@@ -71,6 +91,12 @@ export function WorkCard({
         <p id={descriptionId} className="text-caption text-ink-muted">
           {description}
         </p>
+        {meta || tags.length > 0 ? (
+          <span id={metaId} className="flex flex-col gap-2 text-caption text-ink-muted">
+            {meta ? <span>{meta}</span> : null}
+            {tags.length > 0 ? <span>{tags.join(" · ")}</span> : null}
+          </span>
+        ) : null}
       </span>
     </>
   );
@@ -83,7 +109,7 @@ export function WorkCard({
           role="group"
           aria-disabled="true"
           aria-labelledby={titleId}
-          aria-describedby={`${descriptionId} ${hintId}`}
+          aria-describedby={`${descriptionId} ${metaId} ${hintId}`}
           tabIndex={0}
           className="flex cursor-not-allowed flex-col gap-3 rounded-card font-sans focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
@@ -97,7 +123,7 @@ export function WorkCard({
     <Link
       href={href}
       aria-labelledby={titleId}
-      aria-describedby={descriptionId}
+      aria-describedby={`${descriptionId} ${metaId}`}
       className="group flex flex-col gap-3 rounded-card font-sans focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
       {content}
