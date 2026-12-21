@@ -67,7 +67,7 @@
 
 ### Форма та layout
 
-- Радіуси: `rounded-control` 6px (кнопки, поля), `rounded-card` 12px (картки, зображення). `rounded-full` лише для круглих декоративних елементів (крапка етапу в My design approach), не для кнопок, полів і карток.
+- Радіуси: `rounded-control` 6px (кнопки, поля), `rounded-card` 12px (картки, зображення). `rounded-full` лише для круглих декоративних елементів (крапка етапу в My design approach і в Design Process кейсу), не для кнопок, полів і карток.
 - Пропорції: `aspect-cover` 1230/411, `aspect-portrait` 17/20, `aspect-case-cover` 4/3 (обкладинка `WorkCard`: зображення заповнює рамку, `object-cover`: різниця пропорцій зрізається по краях, без спотворення).
 - Брейкпоінт: `hero` 75rem (1200px).
 - Лише на рівні сторінки, не в компонентах: `layout-gutter` 80px (24px на ≤1000px), `layout-hero-gap` 80px, `layout-hero-top` 48px, `layout-section-gap` 64px (нижній відступ hero та секцій), `layout-header-height` 84px, `max-w-layout` 1440px, `max-w-lead` 42rem, `max-w-portrait` 24rem.
@@ -160,6 +160,7 @@
 - Публічні сторінки робіт читають колекцію через `createReader` (`src/lib/work.ts`, функції `getPublishedWork` і `getWork` з `"use cache"`): `/work` (список), `/work/[slug]` (кейс), секція Selected work на головній. Усе, що показується (картки, мета, текст кейсу), надходить з Keystatic, нічого не дублюється вручну. Кеш: у production сторінки статичні (`"use cache"`), у dev збереження в адмінці скидає тег `work` (`revalidateTag` в обгортці API), тож перезапуск не потрібен. Докладніше в [docs/work.md](docs/work.md).
 - Чернетки (`draft: true`) не потрапляють у список, у `generateStaticParams` і в Other work; прямий `/work/<slug>` чернетки дає 404 через `notFound()` у сторінці, а в production ще й `src/proxy.ts` віддає справжній статус 404 (з Cache Components `notFound()` у запиті давав би 200, бо спершу йде готова оболонка): список опублікованих slug збирає `next.config.ts` під час збірки (`env.PUBLISHED_WORK_SLUGS`, папки `src/content/work/*` без `draft: true`). У dev проксі нічого не робить. Сортування за `order` за зростанням.
 - Зображення кейсів: `next/image` зі справжніми `width` і `height` (читає `image-size` під час збірки), без обрізання, `sizes` для адаптивного завантаження; обкладинка кейсу має `preload`. Текст кейсу рендерить `src/components/sections/CaseBody.tsx` (Markdoc 0.4.0, версія Keystatic): заголовки `h2`/`h3` (`h2` — з тонкою лінією `line` зверху й відступом `layout-section-gap` між розділами), абзаци `max-w-lead`, зображення на всю ширину контейнера, крупний перегляд — по кліку (`ImageLightbox`).
+- Розділ `Design Process` із кількома підзаголовками (`###`): `h2` `text-display font-normal`, ліворуч етапи списком із крапкою `size-2 rounded-full bg-accent` і лінією `line` між ними (`h3` `text-card-title font-semibold`), праворуч зображення (від `lg` дві рівні колонки з `gap-6`, зображення того самого розміру, що й два поруч у Design Solution; нижче одна колонка).
 - Стилі тексту кейсу лише з наявних токенів. Новий токен лише `aspect-case-cover` для карток (погоджено).
 
 ## Шляхи

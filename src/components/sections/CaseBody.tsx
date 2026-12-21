@@ -158,6 +158,51 @@ function imageOf(node: RenderableTreeNode): Tag | null {
   return isImage(only) ? only : null;
 }
 
+const isStepHeading = (node: RenderableTreeNode): node is Tag => Tag.isTag(node) && /^h[3-6]$/.test(node.name);
+
+type Item = { node: RenderableTreeNode; index: number };
+
+// "Design Process" with a subheading per stage: the stages are a numbered sequence joined by a thin line,
+// with the image beside them from lg. Everything shown still comes from the editor.
+function renderProcess(section: Item[], images: Item[], texts: Item[], tall: boolean) {
+  const [heading, ...rest] = texts;
+  const intro: Item[] = [];
+  const steps: Item[][] = [];
+  rest.forEach((item) => {
+    if (isStepHeading(item.node)) steps.push([item]);
+    else (steps.at(-1) ?? intro).push(item);
+  });
+  const draw = (items: Item[]) => items.map(({ node, index }) => render(node, index));
+
+  return (
+    <div key={section[0].index} className="mt-layout-section-gap rounded-card border border-line p-6">
+      <h2 className="font-serif text-display font-normal text-accent">{(heading.node as Tag).children.map((child, index) => render(child, index))}</h2>
+      <div className={`mt-8 grid gap-6 lg:grid-cols-2 ${tall ? "items-start" : "items-center"}`}>
+        <div>
+          {intro.length > 0 ? <div className="mb-6">{draw(intro)}</div> : null}
+          <ol>
+            {steps.map(([title, ...body]) => (
+              <li key={title.index} className="group flex gap-4">
+                {/* Decorative: the dot of the stage and the line down to the next one. */}
+                <span aria-hidden="true" className="flex w-2 shrink-0 flex-col items-center">
+                  <span className="mt-2 size-2 shrink-0 rounded-full bg-accent" />
+                  <span className="w-px flex-1 bg-line group-last:hidden" />
+                </span>
+                <div className="pb-8 group-last:pb-0">
+                  <h3 className="text-card-title font-semibold text-ink">{(title.node as Tag).children.map((child, index) => render(child, index))}</h3>
+                  <div className="mt-2">{draw(body)}</div>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        {/* Half the card: the same size as each of the two images of the next section. */}
+        <div>{draw(images)}</div>
+      </div>
+    </div>
+  );
+}
+
 // The text is split into sections at each heading, and the layout follows from what a section holds:
 // "Outcome" closes the story on a card; a section with images puts the text beside them from lg.
 function renderSections(tree: RenderableTreeNode): ReactNode {
@@ -189,6 +234,18 @@ function renderSections(tree: RenderableTreeNode): ReactNode {
 
         if (!headed || images.length === 0 || texts.length < 2) return draw(section);
 
+        const tall = images.some(({ node }) => {
+          const { width, height } = imageOf(node)!.attributes;
+          return Number(height) > Number(width) * 1.5;
+        });
+
+        if (
+          (first.node as Tag).children.join("").trim() === "Design Process" &&
+          texts.filter(({ node }) => isStepHeading(node)).length > 1
+        ) {
+          return renderProcess(section, images, texts, tall);
+        }
+
         const card = "mt-layout-section-gap rounded-card border border-line p-6";
 
         // Several images: the introduction on top, then one column per image with the text that follows it.
@@ -213,11 +270,6 @@ function renderSections(tree: RenderableTreeNode): ReactNode {
         }
 
         // Beside a tall image the text stays at the top, otherwise it would sit far down the page.
-        const tall = images.some(({ node }) => {
-          const { width, height } = imageOf(node)!.attributes;
-          return Number(height) > Number(width) * 1.5;
-        });
-
         return (
           <div key={first.index} className={`${card} grid gap-6 lg:grid-cols-2 ${tall ? "items-start" : "items-center"}`}>
             <div>{draw(texts)}</div>
