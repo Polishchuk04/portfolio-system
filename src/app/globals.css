@@ -76,8 +76,6 @@
   /* rem, як у стандартних max-w-2xl і max-w-sm, які вони замінили: 672px і 384px */
   --container-lead: 42rem;
   --container-portrait: 24rem;
-  /* 960px: найбільша ширина зображень усередині тексту кейсу */
-  --container-case-media: 60rem;
 }
 
 /* inline: значення посилаються на змінні next/font з fonts.ts */

@@ -8,7 +8,7 @@ const meta = {
   argTypes: {
     size: { control: 'select', options: ['body', 'caption'] },
     tone: { control: 'select', options: ['default', 'light'] },
-    arrow: { control: 'select', options: ['up-right', 'right'] },
+    arrow: { control: 'select', options: ['up-right', 'right', 'left'] },
     layout: { control: 'select', options: ['inline', 'row'] },
     disabled: { control: 'boolean' },
     disabledReason: { control: 'text' },

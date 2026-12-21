@@ -8,16 +8,21 @@ export async function SelectedWork() {
   if (cases.length === 0) return null;
 
   return (
-    <section id="work" aria-labelledby="work-heading" className="border-t border-line pt-6 pb-layout-section-gap">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <h2 id="work-heading" className="font-serif text-heading text-accent">
-          Selected work
-        </h2>
+    <section id="work" aria-labelledby="work-heading" className="border-t border-line pt-8 pb-layout-section-gap">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-caption uppercase text-ink-muted">Selected work</p>
+          <h2 id="work-heading" className="mt-2 text-balance font-serif text-display font-normal text-accent">
+            Design that solves <em>real problems</em>
+          </h2>
+        </div>
         <TextLink href="/work" size="caption" arrow="right">
           View all projects
         </TextLink>
       </div>
-      <WorkCards cases={cases.slice(0, 3)} />
+      <div className="mt-8">
+        <WorkCards cases={cases.slice(0, 3)} />
+      </div>
     </section>
   );
 }

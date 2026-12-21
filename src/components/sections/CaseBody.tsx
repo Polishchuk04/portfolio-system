@@ -1,15 +1,18 @@
 import Markdoc, { Tag, type Node, type RenderableTreeNode } from "@markdoc/markdoc";
-import Image from "next/image";
 import { createElement, type ReactNode } from "react";
 
+import { ImageLightbox } from "@/components/ImageLightbox/ImageLightbox";
 import type { WorkImage } from "@/lib/work";
 
-// Width of a body image: the page container, but never wider than max-w-case-media (960px).
+// Width of a body image: the page container (max-w-layout minus the side gutters).
 const imageSizes =
-  "(min-width: 1120px) 960px, (min-width: 1024px) calc(100vw - 160px), calc(100vw - 48px)";
+  "(min-width: 1440px) 1280px, (min-width: 1024px) calc(100vw - 160px), calc(100vw - 48px)";
 
 // Every element after the first gets space above it; headings get more.
 const text = "mt-4 first:mt-0 max-w-lead";
+
+// Custom marks of the editor (keystatic.config.tsx), mapped to elements handled below.
+const markdocConfig = { tags: { accent: { render: "accent" } } };
 
 function attr(tag: Tag, name: string): string {
   const value = tag.attributes[name];
@@ -59,15 +62,8 @@ function render(node: RenderableTreeNode, key?: number): ReactNode {
       const height = Number(node.attributes.height);
       // Real size and no cropping: tall screens stay tall. Lazy loading is the default.
       return (
-        <figure key={key} className="my-8 max-w-case-media first:mt-0">
-          <Image
-            src={attr(node, "src")}
-            width={width}
-            height={height}
-            alt={attr(node, "alt")}
-            sizes={imageSizes}
-            className="h-auto w-full rounded-card"
-          />
+        <figure key={key} className="my-8 first:mt-0 last:mb-0">
+          <ImageLightbox image={{ src: attr(node, "src"), width, height }} alt={attr(node, "alt")} sizes={imageSizes} />
         </figure>
       );
     }
@@ -100,7 +96,10 @@ function render(node: RenderableTreeNode, key?: number): ReactNode {
         </a>
       );
     case "strong":
-      return <strong key={key}>{children}</strong>;
+      // Set by hand in the editor (Bold); about 1–2 short phrases per paragraph.
+      return <strong key={key} className="font-semibold">{children}</strong>;
+    case "accent":
+      return <strong key={key} className="font-semibold text-accent">{children}</strong>;
     case "em":
       return <em key={key}>{children}</em>;
     case "s":
@@ -149,8 +148,90 @@ function render(node: RenderableTreeNode, key?: number): ReactNode {
 }
 
 /** The case study text: Markdoc rendered with the site typography; images keep their real proportions. */
+const isSectionHeading = (node: RenderableTreeNode): node is Tag =>
+  Tag.isTag(node) && (node.name === "h1" || node.name === "h2");
+
+// A paragraph that holds only an image.
+function imageOf(node: RenderableTreeNode): Tag | null {
+  if (!Tag.isTag(node) || node.name !== "p" || node.children.length !== 1) return null;
+  const only = node.children[0];
+  return isImage(only) ? only : null;
+}
+
+// The text is split into sections at each heading, and the layout follows from what a section holds:
+// "Outcome" closes the story on a card; a section with images puts the text beside them from lg.
+function renderSections(tree: RenderableTreeNode): ReactNode {
+  if (!Tag.isTag(tree)) return render(tree);
+
+  const sections: { node: RenderableTreeNode; index: number }[][] = [];
+  tree.children.forEach((node, index) => {
+    if (sections.length === 0 || isSectionHeading(node)) sections.push([]);
+    sections[sections.length - 1].push({ node, index });
+  });
+
+  const draw = (items: (typeof sections)[number]) => items.map(({ node, index }) => render(node, index));
+
+  return (
+    <article>
+      {sections.map((section) => {
+        const [first] = section;
+        const headed = isSectionHeading(first.node);
+        const images = section.filter(({ node }) => imageOf(node));
+        const texts = section.filter(({ node }) => !imageOf(node));
+
+        if (headed && (first.node as Tag).children.join("").trim() === "Outcome") {
+          return (
+            <div key={first.index} className="mt-layout-section-gap rounded-card bg-surface p-6">
+              {draw(section)}
+            </div>
+          );
+        }
+
+        if (!headed || images.length === 0 || texts.length < 2) return draw(section);
+
+        const card = "mt-layout-section-gap rounded-card border border-line p-6";
+
+        // Several images: the introduction on top, then one column per image with the text that follows it.
+        if (images.length > 1) {
+          const start = section.indexOf(images[0]);
+          const columns: (typeof sections)[number][] = [];
+          section.slice(start).forEach((item) => {
+            if (imageOf(item.node)) columns.push([]);
+            columns[columns.length - 1].push(item);
+          });
+
+          return (
+            <div key={first.index} className={card}>
+              {draw(section.slice(0, start))}
+              <div className="mt-6 grid items-start gap-x-6 gap-y-8 md:grid-cols-2">
+                {columns.map((column) => (
+                  <div key={column[0].index}>{draw(column)}</div>
+                ))}
+              </div>
+            </div>
+          );
+        }
+
+        // Beside a tall image the text stays at the top, otherwise it would sit far down the page.
+        const tall = images.some(({ node }) => {
+          const { width, height } = imageOf(node)!.attributes;
+          return Number(height) > Number(width) * 1.5;
+        });
+
+        return (
+          <div key={first.index} className={`${card} grid gap-6 lg:grid-cols-2 ${tall ? "items-start" : "items-center"}`}>
+            <div>{draw(texts)}</div>
+            {/* Half the card, the same size as each of two images side by side. */}
+            <div>{draw(images)}</div>
+          </div>
+        );
+      })}
+    </article>
+  );
+}
+
 export function CaseBody({ body, images }: { body: string; images: Record<string, WorkImage> }) {
-  const tree = Markdoc.transform(Markdoc.Ast.fromJSON(body) as Node);
+  const tree = Markdoc.transform(Markdoc.Ast.fromJSON(body) as Node, markdocConfig);
 
   // Give every <img> its real width and height before it is rendered.
   (function addSizes(node: RenderableTreeNode) {
@@ -163,5 +244,5 @@ export function CaseBody({ body, images }: { body: string; images: Record<string
     node.children.forEach(addSizes);
   })(tree);
 
-  return <div className="flex flex-col">{render(tree)}</div>;
+  return <div className="flex flex-col">{renderSections(tree)}</div>;
 }

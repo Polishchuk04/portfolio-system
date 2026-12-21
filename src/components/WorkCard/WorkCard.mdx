@@ -30,16 +30,17 @@ One variant. The width follows the container.
 ## Contrast
 
 - **Title**: `ink` on `canvas`, 15.2:1.
-- **Title on hover**: `accent` on `canvas`, 10.46:1.
+- **Title** (card with `href`): `accent` on `canvas`, 10.46:1.
 - **Description**: `ink-muted` on `canvas`, 5.9:1.
 - **Focus outline** against the page: `accent`, 10.46:1 (on `surface` 9.57:1).
 
 ## States
 
 - **Default**: no frame, fill or shadow.
-- **Hover**: the title turns `accent`, with a smooth color transition, gets a thin underline, and a small up-right arrow appears next to it. The arrow keeps its space while hidden, so the text does not move, and the change does not rely on color alone.
+- **Default** (with `href`): the title and the small up-right arrow next to it are `accent`.
+- **Hover and keyboard focus**: the title row (title and arrow) grows slightly (`scale-105`), the title gets a thin underline, and the arrow grows more (`scale-125`, from its left edge, so it never overlaps the text), like the arrow of `TextLink`. The row grows from the left, so the text stays in its place, and the change does not rely on color alone. With reduced motion nothing moves.
 - **Focus** (keyboard): an `accent` outline around the whole card. Press Tab in the preview to see it.
-- **Disabled** (no `href`): the cover and title keep their colors; no hover color, underline or arrow. The cursor is "not allowed", and a Tooltip in `cursor` mode appears next to a resting mouse pointer over any part of the card, and under the card on keyboard focus or tap. The card is a focusable group with `aria-disabled`, not a link. In Storybook, use the `disabled` control.
+- **Disabled** (no `href`): the cover and title keep their colors; no accent color, arrow, underline or growth. The cursor is "not allowed", and a Tooltip in `cursor` mode appears next to a resting mouse pointer over any part of the card, and under the card on keyboard focus or tap. The card is a focusable group with `aria-disabled`, not a link. In Storybook, use the `disabled` control.
 
 ## Accessibility
 

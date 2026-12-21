@@ -1,0 +1,36 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './ImageLightbox.stories';
+
+<Meta of={Stories} />
+
+# ImageLightbox
+
+An image that opens full screen on click, so the details of a screen can be read. Used for the images inside a case study.
+
+<Canvas of={Stories.Playground} />
+<Controls of={Stories.Playground} />
+
+## Props
+
+- `image`: `{ src, width, height }` with the real size. A static import fits.
+- `alt`: text alternative; it also names the trigger (`View full screen: …`) and the dialog.
+- `sizes`: `sizes` of the inline image. The full screen view uses `100vw` and is loaded only when opened.
+
+## States
+
+- **Default**: the image, `rounded-card`, with a zoom cursor.
+- **Focus** (keyboard): `accent` outline around the image.
+- **Pressed**: `opacity-80`.
+- **Open**: a full screen dialog on `canvas` with a `Close` button (`Button` secondary) that stays at the top. The image takes the width of the screen, up to its own width; a tall image is scrolled, never cropped or stretched.
+
+## Accessibility
+
+- Native modal `<dialog>`: the page behind is inert, `Escape` closes it, and focus returns to the image.
+- The trigger is a `button`, reachable by Tab and opened with Enter or Space.
+- Nothing is animated.
+
+## Tokens
+
+- Colors: `canvas`, `accent`.
+- Radius: `rounded-card`, `rounded-control`.
+- Spacing step: `4`.

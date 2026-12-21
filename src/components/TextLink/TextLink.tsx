@@ -10,8 +10,8 @@ type TextLinkProps = {
   size?: "body" | "caption";
   /** `light` is for an `accent` background, such as the footer. */
   tone?: "default" | "light";
-  /** `up-right` (↗) for links to other sites; `right` (→) for links within the site. */
-  arrow?: "up-right" | "right";
+  /** `up-right` (↗) for links to other sites; `right` (→) for links within the site; `left` (←, before the label) to go back. */
+  arrow?: "up-right" | "right" | "left";
   /** `inline` hugs its content; `row` fills the width of its parent, with a divider above and the arrow at the end. */
   layout?: "inline" | "row";
   /** The page does not exist yet: muted, stays focusable, but is not a link. */
@@ -23,7 +23,7 @@ type TextLinkProps = {
   children: ReactNode;
 };
 
-const arrows = { "up-right": "↗", right: "→" };
+const arrows = { "up-right": "↗", right: "→", left: "←" };
 
 const sizes = { body: "text-body", caption: "text-caption" };
 
@@ -56,9 +56,20 @@ export function TextLink({
   const reasonId = useId();
   const arrowMark = <span aria-hidden="true">{arrows[arrow]}</span>;
   const row = layout === "row";
+  // The back arrow leads the label; the others follow it.
+  const back = arrow === "left";
   // Addresses on other sites open in a new tab.
   const external = typeof href === "string" && /^https?:\/\//.test(href);
   const box = `${base} ${layouts[layout].box} ${layouts[layout].text ?? sizes[size]} ${row ? dividers[tone] : ""}`;
+
+  const grownArrow = (
+    <span
+      aria-hidden="true"
+      className="transition-transform group-hover:scale-125 group-focus-within:scale-125 motion-reduce:transition-none"
+    >
+      {arrows[arrow]}
+    </span>
+  );
 
   if (disabled || href === undefined) {
     return (
@@ -70,8 +81,9 @@ export function TextLink({
           tabIndex={0}
           className={`${box} ${tones[tone].disabled} cursor-not-allowed`}
         >
+          {back ? arrowMark : null}
           {children}
-          {arrowMark}
+          {back ? null : arrowMark}
         </span>
       </Tooltip>
     );
@@ -85,13 +97,9 @@ export function TextLink({
       className={`group ${box} ${tones[tone].link} active:opacity-80`}
     >
       {/* Only the label is underlined; the arrow grows, like the icon of "Download CV". */}
+      {back ? grownArrow : null}
       <span className="underline-offset-8 group-hover:underline">{children}</span>
-      <span
-        aria-hidden="true"
-        className="transition-transform group-hover:scale-125 group-focus-within:scale-125 motion-reduce:transition-none"
-      >
-        {arrows[arrow]}
-      </span>
+      {back ? null : grownArrow}
     </Link>
   );
 }

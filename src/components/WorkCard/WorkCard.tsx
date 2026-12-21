@@ -64,15 +64,15 @@ export function WorkCard({
       />
       <span className="flex flex-col gap-2">
         <span
-          className={`flex items-center gap-2 text-ink ${linked ? "transition-colors group-hover:text-accent" : ""}`}
+          className={`flex items-center gap-2 ${linked ? "origin-left text-accent transition-transform group-hover:scale-105 group-focus-visible:scale-105 motion-reduce:transition-none" : "text-ink"}`}
         >
           <Heading
             id={titleId}
-            className={`text-card-title ${linked ? "decoration-1 underline-offset-8 group-hover:underline" : ""}`}
+            className={`text-card-title ${linked ? "decoration-1 underline-offset-8 group-hover:underline group-focus-visible:underline" : ""}`}
           >
             {title}
           </Heading>
-          {/* Always takes its place, so nothing moves when it appears on hover. */}
+          {/* Visible at rest; on hover and focus the row grows and the arrow grows more, away from the text, like the arrow of TextLink. */}
           {linked ? (
             <svg
               aria-hidden="true"
@@ -82,7 +82,7 @@ export function WorkCard({
               strokeWidth="1.5"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="invisible size-4 shrink-0 group-hover:visible"
+              className="size-4 shrink-0 origin-left transition-transform group-hover:scale-125 group-focus-visible:scale-125 motion-reduce:transition-none"
             >
               <path d="M4 12 12 4M5 4h7v7" />
             </svg>

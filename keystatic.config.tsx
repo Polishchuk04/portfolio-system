@@ -1,3 +1,4 @@
+import { mark } from "@keystatic/core/content-components";
 import { collection, config, fields } from "@keystatic/core";
 
 // Admin for the portfolio content. Local mode for now: files are written to disk,
@@ -72,7 +73,18 @@ export default config({
         }),
         caseStudy: fields.markdoc({
           label: "Case study",
-          description: "The full case text. Images can be added from the toolbar.",
+          description:
+            "The full case text. Images can be added from the toolbar. Use Bold for key terms and Accent for the few phrases that matter most (1–2 short phrases per paragraph).",
+          components: {
+            // {% accent %}phrase{% /accent %}: burgundy semibold text on the case page.
+            accent: mark({
+              label: "Accent",
+              icon: <span aria-hidden="true">A</span>,
+              tag: "strong",
+              style: { color: "#800e13" },
+              schema: {},
+            }),
+          },
           options: {
             image: {
               directory: "public/images/work",
