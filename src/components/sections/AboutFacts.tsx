@@ -27,11 +27,19 @@ export function AboutFacts() {
 
       <div className="mt-6 lg:flex lg:items-end lg:gap-8">
         <p className="font-serif text-display font-normal text-accent lg:w-3/5 lg:shrink-0">
-          Digital products should be both <em>usable and secure.</em>
+          Digital products should be both <em>
+            usable and <span className="block lg:inline">secure.</span>
+          </em>
         </p>
         {/* Below lg the note sits under the statement: a short arrow rises to the last word, with the note beside it. From lg a wide arrow sweeps from the note to the statement. */}
-        <p className="mt-2 flex items-end gap-2 pl-8 font-serif text-card-title font-normal italic text-ink-muted lg:mt-0 lg:shrink-0 lg:flex-col lg:items-start lg:pl-0 lg:pb-4">
-          <span className="order-1 lg:order-none lg:pl-6">equally important</span>
+        <p className="mt-2 flex items-end font-serif text-card-title font-normal italic text-ink-muted lg:mt-0 lg:shrink-0 lg:flex-col lg:items-start lg:gap-2 lg:pb-4">
+          <span className="order-1 whitespace-nowrap lg:order-none lg:pl-6">equally important</span>
+          {/* Nudges the arrow 16px further right; gives way on the narrowest screens. */}
+          <span aria-hidden="true" className="w-4 lg:hidden" />
+          {/* Invisible copy of the last word: it puts the arrow under the end of the statement without a fixed offset. */}
+          <span aria-hidden="true" className="invisible h-0 shrink-0 text-display lg:hidden">
+            secur
+          </span>
           <svg
             viewBox="0 0 32 32"
             fill="none"
@@ -40,7 +48,7 @@ export function AboutFacts() {
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden="true"
-            className="size-8 shrink-0 text-accent lg:hidden"
+            className="mr-2 size-8 shrink-0 text-accent lg:hidden"
           >
             <path d="M30 22C17 22 8 15 8 3M3 9l5-6 5 6" />
           </svg>
