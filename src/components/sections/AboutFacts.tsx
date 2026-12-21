@@ -29,13 +29,22 @@ export function AboutFacts() {
         <p className="font-serif text-display font-normal text-accent lg:w-3/5 lg:shrink-0">
           Digital products should be both <em>usable and secure.</em>
         </p>
-        {/* Rounded arrow from the note down to the statement. Below lg the note sits under the statement, so the arrow flips and points up. */}
-        <p className="mt-4 flex flex-col-reverse items-end gap-2 font-serif text-card-title font-normal italic text-ink-muted lg:mt-0 lg:shrink-0 lg:flex-col lg:items-start lg:pb-4">
-          <span className="lg:pl-6">equally important</span>
-          <span
+        {/* Below lg the note sits under the statement: a short arrow rises to the last word, with the note beside it. From lg a wide arrow sweeps from the note to the statement. */}
+        <p className="mt-2 flex items-end gap-2 pl-8 font-serif text-card-title font-normal italic text-ink-muted lg:mt-0 lg:shrink-0 lg:flex-col lg:items-start lg:pl-0 lg:pb-4">
+          <span className="order-1 lg:order-none lg:pl-6">equally important</span>
+          <svg
+            viewBox="0 0 32 32"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
             aria-hidden="true"
-            className="flex shrink-0 -scale-y-100 text-accent lg:scale-y-100"
+            className="size-8 shrink-0 text-accent lg:hidden"
           >
+            <path d="M30 22C17 22 8 15 8 3M3 9l5-6 5 6" />
+          </svg>
+          <span aria-hidden="true" className="hidden shrink-0 text-accent lg:flex">
             {/* One sweeping arrow drawn across two 32px halves. */}
             <svg
               viewBox="0 0 32 32"

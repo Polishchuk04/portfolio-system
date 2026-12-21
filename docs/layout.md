@@ -49,8 +49,8 @@
 
 - `Vladyslava Polishchuk` (`text-brand font-normal`: розмір як в імені шапки, насиченість 400; колір `canvas`): посилання на `/` (верх головної), як імʼя в шапці; hover — підкреслення, фокус — контур `canvas`
 - `UI/UX Designer · Based in London` (`text-caption`)
-- `About` → `/about` і `Contact` → `/contact` (`TextLink` `tone="light"`, `arrow="right"`, бо це переходи всередині сайту), у `nav` з `aria-label="Footer"`; ціль натискання 48px, не менше 24 × 24px. Посилання на відкриту сторінку має `aria-current="page"` (`/about`, `/contact`; на `/` жодне), без зміни вигляду: `FooterNav` бере маршрут через `usePathname`
-- `LinkedIn` ↗: адреса в `src/lib/profiles.ts`, відкривається в новій вкладці
+- `About` → `/about` і `Contact` → `/contact` (`TextLink` `tone="light"`, `arrow="none"`, без стрілок), у `nav` з `aria-label="Footer"`; ціль натискання 48px, не менше 24 × 24px. Посилання на відкриту сторінку має `aria-current="page"` (`/about`, `/contact`; на `/` жодне), без зміни вигляду: `FooterNav` бере маршрут через `usePathname`
+- `LinkedIn` (`compact`, іконка ArrowUpRight): адреса в `src/lib/profiles.ts`, відкривається в новій вкладці
 
 Фон `accent`, текст `canvas`. Закликів до співпраці (`Have a project in mind?`, `Let’s talk about how I can help.`) немає.
 

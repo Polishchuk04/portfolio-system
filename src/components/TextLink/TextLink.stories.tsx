@@ -8,15 +8,16 @@ const meta = {
   argTypes: {
     size: { control: 'select', options: ['body', 'caption'] },
     tone: { control: 'select', options: ['default', 'light'] },
-    arrow: { control: 'select', options: ['up-right', 'right', 'left'] },
+    arrow: { control: 'select', options: ['up-right', 'right', 'left', 'none'] },
+    compact: { control: 'boolean' },
     layout: { control: 'select', options: ['inline', 'row'] },
     disabled: { control: 'boolean' },
     disabledReason: { control: 'text' },
     current: { control: 'boolean' },
   },
-  args: { children: 'Get in touch', href: '#contact', size: 'body', tone: 'default', arrow: 'up-right', layout: 'inline', disabled: false, disabledReason: 'Coming soon', current: false },
+  args: { children: 'Get in touch', href: '#contact', size: 'body', tone: 'default', arrow: 'up-right', compact: false, layout: 'inline', disabled: false, disabledReason: 'Coming soon', current: false },
   parameters: {
-    controls: { include: ['size', 'tone', 'arrow', 'layout', 'disabled', 'disabledReason', 'current'] },
+    controls: { include: ['size', 'tone', 'arrow', 'compact', 'layout', 'disabled', 'disabledReason', 'current'] },
   },
 } satisfies Meta<typeof TextLink>;
 

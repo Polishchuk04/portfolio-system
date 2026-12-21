@@ -13,17 +13,17 @@ export function FooterNav() {
     <nav aria-label="Footer" className="lg:justify-self-end">
       <ul className="flex flex-wrap items-center gap-x-6 md:gap-x-4 lg:flex-nowrap lg:gap-x-3 xl:gap-x-4">
         <li>
-          <TextLink tone="light" size="body" arrow="right" href="/about" current={pathname === "/about"}>
+          <TextLink tone="light" size="body" arrow="none" href="/about" current={pathname === "/about"}>
             About
           </TextLink>
         </li>
         <li>
-          <TextLink tone="light" size="body" arrow="right" href="/contact" current={pathname === "/contact"}>
+          <TextLink tone="light" size="body" arrow="none" href="/contact" current={pathname === "/contact"}>
             Contact
           </TextLink>
         </li>
         <li>
-          <TextLink tone="light" size="body" href={linkedinHref}>
+          <TextLink compact tone="light" size="body" href={linkedinHref}>
             LinkedIn
           </TextLink>
         </li>

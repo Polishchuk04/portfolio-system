@@ -15,6 +15,8 @@ Two arrows tell the visitor where a link leads:
 - `up-right` (↗, the default): a link to another site, such as LinkedIn and Behance. External addresses (`http://`, `https://`) open in a new tab.
 - `right` (→): a link within the site, such as "More about me" or "View all projects".
 
+- `none`: the label alone, for About and Contact in the footer.
+
 Set `arrow` by where the link leads, not by taste. The arrow is the same size in both cases and moves the same way on hover and focus.
 
 ## Props
@@ -22,7 +24,8 @@ Set `arrow` by where the link leads, not by taste. The arrow is the same size in
 - `href`: where the link leads. Without it the link is disabled.
 - `size`: `'body'` (default) or `'caption'`.
 - `tone`: `'default'` (`accent` text) or `'light'` (`canvas` text for an `accent` background, such as the footer).
-- `arrow`: `'up-right'` (default, ↗, other sites) `'right'` (→, links within the site) or `'left'` (←, placed before the label, to go back, such as "All work" on a case page).
+- `arrow`: `'up-right'` (default, ↗, other sites) `'right'` (→, links within the site), `'none'` (no arrow) or `'left'` (←, placed before the label, to go back, such as "All work" on a case page).
+- `compact`: `false` (default). Replaces the ↗ character with a 14px ArrowUpRight line icon (stroke 1.5) in the full text colour. Used for LinkedIn in the footer. No effect on other arrows.
 - `layout`: `'inline'` (default) or `'row'`. A row fills the width of its parent, is always `text-body`, has a divider above it (`line`, or `canvas` at 30% in the light tone) and puts the arrow at the end. A list of rows closes with a divider under the last one, set by the list.
 - `disabled`: `false` (default). Also applies when there is no `href`.
 - `disabledReason`: hint shown in a Tooltip on hover, focus and tap. Default: "Coming soon".
@@ -70,7 +73,7 @@ import { TextLink } from '@/components/TextLink/TextLink';
 
 <TextLink href="/about" arrow="right">More about me</TextLink>
 <TextLink disabled size="caption" arrow="right">View all projects</TextLink>
-<TextLink tone="light" href="https://www.linkedin.com/in/…">LinkedIn</TextLink>
+<TextLink compact tone="light" href="https://www.linkedin.com/in/…">LinkedIn</TextLink>
 ```
 
 ## Playground

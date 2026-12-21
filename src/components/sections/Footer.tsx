@@ -9,7 +9,7 @@ export function Footer() {
         <HomeLink>Vladyslava Polishchuk</HomeLink>
         <div className="flex flex-col md:flex-row md:flex-wrap md:items-center md:gap-6 lg:contents">
           <p className="text-caption lg:text-center">UI/UX Designer · Based in London</p>
-          {/* About and Contact are pages of this site (→); LinkedIn is another site (↗). */}
+          {/* Only LinkedIn, another site, carries an arrow (↗). */}
           <FooterNav />
         </div>
       </div>

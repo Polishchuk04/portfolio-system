@@ -10,8 +10,10 @@ type TextLinkProps = {
   size?: "body" | "caption";
   /** `light` is for an `accent` background, such as the footer. */
   tone?: "default" | "light";
-  /** `up-right` (↗) for links to other sites; `right` (→) for links within the site; `left` (←, before the label) to go back. */
-  arrow?: "up-right" | "right" | "left";
+  /** `up-right` (↗) for links to other sites; `right` (→) for links within the site; `left` (←, before the label) to go back; `none` for the label alone. */
+  arrow?: "up-right" | "right" | "left" | "none";
+  /** A small line icon instead of the ↗ character, for quiet navigation such as the footer. Only for `up-right`. */
+  compact?: boolean;
   /** `inline` hugs its content; `row` fills the width of its parent, with a divider above and the arrow at the end. */
   layout?: "inline" | "row";
   /** The page does not exist yet: muted, stays focusable, but is not a link. */
@@ -23,11 +25,11 @@ type TextLinkProps = {
   children: ReactNode;
 };
 
-const arrows = { "up-right": "↗", right: "→", left: "←" };
+const arrows = { "up-right": "↗", right: "→", left: "←", none: null };
 
 const sizes = { body: "text-body", caption: "text-caption" };
 
-const base = "min-h-12 items-center gap-2 font-sans focus-visible:outline-2 focus-visible:outline-offset-2";
+const base = "min-h-12 items-center font-sans focus-visible:outline-2 focus-visible:outline-offset-2";
 
 // `row` is always `text-body`; the divider follows the tone.
 const layouts = {
@@ -48,26 +50,50 @@ export function TextLink({
   tone = "default",
   layout = "inline",
   arrow = "up-right",
+  compact = false,
   disabled = false,
   disabledReason = "Coming soon",
   current = false,
   children,
 }: TextLinkProps) {
   const reasonId = useId();
-  const arrowMark = <span aria-hidden="true">{arrows[arrow]}</span>;
+  // A smaller gap for the icon: with the blank space inside its frame it sits about 8px from the label.
+  // Lucide ArrowUpRight.
+  const icon = compact && arrow === "up-right";
+  const mark = icon ? (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="size-3.5 shrink-0"
+    >
+      <path d="M7 7h10v10M7 17 17 7" />
+    </svg>
+  ) : (
+    arrows[arrow]
+  );
+  const markBox = icon ? "flex" : undefined;
+  const arrowMark = mark && (
+    <span aria-hidden="true" className={markBox}>
+      {mark}
+    </span>
+  );
   const row = layout === "row";
   // The back arrow leads the label; the others follow it.
   const back = arrow === "left";
   // Addresses on other sites open in a new tab.
   const external = typeof href === "string" && /^https?:\/\//.test(href);
-  const box = `${base} ${layouts[layout].box} ${layouts[layout].text ?? sizes[size]} ${row ? dividers[tone] : ""}`;
+  const box = `${base} ${icon ? "gap-1" : "gap-2"} ${layouts[layout].box} ${layouts[layout].text ?? sizes[size]} ${row ? dividers[tone] : ""}`;
 
-  const grownArrow = (
+  const grownArrow = mark && (
     <span
       aria-hidden="true"
-      className="transition-transform group-hover:scale-125 group-focus-within:scale-125 motion-reduce:transition-none"
+      className={`${icon ? "flex " : ""}transition-transform group-hover:scale-125 group-focus-within:scale-125 motion-reduce:transition-none`}
     >
-      {arrows[arrow]}
+      {mark}
     </span>
   );
 
