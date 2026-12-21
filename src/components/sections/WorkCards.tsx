@@ -5,13 +5,16 @@ import type { WorkSummary } from "@/lib/work";
 export function WorkCards({
   cases,
   headingLevel = 3,
+  variant,
 }: {
   cases: WorkSummary[];
   /** Level of the card titles: one below the heading of the section the cards are in. */
   headingLevel?: 2 | 3;
+  /** The `WorkCard` variant. */
+  variant?: "default" | "detailed";
 }) {
   return (
-    <ul className="grid items-start gap-6 lg:grid-cols-3">
+    <ul className={`grid gap-6 lg:grid-cols-3 ${variant === "detailed" ? "" : "items-start"}`}>
       {cases.map((work) => (
         <li key={work.slug}>
           <WorkCard
@@ -24,6 +27,7 @@ export function WorkCards({
             year={work.year ?? undefined}
             tags={work.tags}
             headingLevel={headingLevel}
+            variant={variant}
           />
         </li>
       ))}

@@ -23,6 +23,11 @@ type WorkCardProps = {
   tags?: readonly string[];
   /** Level of the title: 3 under a level 2 section heading (default), 2 directly under the page heading. */
   headingLevel?: 2 | 3;
+  /**
+   * `detailed` is a framed card: the first tag and the year above the title, the role at the bottom under
+   * a divider. The title link is the same in both variants.
+   */
+  variant?: "default" | "detailed";
   /** Hint shown in a Tooltip on a card without `href`. */
   unavailableReason?: string;
 };
@@ -41,6 +46,7 @@ export function WorkCard({
   year,
   tags = [],
   headingLevel = 3,
+  variant = "default",
   unavailableReason = "Coming soon",
 }: WorkCardProps) {
   const titleId = useId();
@@ -50,6 +56,31 @@ export function WorkCard({
   const meta = [role, year].filter(Boolean).join(" · ");
   const hintId = useId();
   const linked = href !== undefined;
+  const overlineId = useId();
+  const detailed = variant === "detailed";
+  // The first tag is the category. The other tags are left out: they repeat the role or the kind.
+  const overline = [tags[0], year].filter(Boolean).join(" · ");
+  const describedBy = detailed ? `${overlineId} ${descriptionId} ${metaId}` : `${descriptionId} ${metaId}`;
+
+  // The detailed card is framed; its link (title and arrow) looks and behaves as in the default card.
+  const frame = detailed ? "border border-line p-4" : "";
+  // `pr-4` leaves room for the hover growth, so the arrow of a wrapped title stays inside the card.
+  const titleRow = `flex items-center gap-2 self-start pr-4 ${linked ? "group/title origin-left text-accent transition-transform hover:scale-105 group-focus-visible:scale-105 motion-reduce:transition-none" : "text-ink"}`;
+  const underline = linked ? "decoration-1 underline-offset-8 group-hover/title:underline group-focus-visible:underline" : "";
+  const arrow = linked ? (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="size-4 shrink-0 origin-left transition-transform group-hover/title:scale-125 group-focus-visible:scale-125 motion-reduce:transition-none"
+    >
+      <path d="M4 12 12 4M5 4h7v7" />
+    </svg>
+  ) : null;
 
   const content = (
     <>
@@ -62,42 +93,45 @@ export function WorkCard({
         sizes="(max-width: 1023px) 100vw, 33vw"
         className="aspect-case-cover w-full rounded-card bg-surface object-cover"
       />
-      <span className="flex flex-col gap-2">
-        <span
-          className={`flex items-center gap-2 self-start ${linked ? "group/title origin-left text-accent transition-transform hover:scale-105 group-focus-visible:scale-105 motion-reduce:transition-none" : "text-ink"}`}
-        >
-          <Heading
-            id={titleId}
-            className={`text-card-title ${linked ? "decoration-1 underline-offset-8 group-hover/title:underline group-focus-visible:underline" : ""}`}
-          >
-            {title}
-          </Heading>
+      {detailed ? (
+        <span className="flex flex-1 flex-col gap-2">
+          <span id={overlineId} className="text-caption text-ink-muted">
+            {overline}
+          </span>
+          {/* The same link as in the default card. */}
+          <span className={titleRow}>
+            <Heading id={titleId} className={`text-card-title ${underline}`}>
+              {title}
+            </Heading>
+            {arrow}
+          </span>
+          <p id={descriptionId} className="text-body text-ink-muted">
+            {description}
+          </p>
+          <span id={metaId} className="mt-auto text-caption text-ink-muted">
+            {role ? <span className="mt-2 block border-t border-line pt-4">{role}</span> : null}
+          </span>
+        </span>
+      ) : (
+        <span className="flex flex-col gap-2">
           {/* Visible at rest; on hover of the row and on focus of the card, the row grows and the arrow grows more, away from the text, like the arrow of TextLink. */}
-          {linked ? (
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="size-4 shrink-0 origin-left transition-transform group-hover/title:scale-125 group-focus-visible:scale-125 motion-reduce:transition-none"
-            >
-              <path d="M4 12 12 4M5 4h7v7" />
-            </svg>
+          <span className={titleRow}>
+            <Heading id={titleId} className={`text-card-title ${underline}`}>
+              {title}
+            </Heading>
+            {arrow}
+          </span>
+          <p id={descriptionId} className="text-caption text-ink-muted">
+            {description}
+          </p>
+          {meta || tags.length > 0 ? (
+            <span id={metaId} className="flex flex-col gap-2 text-caption text-ink-muted">
+              {meta ? <span>{meta}</span> : null}
+              {tags.length > 0 ? <span>{tags.join(" · ")}</span> : null}
+            </span>
           ) : null}
         </span>
-        <p id={descriptionId} className="text-caption text-ink-muted">
-          {description}
-        </p>
-        {meta || tags.length > 0 ? (
-          <span id={metaId} className="flex flex-col gap-2 text-caption text-ink-muted">
-            {meta ? <span>{meta}</span> : null}
-            {tags.length > 0 ? <span>{tags.join(" · ")}</span> : null}
-          </span>
-        ) : null}
-      </span>
+      )}
     </>
   );
 
@@ -109,9 +143,9 @@ export function WorkCard({
           role="group"
           aria-disabled="true"
           aria-labelledby={titleId}
-          aria-describedby={`${descriptionId} ${metaId} ${hintId}`}
+          aria-describedby={`${describedBy} ${hintId}`}
           tabIndex={0}
-          className="flex cursor-not-allowed flex-col gap-3 rounded-card font-sans focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className={`flex h-full cursor-not-allowed flex-col gap-3 rounded-card font-sans focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${frame}`}
         >
           {content}
         </div>
@@ -123,8 +157,8 @@ export function WorkCard({
     <Link
       href={href}
       aria-labelledby={titleId}
-      aria-describedby={`${descriptionId} ${metaId}`}
-      className="group flex flex-col gap-3 rounded-card font-sans focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      aria-describedby={describedBy}
+      className={`group flex h-full flex-col gap-3 rounded-card font-sans focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${frame}`}
     >
       {content}
     </Link>

@@ -15,6 +15,7 @@ const meta = {
     role: { control: 'text' },
     year: { control: 'number' },
     tags: { control: 'object' },
+    variant: { control: 'inline-radio', options: ['default', 'detailed'] },
     headingLevel: { control: 'inline-radio', options: [2, 3] },
     href: { control: 'text' },
     unavailableReason: { control: 'text' },
@@ -29,13 +30,14 @@ const meta = {
     year: 2026,
     tags: ['Mobile App', 'Home Services', 'UX/UI Design'],
     headingLevel: 3,
+    variant: 'default',
     href: '#work',
     unavailableReason: 'Coming soon',
     disabled: false,
   },
   parameters: {
     controls: {
-      include: ['disabled', 'title', 'description', 'coverAlt', 'role', 'year', 'tags', 'headingLevel', 'href', 'unavailableReason'],
+      include: ['disabled', 'title', 'description', 'coverAlt', 'role', 'year', 'tags', 'headingLevel', 'variant', 'href', 'unavailableReason'],
     },
   },
   render: ({ disabled, href, ...args }) => <WorkCard {...args} href={disabled ? undefined : href} />,

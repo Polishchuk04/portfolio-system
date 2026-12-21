@@ -19,13 +19,17 @@ A preview of one project: cover, name, short description, role, year and tags. W
 - `title`: the project name.
 - `description`: one or two sentences about the task or the project.
 - `role`, `year`, `tags`: optional. Role and year go on one line (`UX/UI Designer · 2026`), tags on the next (`Mobile App · Home Services`). A part that is not given is left out.
+- `variant`: `'default'` or `'detailed'`, see Variants.
 - `headingLevel`: `3` (default) or `2`. Use `3` under a level 2 section heading and `2` directly under the page's `h1`, such as on the Work page.
 
 `className` is not accepted.
 
 ## Variants
 
-One variant. The width follows the container.
+The width follows the container.
+
+- `default`: title, description, role and year, tags; an up-right arrow. Used on the Work page and in Selected work.
+- `detailed`: used in "Other work" on a case page, a card with a `line` frame (`rounded-card`, padding step `4`). From top to bottom: the first tag and the year (`text-caption`, `ink-muted`); the same title link as in `default`; the description (`text-body`, `ink-muted`); the role at the bottom under a `line` divider. The other tags are not shown, so nothing repeats the role or the category. The order of tags in Keystatic matters: put the category first.
 
 ## Contrast
 
