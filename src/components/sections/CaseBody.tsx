@@ -263,18 +263,20 @@ const pointIcons: Record<string, string> = {
   Booking: "M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z",
 };
 
-// Two roles (two subheadings): one row each, the role beside its description from md.
+// Two roles (two subheadings): a card each, the first filled and the second outlined.
+// Under a subheading: the audience as a small label, then the description.
 function renderRoles(roles: Item[][]) {
+  const inner = ({ node }: Item) => (Tag.isTag(node) ? node.children.map((child, i) => render(child, i)) : render(node));
+
   return (
-    <ul className="mt-6 divide-y divide-line">
-      {roles.map(([role, ...body]) => (
-        <li key={role.index} className="flex flex-col gap-2 py-6 first:pt-0 last:pb-0 md:flex-row md:items-baseline md:gap-4">
-          <h3 className="shrink-0 font-serif text-lead font-normal text-accent italic">
-            {(role.node as Tag).children.map((child, index) => render(child, index))}
-          </h3>
-          {body.map(({ node, index }) => (
-            <p key={index} className="text-body text-ink">
-              {Tag.isTag(node) ? node.children.map((child, i) => render(child, i)) : render(node)}
+    <ul className="mt-6 flex flex-col gap-6">
+      {roles.map(([role, label, ...body], i) => (
+        <li key={role.index} className={`flex flex-col gap-3 rounded-card border border-accent p-6 ${i === 0 ? "bg-accent text-canvas" : "text-ink"}`}>
+          {label ? <p className={`text-caption uppercase ${i === 0 ? "text-canvas" : "text-ink-muted"}`}>{inner(label)}</p> : null}
+          <h3 className={`font-serif text-heading font-normal italic ${i === 0 ? "text-canvas" : "text-accent"}`}>{inner(role)}</h3>
+          {body.map((item) => (
+            <p key={item.index} className="text-body">
+              {inner(item)}
             </p>
           ))}
         </li>
