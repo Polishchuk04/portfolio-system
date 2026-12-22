@@ -64,14 +64,14 @@ export default async function WorkCasePage({ params }: PageProps<"/work/[slug]">
           </TextLink>
         </div>
         <div className="mt-4 grid gap-6 lg:grid-cols-12">
-          {/* From lg the column is as tall as the cover: title at the top, facts at the bottom. */}
-          <header className="lg:col-span-7 lg:flex lg:flex-col lg:justify-between lg:gap-2 xl:col-span-6">
+          {/* From lg the column is as tall as the cover: title and description at the top, facts at the bottom. */}
+          <header className="lg:col-span-7 lg:flex lg:flex-col xl:col-span-6">
             {/* "Name — kind of product" reads as a title with a subtitle. */}
             <h1>
               <span className="block text-balance font-serif text-display font-normal text-accent">{name}</span>
               {kind.length > 0 ? <span className="mt-2 block text-balance font-serif text-heading font-normal text-accent italic">{kind.join(" — ")}</span> : null}
             </h1>
-            <div className="mt-4 text-body text-ink-muted lg:mt-0">
+            <div className="mt-6 text-body text-ink-muted lg:max-xl:mt-4">
               <p>{work.shortDescription}</p>
               {/* Hidden from lg to xl, where the column beside the cover has no room for it. */}
               {work.caseIntro ? (
@@ -83,7 +83,7 @@ export default async function WorkCasePage({ params }: PageProps<"/work/[slug]">
               ) : null}
             </div>
             {/* The first tag of a case names its platform, e.g. "Mobile App". */}
-            <dl className="mt-6 grid gap-4 border-t border-line pt-6 md:grid-cols-3 lg:mt-0 lg:pt-2 xl:pt-4">
+            <dl className="mt-6 grid gap-4 border-t border-line pt-6 md:grid-cols-3 lg:mt-auto lg:pt-2 xl:pt-4">
               {[
                 ["Role", work.role],
                 ["Year", work.year],
@@ -121,7 +121,7 @@ export default async function WorkCasePage({ params }: PageProps<"/work/[slug]">
           aria-labelledby="other-work-heading"
           className="mt-layout-section-gap border-t border-line pt-6"
         >
-          <h2 id="other-work-heading" className="mb-6 font-serif text-heading text-accent">
+          <h2 id="other-work-heading" className="mb-6 text-caption uppercase text-accent">
             Other work
           </h2>
           <WorkCards cases={others} />
