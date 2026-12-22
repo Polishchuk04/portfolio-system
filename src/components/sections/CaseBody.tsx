@@ -406,10 +406,19 @@ function renderSections(tree: RenderableTreeNode): ReactNode {
             columns[columns.length - 1].push(item);
           });
 
+          // An odd number of images: the first one takes the full width, the rest stay in pairs.
+          const lead = columns.length % 2 === 1 ? columns.shift() : undefined;
+
           return (
             <div key={first.index} className={card}>
               {draw(section.slice(0, start))}
-              <div className="mt-6 grid items-start gap-x-6 gap-y-8 md:grid-cols-2">
+              {/* Its own wrapper, so the line under its title does not bridge to a next column. */}
+              {lead ? (
+                <div className="mt-6">
+                  <div className="group">{draw(lead)}</div>
+                </div>
+              ) : null}
+              <div className={`${lead ? "mt-8" : "mt-6"} grid items-start gap-x-6 gap-y-8 md:grid-cols-2`}>
                 {columns.map((column) => (
                   <div key={column[0].index} className="group">{draw(column)}</div>
                 ))}
