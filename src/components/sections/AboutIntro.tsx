@@ -20,13 +20,13 @@ export function AboutIntro() {
         <div className="mt-8 flex max-w-lead flex-col gap-6 text-lead text-ink">
           <p>
             I&apos;m{" "}
-            <strong className="font-semibold text-accent">
+            <em className="font-serif text-heading leading-6 font-normal italic text-accent">
               Vladyslava Polishchuk
-            </strong>
+            </em>
             , a{" "}
-            <strong className="font-semibold text-accent">
+            <em className="font-serif text-heading leading-6 font-normal italic text-accent">
               UI/UX designer
-            </strong>{" "}
+            </em>{" "}
             based in London. I design the structure of digital products:{" "}
             <em className="font-serif text-heading leading-6 font-normal italic text-accent">
               navigation, user flows

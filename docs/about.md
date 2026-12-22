@@ -27,7 +27,7 @@
 **Зміст**
 
 - Заголовок `h1`: `Helping people find their way through digital products` (`font-serif text-display`, насиченість як у h1 Hero, `accent`; другий рядок `find their way` курсивом окремим рядком)
-- Біо у двох абзацах (`text-lead`, `ink`, `max-w-lead`, `gap-6`, як lead у Hero головної) з короткою бордовою лінією між ними (`aria-hidden`, `h-px w-8 bg-accent`). Виділення: `Vladyslava Polishchuk` і `UI/UX designer` — `font-semibold`, `accent`; `navigation, user flows`, `the logic` і `ready to join a product team` — `font-serif text-heading leading-6 font-normal italic`, `accent` (більші за lead-текст, як виділення на головній більші за body):
+- Біо у двох абзацах (`text-lead`, `ink`, `max-w-lead`, `gap-6`, як lead у Hero головної) з короткою бордовою лінією між ними (`aria-hidden`, `h-px w-8 bg-accent`). Виділення: `Vladyslava Polishchuk`, `UI/UX designer`, `navigation, user flows`, `the logic` і `ready to join a product team` — `font-serif text-heading leading-6 font-normal italic`, `accent` (більші за lead-текст, як виділення на головній більші за body):
 
 > I'm Vladyslava Polishchuk, a UI/UX designer based in London. I design the structure of digital products: navigation, user flows and the logic that connects them.
 

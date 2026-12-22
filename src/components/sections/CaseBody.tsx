@@ -62,10 +62,16 @@ function render(node: RenderableTreeNode, key?: number): ReactNode {
     case "h4":
     case "h5":
     case "h6":
+      // As "Technology" on the About page: a serif title over a dot and line (decorative).
       return (
-        <h3 key={key} className="mt-8 first:mt-0 max-w-lead text-card-title text-ink">
-          {children}
-        </h3>
+        <div key={key} className="mt-8 first:mt-0">
+          <h3 className="font-serif text-heading font-normal text-accent">{children}</h3>
+          <div aria-hidden="true" className="mt-4 flex h-2 items-center">
+            <span className="size-2 shrink-0 rounded-full bg-accent" />
+            {/* In a left column the line bridges the gap, so it runs unbroken across both columns. */}
+            <span className="h-px flex-1 bg-line md:group-odd:group-not-last:-mr-6" />
+          </div>
+        </div>
       );
     case "p": {
       // A paragraph that holds only an image is the image itself, not text.
@@ -116,10 +122,11 @@ function render(node: RenderableTreeNode, key?: number): ReactNode {
         </a>
       );
     case "strong":
-      // Set by hand in the editor (Bold); about 1–2 short phrases per paragraph.
-      return <strong key={key} className="font-semibold">{children}</strong>;
+      // Bold looks like Accent: every highlighted phrase has one style. About 1–2 short phrases per paragraph.
+      return <em key={key} className="font-serif text-lead text-accent">{children}</em>;
     case "accent":
-      return <strong key={key} className="font-semibold text-accent">{children}</strong>;
+      // As the highlighted phrases on the About page: serif italic, a step larger than the text.
+      return <em key={key} className="font-serif text-lead text-accent">{children}</em>;
     case "em":
       return <em key={key}>{children}</em>;
     case "s":
@@ -201,7 +208,7 @@ const isStepHeading = (node: RenderableTreeNode): node is Tag => Tag.isTag(node)
 
 type Item = { node: RenderableTreeNode; index: number };
 
-// "Design Process" with a subheading per stage: the stages are a numbered sequence joined by a thin line,
+// "Design Process" with a subheading per stage: each stage has a serif title over a thin line,
 // with the image beside them from lg. Everything shown still comes from the editor.
 function renderProcess(section: Item[], images: Item[], texts: Item[]) {
   const [heading, ...rest] = texts;
@@ -229,16 +236,14 @@ function renderProcess(section: Item[], images: Item[], texts: Item[]) {
             {intro.length > (labelled ? 1 : 0) ? <div className="mb-6">{draw(intro.slice(labelled ? 1 : 0))}</div> : null}
             <ol>
               {steps.map(([step, ...body]) => (
-                <li key={step.index} className="group flex gap-4">
-                  {/* Decorative: the dot of the stage and the line down to the next one. */}
-                  <span aria-hidden="true" className="flex w-2 shrink-0 flex-col items-center">
-                    <span className="mt-2 size-2 shrink-0 rounded-full bg-accent" />
-                    <span className="w-px flex-1 bg-line group-last:hidden" />
-                  </span>
-                  <div className="pb-8 group-last:pb-0">
-                    <h3 className="text-card-title font-semibold text-ink">{(step.node as Tag).children.map((child, index) => render(child, index))}</h3>
-                    <div className="mt-2">{draw(body)}</div>
-                  </div>
+                <li key={step.index} className="mt-8 first:mt-0">
+                  <h3 className="font-serif text-heading font-normal text-accent">{(step.node as Tag).children.map((child, index) => render(child, index))}</h3>
+                  <div aria-hidden="true" className="mt-4 h-px bg-line" />
+                  {body.map(({ node, index }) => (
+                    <p key={index} className="mt-4 text-body text-ink">
+                      {Tag.isTag(node) ? node.children.map((child, i) => render(child, i)) : render(node)}
+                    </p>
+                  ))}
                 </li>
               ))}
             </ol>
@@ -247,6 +252,63 @@ function renderProcess(section: Item[], images: Item[], texts: Item[]) {
         {/* Half the card: the same size as each of the two images of the next section. */}
         <div>{draw(images)}</div>
       </div>
+    </div>
+  );
+}
+
+// Decorative icons of the points, chosen by the first word of the subheading (Lucide: search, funnel, calendar).
+const pointIcons: Record<string, string> = {
+  Discovery: "M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM21 21l-4.3-4.3",
+  Selection: "M3 4h18l-7 8v7l-4 2v-9L3 4Z",
+  Booking: "M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z",
+};
+
+// A section without images but with several subheadings: a card with the introduction on top and the
+// points side by side under a line.
+function renderPoints(section: Item[]) {
+  const intro: Item[] = [];
+  const points: Item[][] = [];
+  section.forEach((item) => {
+    if (isStepHeading(item.node)) points.push([item]);
+    else (points.at(-1) ?? intro).push(item);
+  });
+
+  return (
+    <div key={section[0].index} className="mt-layout-section-gap rounded-card border border-line p-6">
+      {intro.map(({ node, index }) => render(node, index))}
+      <ul className="mt-6 grid gap-6 md:grid-cols-3">
+        {points.map(([point, ...body]) => {
+          const icon = pointIcons[textOf(point.node).split(" ")[0]];
+          return (
+            <li key={point.index} className="group flex flex-col">
+              {/* Decorative: one line across the columns, with a dot where each begins. */}
+              <div aria-hidden="true" className="flex h-2 items-center">
+                <span className="size-2 shrink-0 rounded-full bg-accent" />
+                <span className="h-px flex-1 bg-line md:group-not-last:-mr-6" />
+              </div>
+              <div className="flex flex-1">
+                {/* Decorative: from md the divider hangs from the middle of the dot. Not in the first column. */}
+                <span aria-hidden="true" className="hidden w-2 shrink-0 justify-center md:flex md:group-first:hidden">
+                  <span className="w-px bg-line" />
+                </span>
+                <div className="pt-4 md:pl-4 md:group-first:pl-0">
+              {icon ? (
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mb-3 size-6 text-accent">
+                  <path d={icon} />
+                </svg>
+              ) : null}
+              <h3 className="text-card-title font-semibold text-accent">{(point.node as Tag).children.map((child, index) => render(child, index))}</h3>
+              {body.map(({ node, index }) => (
+                <p key={index} className="mt-2 text-body text-ink-muted">
+                  {Tag.isTag(node) ? node.children.map((child, i) => render(child, i)) : render(node)}
+                </p>
+              ))}
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }
@@ -280,6 +342,10 @@ function renderSections(tree: RenderableTreeNode): ReactNode {
           );
         }
 
+        if (headed && images.length === 0 && section.filter(({ node }) => isStepHeading(node)).length > 1) {
+          return renderPoints(section);
+        }
+
         if (!headed || images.length === 0 || texts.length < 2) return draw(section);
 
         const tall = images.some(({ node }) => {
@@ -310,7 +376,7 @@ function renderSections(tree: RenderableTreeNode): ReactNode {
               {draw(section.slice(0, start))}
               <div className="mt-6 grid items-start gap-x-6 gap-y-8 md:grid-cols-2">
                 {columns.map((column) => (
-                  <div key={column[0].index}>{draw(column)}</div>
+                  <div key={column[0].index} className="group">{draw(column)}</div>
                 ))}
               </div>
             </div>
