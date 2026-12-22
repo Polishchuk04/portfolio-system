@@ -263,6 +263,26 @@ const pointIcons: Record<string, string> = {
   Booking: "M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z",
 };
 
+// Two roles (two subheadings): one row each, the role beside its description from md.
+function renderRoles(roles: Item[][]) {
+  return (
+    <ul className="mt-6 divide-y divide-line">
+      {roles.map(([role, ...body]) => (
+        <li key={role.index} className="flex flex-col gap-2 py-6 first:pt-0 last:pb-0 md:flex-row md:items-baseline md:gap-4">
+          <h3 className="shrink-0 font-serif text-lead font-normal text-accent italic">
+            {(role.node as Tag).children.map((child, index) => render(child, index))}
+          </h3>
+          {body.map(({ node, index }) => (
+            <p key={index} className="text-body text-ink">
+              {Tag.isTag(node) ? node.children.map((child, i) => render(child, i)) : render(node)}
+            </p>
+          ))}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 // A section without images but with several subheadings: a card with the introduction on top and the
 // points side by side under a line.
 function renderPoints(section: Item[]) {
@@ -273,6 +293,15 @@ function renderPoints(section: Item[]) {
     else (points.at(-1) ?? intro).push(item);
   });
 
+  if (points.length === 2) {
+    return (
+      <div key={section[0].index} className="mt-layout-section-gap rounded-card border border-accent p-6">
+        {intro.map(({ node, index }) => render(node, index))}
+        {renderRoles(points)}
+      </div>
+    );
+  }
+
   return (
     <div key={section[0].index} className="mt-layout-section-gap rounded-card border border-line p-6">
       {intro.map(({ node, index }) => render(node, index))}
@@ -281,23 +310,27 @@ function renderPoints(section: Item[]) {
           const icon = pointIcons[textOf(point.node).split(" ")[0]];
           return (
             <li key={point.index} className="group flex flex-col">
+              <div className="flex items-center gap-2">
+              {icon ? (
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-6 shrink-0 text-accent">
+                  <path d={icon} />
+                </svg>
+              ) : null}
+              <h3 className="font-serif text-heading font-normal text-accent">{(point.node as Tag).children.map((child, index) => render(child, index))}</h3>
+              </div>
               {/* Decorative: one line across the columns, with a dot where each begins. */}
-              <div aria-hidden="true" className="flex h-2 items-center">
+              <div aria-hidden="true" className="mt-4 flex h-2 items-center">
+                {/* The lead-in puts the middle of the dot under the middle of the icon. */}
+                <span className="h-px w-2 shrink-0 md:bg-line md:group-first:bg-transparent" />
                 <span className="size-2 shrink-0 rounded-full bg-accent" />
                 <span className="h-px flex-1 bg-line md:group-not-last:-mr-6" />
               </div>
               <div className="flex flex-1">
                 {/* Decorative: from md the divider hangs from the middle of the dot. Not in the first column. */}
-                <span aria-hidden="true" className="hidden w-2 shrink-0 justify-center md:flex md:group-first:hidden">
+                <span aria-hidden="true" className="hidden w-6 shrink-0 justify-center md:flex md:group-first:hidden">
                   <span className="w-px bg-line" />
                 </span>
-                <div className="pt-4 md:pl-4 md:group-first:pl-0">
-              {icon ? (
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mb-3 size-6 text-accent">
-                  <path d={icon} />
-                </svg>
-              ) : null}
-              <h3 className="text-card-title font-semibold text-accent">{(point.node as Tag).children.map((child, index) => render(child, index))}</h3>
+                <div className="pt-2 pl-8 md:pl-2 md:group-first:pl-8">
               {body.map(({ node, index }) => (
                 <p key={index} className="mt-2 text-body text-ink-muted">
                   {Tag.isTag(node) ? node.children.map((child, i) => render(child, i)) : render(node)}
