@@ -38,6 +38,26 @@ function render(node: RenderableTreeNode, key?: number): ReactNode {
           {children}
         </h2>
       );
+    case "label":
+      // A section heading that has a statement under it: a small label, as on the other pages.
+      return (
+        <h2 key={key} className="mt-layout-section-gap mb-4 border-t border-line pt-8 text-caption uppercase text-ink-muted first:mt-0 first:border-t-0 first:pt-0">
+          {children}
+        </h2>
+      );
+    case "statement":
+      // Accent words turn italic here, not bold.
+      return (
+        <p key={key} className="font-serif text-display font-normal text-accent">
+          {node.children.map((child, index) =>
+            Tag.isTag(child) && child.name === "accent" ? (
+              <em key={index}>{child.children.map((part, i) => render(part, i))}</em>
+            ) : (
+              render(child, index)
+            ),
+          )}
+        </p>
+      );
     case "h3":
     case "h4":
     case "h5":
@@ -149,7 +169,26 @@ function render(node: RenderableTreeNode, key?: number): ReactNode {
 
 /** The case study text: Markdoc rendered with the site typography; images keep their real proportions. */
 const isSectionHeading = (node: RenderableTreeNode): node is Tag =>
-  Tag.isTag(node) && (node.name === "h1" || node.name === "h2");
+  Tag.isTag(node) && (node.name === "h1" || node.name === "h2" || node.name === "label");
+
+// The longest paragraph under a section heading that still reads as a statement, not as body text.
+const statementLength = 60;
+
+const textOf = (node: RenderableTreeNode): string =>
+  Tag.isTag(node) ? node.children.map(textOf).join("") : typeof node === "string" ? node : "";
+
+// A short first paragraph under a section heading is its statement; the heading becomes a label.
+function markStatements(tree: RenderableTreeNode) {
+  if (!Tag.isTag(tree)) return;
+  tree.children.forEach((node, index) => {
+    const next = tree.children[index + 1];
+    if (!isSectionHeading(node) || !next || !Tag.isTag(next) || next.name !== "p") return;
+    const length = textOf(next).length;
+    if (length === 0 || length > statementLength) return;
+    node.name = "label";
+    next.name = "statement";
+  });
+}
 
 // A paragraph that holds only an image.
 function imageOf(node: RenderableTreeNode): Tag | null {
@@ -164,7 +203,7 @@ type Item = { node: RenderableTreeNode; index: number };
 
 // "Design Process" with a subheading per stage: the stages are a numbered sequence joined by a thin line,
 // with the image beside them from lg. Everything shown still comes from the editor.
-function renderProcess(section: Item[], images: Item[], texts: Item[], tall: boolean) {
+function renderProcess(section: Item[], images: Item[], texts: Item[]) {
   const [heading, ...rest] = texts;
   const intro: Item[] = [];
   const steps: Item[][] = [];
@@ -173,28 +212,37 @@ function renderProcess(section: Item[], images: Item[], texts: Item[], tall: boo
     else (steps.at(-1) ?? intro).push(item);
   });
   const draw = (items: Item[]) => items.map(({ node, index }) => render(node, index));
+  const labelled = Tag.isTag(heading.node) && heading.node.name === "label";
 
   return (
     <div key={section[0].index} className="mt-layout-section-gap rounded-card border border-line p-6">
-      <h2 className="font-serif text-display font-normal text-accent">{(heading.node as Tag).children.map((child, index) => render(child, index))}</h2>
-      <div className={`mt-8 grid gap-6 lg:grid-cols-2 ${tall ? "items-start" : "items-center"}`}>
+      {/* The label sits above both columns, so the statement starts level with the image. */}
+      {labelled ? draw([heading]) : null}
+      <div className="grid items-start gap-6 lg:grid-cols-2">
         <div>
-          {intro.length > 0 ? <div className="mb-6">{draw(intro)}</div> : null}
-          <ol>
-            {steps.map(([title, ...body]) => (
-              <li key={title.index} className="group flex gap-4">
-                {/* Decorative: the dot of the stage and the line down to the next one. */}
-                <span aria-hidden="true" className="flex w-2 shrink-0 flex-col items-center">
-                  <span className="mt-2 size-2 shrink-0 rounded-full bg-accent" />
-                  <span className="w-px flex-1 bg-line group-last:hidden" />
-                </span>
-                <div className="pb-8 group-last:pb-0">
-                  <h3 className="text-card-title font-semibold text-ink">{(title.node as Tag).children.map((child, index) => render(child, index))}</h3>
-                  <div className="mt-2">{draw(body)}</div>
-                </div>
-              </li>
-            ))}
-          </ol>
+          {labelled ? draw(intro.slice(0, 1)) : (
+            <h2 className="font-serif text-display font-normal text-accent">
+              {(heading.node as Tag).children.map((child, index) => render(child, index))}
+            </h2>
+          )}
+          <div className="mt-8">
+            {intro.length > (labelled ? 1 : 0) ? <div className="mb-6">{draw(intro.slice(labelled ? 1 : 0))}</div> : null}
+            <ol>
+              {steps.map(([step, ...body]) => (
+                <li key={step.index} className="group flex gap-4">
+                  {/* Decorative: the dot of the stage and the line down to the next one. */}
+                  <span aria-hidden="true" className="flex w-2 shrink-0 flex-col items-center">
+                    <span className="mt-2 size-2 shrink-0 rounded-full bg-accent" />
+                    <span className="w-px flex-1 bg-line group-last:hidden" />
+                  </span>
+                  <div className="pb-8 group-last:pb-0">
+                    <h3 className="text-card-title font-semibold text-ink">{(step.node as Tag).children.map((child, index) => render(child, index))}</h3>
+                    <div className="mt-2">{draw(body)}</div>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
         {/* Half the card: the same size as each of the two images of the next section. */}
         <div>{draw(images)}</div>
@@ -243,7 +291,7 @@ function renderSections(tree: RenderableTreeNode): ReactNode {
           (first.node as Tag).children.join("").trim() === "Design Process" &&
           texts.filter(({ node }) => isStepHeading(node)).length > 1
         ) {
-          return renderProcess(section, images, texts, tall);
+          return renderProcess(section, images, texts);
         }
 
         const card = "mt-layout-section-gap rounded-card border border-line p-6";
@@ -270,6 +318,18 @@ function renderSections(tree: RenderableTreeNode): ReactNode {
         }
 
         // Beside a tall image the text stays at the top, otherwise it would sit far down the page.
+        if ((first.node as Tag).name === "label") {
+          return (
+            <div key={first.index} className={card}>
+              {draw(texts.slice(0, 1))}
+              <div className="grid items-start gap-6 lg:grid-cols-2">
+                <div>{draw(texts.slice(1))}</div>
+                <div>{draw(images)}</div>
+              </div>
+            </div>
+          );
+        }
+
         return (
           <div key={first.index} className={`${card} grid gap-6 lg:grid-cols-2 ${tall ? "items-start" : "items-center"}`}>
             <div>{draw(texts)}</div>
@@ -295,6 +355,8 @@ export function CaseBody({ body, images }: { body: string; images: Record<string
     }
     node.children.forEach(addSizes);
   })(tree);
+
+  markStatements(tree);
 
   return <div className="flex flex-col">{renderSections(tree)}</div>;
 }
