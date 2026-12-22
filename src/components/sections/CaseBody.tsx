@@ -349,7 +349,7 @@ function renderPoints(section: Item[]) {
 }
 
 // The text is split into sections at each heading, and the layout follows from what a section holds:
-// "Outcome" closes the story on a card; a section with images puts the text beside them from lg.
+// "Outcome" closes the story on a filled accent card, all its text in canvas; a section with images puts the text beside them from lg.
 function renderSections(tree: RenderableTreeNode): ReactNode {
   if (!Tag.isTag(tree)) return render(tree);
 
@@ -371,7 +371,7 @@ function renderSections(tree: RenderableTreeNode): ReactNode {
 
         if (headed && (first.node as Tag).children.join("").trim() === "Outcome") {
           return (
-            <div key={first.index} className="mt-layout-section-gap rounded-card bg-surface p-6">
+            <div key={first.index} className="mt-layout-section-gap rounded-card bg-accent p-6 **:text-canvas">
               {draw(section)}
             </div>
           );

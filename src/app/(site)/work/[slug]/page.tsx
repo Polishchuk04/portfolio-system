@@ -124,7 +124,7 @@ export default async function WorkCasePage({ params }: PageProps<"/work/[slug]">
           <h2 id="other-work-heading" className="mb-6 font-serif text-heading text-accent">
             Other work
           </h2>
-          <WorkCards cases={others} variant="detailed" />
+          <WorkCards cases={others} />
         </section>
       ) : null}
     </main>
