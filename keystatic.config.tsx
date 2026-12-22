@@ -61,6 +61,12 @@ export default config({
           description: "One or two sentences for the project card.",
           multiline: true,
         }),
+        caseIntro: fields.text({
+          label: "Case intro",
+          description:
+            "Optional sentence under the short description, on the case page only. Do not repeat the case text.",
+          multiline: true,
+        }),
         coverImage: fields.image({
           label: "Cover image",
           description: "Shown on the project card and at the top of the case.",

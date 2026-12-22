@@ -63,33 +63,39 @@ export default async function WorkCasePage({ params }: PageProps<"/work/[slug]">
             All work
           </TextLink>
         </div>
-        <div className="mt-4 grid items-center gap-6 lg:grid-cols-12">
-          <header className="lg:col-span-7 xl:col-span-6">
+        <div className="mt-4 grid gap-6 lg:grid-cols-12">
+          {/* From lg the column is as tall as the cover: title at the top, facts at the bottom. */}
+          <header className="lg:col-span-7 lg:flex lg:flex-col lg:justify-between lg:gap-2 xl:col-span-6">
             {/* "Name — kind of product" reads as a title with a subtitle. */}
             <h1>
               <span className="block text-balance font-serif text-display font-normal text-accent">{name}</span>
-              {kind.length > 0 ? <span className="mt-4 block text-lead text-ink">{kind.join(" — ")}</span> : null}
+              {kind.length > 0 ? <span className="mt-2 block text-balance font-serif text-heading font-normal text-accent italic">{kind.join(" — ")}</span> : null}
             </h1>
-            <p className="mt-4 text-body text-ink-muted">{work.shortDescription}</p>
-            <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-4 border-t border-line pt-6">
-              {work.role ? (
-                <div>
-                  <dt className="text-caption uppercase text-ink-muted">Role</dt>
-                  <dd className="mt-2 text-body text-ink">{work.role}</dd>
+            <div className="mt-4 text-body text-ink-muted lg:mt-0">
+              <p>{work.shortDescription}</p>
+              {/* Hidden from lg to xl, where the column beside the cover has no room for it. */}
+              {work.caseIntro ? (
+                <div className="lg:max-xl:hidden">
+                  {/* Decorative: the short divider between paragraphs on the About page. */}
+                  <div aria-hidden="true" className="my-3 h-px w-8 bg-accent" />
+                  <p>{work.caseIntro}</p>
                 </div>
               ) : null}
-              {work.year ? (
-                <div>
-                  <dt className="text-caption uppercase text-ink-muted">Year</dt>
-                  <dd className="mt-2 text-body text-ink">{work.year}</dd>
-                </div>
-              ) : null}
-              {work.tags.length > 0 ? (
-                <div className="w-full">
-                  <dt className="sr-only">Tags</dt>
-                  <dd className="text-body text-ink">{work.tags.join(" · ")}</dd>
-                </div>
-              ) : null}
+            </div>
+            {/* The first tag of a case names its platform, e.g. "Mobile App". */}
+            <dl className="mt-6 grid gap-4 border-t border-line pt-6 md:grid-cols-3 lg:mt-0 lg:pt-2 xl:pt-4">
+              {[
+                ["Role", work.role],
+                ["Year", work.year],
+                ["Platform", work.tags[0]],
+              ].map(([term, value]) =>
+                value ? (
+                  <div key={term}>
+                    <dt className="text-caption uppercase text-ink-muted">{term}</dt>
+                    <dd className="mt-2 text-body text-ink">{value}</dd>
+                  </div>
+                ) : null,
+              )}
             </dl>
           </header>
 
@@ -101,7 +107,7 @@ export default async function WorkCasePage({ params }: PageProps<"/work/[slug]">
             alt={work.coverAlt}
             preload
             sizes="(min-width: 1440px) 628px, (min-width: 1280px) 44vw, (min-width: 1024px) 36vw, calc(100vw - 48px)"
-            className="h-auto w-full rounded-card lg:col-span-5 xl:col-span-6"
+            className="h-auto w-full self-start rounded-card lg:col-span-5 xl:col-span-6"
           />
         </div>
 

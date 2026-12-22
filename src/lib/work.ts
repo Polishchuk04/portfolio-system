@@ -30,6 +30,8 @@ export type WorkSummary = {
 };
 
 export type WorkCase = WorkSummary & {
+  /** Optional extra sentence of the case header. */
+  caseIntro: string;
   ogImage: WorkImage | null;
   /** The parsed Markdoc document of the case study, as JSON (cached values must be serializable). Restore it with `Markdoc.Ast.fromJSON`. */
   body: string;
@@ -91,6 +93,7 @@ export async function getWork(slug: string): Promise<WorkCase | null> {
 
   return {
     ...summarize(slug, entry),
+    caseIntro: entry.caseIntro,
     ogImage: entry.ogImage ? readImage(entry.ogImage) : null,
     body: JSON.stringify(node),
     bodyImages,
