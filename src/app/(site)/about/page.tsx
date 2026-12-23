@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = pageMetadata({
   title: "About — Vladyslava Polishchuk",
   description:
-    "Meet Vladyslava Polishchuk, a London-based UI/UX designer with a thoughtful approach to information architecture, intuitive navigation and digital experiences.",
+    "Meet Vladyslava Polishchuk, a London-based UI/UX designer. Discover my design philosophy, professional experience and creative approach.",
 });
 
 export default function AboutPage() {

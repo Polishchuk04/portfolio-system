@@ -9,7 +9,7 @@ import { behanceHref, linkedinHref } from "@/lib/profiles";
 export const metadata: Metadata = pageMetadata({
   title: "Contact — Vladyslava Polishchuk",
   description:
-    "Available for UI/UX design opportunities, project collaborations and creative partnerships.",
+    "Let's work together. Get in touch about design opportunities, creative collaborations and upcoming projects.",
 });
 
 export default function ContactPage() {

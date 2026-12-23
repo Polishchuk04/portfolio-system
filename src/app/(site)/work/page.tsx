@@ -7,7 +7,7 @@ import { getPublishedWork } from "@/lib/work";
 export const metadata: Metadata = pageMetadata({
   title: "Work — Vladyslava Polishchuk",
   description:
-    "Explore my UI/UX case studies in mobile and web design, from initial concepts to interactive prototypes.",
+    "Explore selected mobile and web design projects, showcasing information architecture, wireframes and interactive prototypes.",
 });
 
 export default async function WorkPage() {

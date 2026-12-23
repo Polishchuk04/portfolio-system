@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   ...pageMetadata({
     title: "Vladyslava Polishchuk — UI/UX Designer",
     description:
-      "Vladyslava Polishchuk, a London-based UI/UX designer focused on intuitive navigation and thoughtful digital experiences.",
+      "Finding clarity in complexity. A UI/UX design portfolio focused on creating intuitive and thoughtfully structured digital products.",
   }),
 };
 
