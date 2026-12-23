@@ -263,34 +263,6 @@ const pointIcons: Record<string, string> = {
   Booking: "M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z",
 };
 
-// A column titled above its image: title, short description, then the image right under it.
-// Highlighted phrases are a quarter larger than the description, not as large as in running text.
-function renderTitled(column: Item[]) {
-  const [title, ...rest] = column;
-
-  return (
-    <div key={title.index} className="group">
-      {/* The title with its dot and line, the same as other subheadings. */}
-      {render(title.node)}
-      {rest.map(({ node, index }) =>
-        imageOf(node) ? (
-          <div key={index} className="mt-4">{render(node)}</div>
-        ) : (
-          <p key={index} className="mt-4 text-body leading-relaxed text-ink">
-            {(node as Tag).children.map((child, i) =>
-              Tag.isTag(child) && (child.name === "accent" || child.name === "strong") ? (
-                <em key={i} className="font-serif text-brand font-normal italic text-accent">{child.children.map((part, j) => render(part, j))}</em>
-              ) : (
-                render(child, i)
-              ),
-            )}
-          </p>
-        ),
-      )}
-    </div>
-  );
-}
-
 // Two roles (two subheadings): a card each, the first filled and the second outlined.
 // Under a subheading: the audience as a small label, then the description.
 function renderRoles(roles: Item[][]) {
@@ -502,15 +474,11 @@ function renderSections(tree: RenderableTreeNode): ReactNode {
         const card = "mt-layout-section-gap rounded-card border border-line p-6";
 
         // Several images: the introduction on top, then one column per image with the text that follows it.
-        // A subheading written before the first image titles each column above its image.
         if (images.length > 1) {
-          const firstImage = section.indexOf(images[0]);
-          const firstTitle = section.findIndex(({ node }) => isStepHeading(node));
-          const titled = firstTitle !== -1 && firstTitle < firstImage;
-          const start = titled ? firstTitle : firstImage;
+          const start = section.indexOf(images[0]);
           const columns: (typeof sections)[number][] = [];
           section.slice(start).forEach((item) => {
-            if (titled ? isStepHeading(item.node) : imageOf(item.node)) columns.push([]);
+            if (imageOf(item.node)) columns.push([]);
             columns[columns.length - 1].push(item);
           });
 
@@ -518,9 +486,11 @@ function renderSections(tree: RenderableTreeNode): ReactNode {
             <div key={first.index} className={card}>
               {draw(section.slice(0, start))}
               <div className="mt-6 grid items-start gap-x-6 gap-y-8 md:grid-cols-2">
-                {columns.map((column) =>
-                  titled ? renderTitled(column) : <div key={column[0].index} className="group">{draw(column)}</div>,
-                )}
+                {columns.map((column) => (
+                  <div key={column[0].index} className="group">
+                    {draw(column)}
+                  </div>
+                ))}
               </div>
             </div>
           );

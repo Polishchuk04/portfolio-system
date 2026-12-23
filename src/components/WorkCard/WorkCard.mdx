@@ -28,7 +28,7 @@ A preview of one project: cover, name, short description, role, year and tags. W
 
 The width follows the container.
 
-- `default`: title, description, role and year, tags; an up-right arrow. Used on the Work page and in Selected work.
+- `default`: title, description, role and year, tags; an up-right arrow. The compact form; the site itself currently uses `detailed`.
 - `detailed`: used for every case card on the site (Selected work, `/work`, "Other work"), a card with a `line` frame (`rounded-card`, padding step `4`). From top to bottom: the first tag and the year (`text-caption`, `ink-muted`); the same title link as in `default`; the description (`text-body`, `ink-muted`); the role at the bottom under a `line` divider. The other tags are not shown, so nothing repeats the role or the category. The order of tags in Keystatic matters: put the category first.
 
 ## Contrast
@@ -56,7 +56,7 @@ The link, or the disabled group, is named by the title and described by the desc
 - Text: `text-card-title` for the title, `text-caption` for the description, role, year and tags, `font-sans`.
 - Radius: `rounded-card`.
 - Aspect ratio: `aspect-case-cover` (4:3); background `surface` behind the cover while it loads; a thin `line` border, so that a light cover does not blend into the page.
-- Spacing steps: `2`, `3`; arrow size step `4`.
+- Spacing steps: `2`, `3`, `4` (`detailed` padding); arrow size step `4`.
 
 ## When to use
 

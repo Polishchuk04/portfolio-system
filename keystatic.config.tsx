@@ -26,7 +26,7 @@ export default config({
         title: fields.slug({
           name: {
             label: "Title",
-            description: "Project name shown on cards and on the case page.",
+            description: "Write it as \"Name — kind of product\": the case page shows the second part as a subtitle.",
             validation: { isRequired: true },
           },
           slug: {
@@ -53,12 +53,12 @@ export default config({
         }),
         tags: fields.array(fields.text({ label: "Tag" }), {
           label: "Tags",
-          description: "Short labels such as Mobile app, Research, Design system.",
+          description: "Put the platform first (Mobile App, Web App): it is shown on cards and as Platform on the case page.",
           itemLabel: (props) => props.value,
         }),
         shortDescription: fields.text({
           label: "Short description",
-          description: "One or two sentences for the project card.",
+          description: "Two or three sentences for the project card and the case header. Do not repeat the case text.",
           multiline: true,
         }),
         caseIntro: fields.text({
@@ -69,7 +69,7 @@ export default config({
         }),
         coverImage: fields.image({
           label: "Cover image",
-          description: "Shown on the project card and at the top of the case.",
+          description: "Card and top of the case. Cards crop it to 4:3, so keep the key content away from the edges. Use the same proportions for every case.",
           directory: "public/images/work",
           publicPath: "/images/work/",
         }),
@@ -80,14 +80,20 @@ export default config({
         caseStudy: fields.markdoc({
           label: "Case study",
           description:
-            "The full case text. Images can be added from the toolbar. Use Bold for key terms and Accent for the few phrases that matter most (1–2 short phrases per paragraph).",
+            "Sections start with Heading 2: Overview, The Challenge, Design Process, Design Solution, Outcome. " +
+            "A short first line (up to 60 characters) becomes the large statement. " +
+            "Overview: statement, lead sentence, then the rest. " +
+            "Without images: two Heading 3 with text make two role cards; two Heading 3 with only a list make two word cards (italic stays italic); three make a row of points. " +
+            "Design Process: a Heading 3 per step, then one image. " +
+            "Use Accent for 1–2 short phrases per paragraph.",
           components: {
-            // {% accent %}phrase{% /accent %}: burgundy semibold text on the case page.
+            // {% accent %}phrase{% /accent %}: burgundy serif italic on the case page; the editor previews it close to that.
             accent: mark({
               label: "Accent",
               icon: <span aria-hidden="true">A</span>,
               tag: "strong",
-              style: { color: "#800e13" },
+              // The admin has no site tokens, so the accent colour is repeated here.
+              style: { color: "#800e13", fontStyle: "italic" },
               schema: {},
             }),
           },

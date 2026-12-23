@@ -470,3 +470,7 @@
 ## Іконки у футері (21.12.2026)
 
 Рішення авторки: About і Contact без стрілок (`TextLink` `arrow="none"`); біля LinkedIn тонка іконка ArrowUpRight (`compact`): `size-3.5` (14px), stroke-width 1.5, без напівпрозорості, `gap-1` (видимий проміжок ≈8px).
+
+## Розкладки сторінки кейсу (23.12.2026)
+
+Нових токенів немає. Розділи кейсу складаються з наявних: рамка `line`, `rounded-card`, кроки відступів `2`–`8`, `text-display` / `text-heading` / `text-lead` / `text-body` / `text-caption`, кольори `accent`, `canvas`, `ink`, `ink-muted`, `line`. `rounded-full` — крапки `size-2` під назвами; `size-6` — лише іконки пунктів The Challenge. Обкладинки (картки й шапка кейсу) мають межу `line`, щоб світле зображення не зливалося з фоном. Опис розкладок: [work.md](work.md).
