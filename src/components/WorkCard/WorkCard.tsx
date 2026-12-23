@@ -91,7 +91,7 @@ export function WorkCard({
         height={cover.height}
         alt={coverAlt}
         sizes="(max-width: 1023px) 100vw, 33vw"
-        className="aspect-case-cover w-full rounded-card bg-surface object-cover"
+        className="aspect-case-cover w-full rounded-card border border-line bg-surface object-cover"
       />
       {detailed ? (
         <span className="flex flex-1 flex-col gap-2">

@@ -107,11 +107,12 @@ export default async function WorkCasePage({ params }: PageProps<"/work/[slug]">
             alt={work.coverAlt}
             preload
             sizes="(min-width: 1440px) 628px, (min-width: 1280px) 44vw, (min-width: 1024px) 36vw, calc(100vw - 48px)"
-            className="h-auto w-full self-start rounded-card lg:col-span-5 xl:col-span-6"
+            className="h-auto w-full self-start rounded-card border border-line lg:col-span-5 xl:col-span-6"
           />
         </div>
 
-        <div className="mt-8">
+        {/* A line parts the header from the text, as between the sections below. */}
+        <div className="mt-8 border-t border-line pt-8">
           <CaseBody body={work.body} images={work.bodyImages} />
         </div>
       </article>
