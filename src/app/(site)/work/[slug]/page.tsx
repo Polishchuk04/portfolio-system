@@ -57,7 +57,7 @@ export default async function WorkCasePage({ params }: PageProps<"/work/[slug]">
   return (
     <main className="pt-layout-hero-top pb-layout-section-gap">
       <article>
-        {/* Back link, then the facts beside the cover; below lg they stack. */}
+        {/* Back link, then the facts beside the cover; below lg they stack, the cover first. */}
         <div className="border-t border-line pt-6">
           <TextLink href="/work" arrow="left">
             All work
@@ -83,7 +83,7 @@ export default async function WorkCasePage({ params }: PageProps<"/work/[slug]">
               ) : null}
             </div>
             {/* The first tag of a case names its platform, e.g. "Mobile App". */}
-            <dl className="mt-6 grid gap-4 border-t border-line pt-6 md:grid-cols-3 lg:mt-auto lg:pt-2 xl:pt-4">
+            <dl className="mt-6 flex flex-wrap justify-between gap-4 border-t border-line pt-4 md:grid md:grid-cols-3 md:pt-6 lg:mt-auto lg:pt-2 xl:pt-4">
               {[
                 ["Role", work.role],
                 ["Year", work.year],
@@ -107,7 +107,7 @@ export default async function WorkCasePage({ params }: PageProps<"/work/[slug]">
             alt={work.coverAlt}
             preload
             sizes="(min-width: 1440px) 628px, (min-width: 1280px) 44vw, (min-width: 1024px) 36vw, calc(100vw - 48px)"
-            className="h-auto w-full self-start rounded-card border border-line lg:col-span-5 xl:col-span-6"
+            className="order-first h-auto w-full self-start rounded-card border border-line lg:order-none lg:col-span-5 xl:col-span-6"
           />
         </div>
 
