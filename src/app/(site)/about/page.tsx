@@ -4,11 +4,13 @@ import { AboutCta } from "@/components/sections/AboutCta";
 import { AboutExperience } from "@/components/sections/AboutExperience";
 import { AboutFacts } from "@/components/sections/AboutFacts";
 import { AboutIntro } from "@/components/sections/AboutIntro";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About — Vladyslava Polishchuk",
-  description: "About Vladyslava Polishchuk, a UI/UX designer based in London.",
-};
+  description:
+    "Meet Vladyslava Polishchuk, a London-based UI/UX designer with a thoughtful approach to information architecture, intuitive navigation and digital experiences.",
+});
 
 export default function AboutPage() {
   return (

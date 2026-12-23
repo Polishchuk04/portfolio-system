@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { CaseBody } from "@/components/sections/CaseBody";
 import { WorkCards } from "@/components/sections/WorkCards";
 import { TextLink } from "@/components/TextLink/TextLink";
+import { pageMetadata } from "@/lib/metadata";
 import { getPublishedWork, getWork } from "@/lib/work";
 
 // The page must answer a draft or an unknown address with a real 404 status. A Suspense boundary
@@ -22,27 +23,15 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const work = await getWork(slug);
   if (!work) notFound();
 
-  const title = `${work.title} — Vladyslava Polishchuk`;
-  return {
-    // Resolves the relative image address below to an absolute one.
-    metadataBase: new URL("https://portfolio-system-blue.vercel.app"),
-    title,
+  // Without an OG image in Keystatic the case is shared with the site's default one.
+  return pageMetadata({
+    title: `${work.title} — Vladyslava Polishchuk`,
     description: work.shortDescription,
-    openGraph: {
-      title,
-      description: work.shortDescription,
-      type: "article",
-      images: work.ogImage
-        ? [{ url: work.ogImage.src, width: work.ogImage.width, height: work.ogImage.height, alt: work.coverAlt }]
-        : undefined,
-    },
-    twitter: {
-      card: work.ogImage ? "summary_large_image" : "summary",
-      title,
-      description: work.shortDescription,
-      images: work.ogImage ? [work.ogImage.src] : undefined,
-    },
-  };
+    image: work.ogImage
+      ? { url: work.ogImage.src, width: work.ogImage.width, height: work.ogImage.height, alt: work.coverAlt }
+      : undefined,
+    type: "article",
+  });
 }
 
 export default async function WorkCasePage({ params }: PageProps<"/work/[slug]">) {
@@ -71,7 +60,7 @@ export default async function WorkCasePage({ params }: PageProps<"/work/[slug]">
               <span className="block text-balance font-serif text-display font-normal text-accent">{name}</span>
               {kind.length > 0 ? <span className="mt-2 block text-balance font-serif text-heading font-normal text-accent italic">{kind.join(" — ")}</span> : null}
             </h1>
-            <div className="mt-6 text-body text-ink-muted lg:max-xl:mt-4">
+            <div className="mt-6 text-body text-ink-muted lg:mb-4 lg:max-xl:mt-4">
               <p>{work.shortDescription}</p>
               {/* Hidden from lg to xl, where the column beside the cover has no room for it. */}
               {work.caseIntro ? (

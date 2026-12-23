@@ -3,13 +3,14 @@ import type { Metadata } from "next";
 import { CopyEmail } from "@/components/sections/CopyEmail";
 import { EnquiryForm } from "@/components/sections/EnquiryForm";
 import { TextLink } from "@/components/TextLink/TextLink";
+import { pageMetadata } from "@/lib/metadata";
 import { behanceHref, linkedinHref } from "@/lib/profiles";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact — Vladyslava Polishchuk",
   description:
-    "Get in touch with Vladyslava Polishchuk, a UI/UX designer based in London.",
-};
+    "Available for UI/UX design opportunities, project collaborations and creative partnerships.",
+});
 
 export default function ContactPage() {
   return (

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 
 import { WorkCards } from "@/components/sections/WorkCards";
+import { pageMetadata } from "@/lib/metadata";
 import { getPublishedWork } from "@/lib/work";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Work — Vladyslava Polishchuk",
-  description: "Case studies by Vladyslava Polishchuk, a UI/UX designer based in London.",
-};
+  description:
+    "Explore my UI/UX case studies in mobile and web design, from initial concepts to interactive prototypes.",
+});
 
 export default async function WorkPage() {
   const cases = await getPublishedWork();

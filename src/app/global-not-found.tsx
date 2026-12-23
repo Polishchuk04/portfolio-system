@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 
+import { siteUrl } from "@/lib/metadata";
+
 import NotFound from "./(site)/not-found";
 import { SiteShell } from "./site-shell";
 
 export const metadata: Metadata = {
+  metadataBase: siteUrl,
   title: "Page not found — Vladyslava Polishchuk",
 };
 
