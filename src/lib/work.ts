@@ -65,7 +65,7 @@ function summarize(slug: string, entry: Entry): WorkSummary {
 /** Published cases (drafts left out), sorted by Order. */
 export async function getPublishedWork(): Promise<WorkSummary[]> {
   // Cached, so the pages are prerendered at build time and files are read once.
-  // The tag lets the dev-only Keystatic route drop the cache after a save (see api/keystatic).
+  // The tag lets the Keystatic route (local mode) drop the cache after a save (see api/keystatic).
   "use cache";
   cacheTag(workTag);
 

@@ -1,15 +1,21 @@
 import { mark } from "@keystatic/core/content-components";
 import { collection, config, fields } from "@keystatic/core";
 
-// Admin for the portfolio content. Local mode for now: files are written to disk,
-// GitHub storage is connected later.
+// Admin for the portfolio content. The live site saves through GitHub (commits to the
+// repository's default branch, `main`). Development writes files to disk, unless started with
+// NEXT_PUBLIC_KEYSTATIC_GITHUB=1.
+const useGitHub =
+  process.env.NODE_ENV === "production" || process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB === "1";
+
 const slugPattern = {
   regex: /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
   message: "Use only lowercase Latin letters, digits and hyphens, e.g. food-delivery-app.",
 };
 
 export default config({
-  storage: { kind: "local" },
+  storage: useGitHub
+    ? { kind: "github", repo: "Polishchuk04/portfolio-system" }
+    : { kind: "local" },
   ui: {
     brand: { name: "Portfolio admin" },
   },

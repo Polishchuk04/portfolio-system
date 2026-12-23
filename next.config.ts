@@ -21,7 +21,8 @@ function publishedWorkSlugs(): string[] {
 
 const nextConfig: NextConfig = {
   env: { PUBLISHED_WORK_SLUGS: JSON.stringify(publishedWorkSlugs()) },
-  /* config options here */
+  // The Keystatic GitHub sign-in returns to 127.0.0.1, not localhost.
+  allowedDevOrigins: ["127.0.0.1"],
   cacheComponents: true,
   partialPrefetching: true,
   experimental: {
