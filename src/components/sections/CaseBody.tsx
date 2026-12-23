@@ -313,6 +313,37 @@ function renderRoles(roles: Item[][]) {
   );
 }
 
+// Two subheadings, each with only a list: two cards side by side, the first outlined and the second filled.
+// The first holds a cluster of words, the second a column of them; a word written in italics stays italic.
+function renderContrast(sides: Item[][]) {
+  return (
+    <div className="mt-6 grid gap-6 lg:grid-cols-12">
+      {sides.map(([side, list], i) => {
+        const filled = i === 1;
+        const words = (list.node as Tag).children as Tag[];
+        return (
+          <div key={side.index} className={`flex flex-col rounded-card border border-accent p-6 ${filled ? "bg-accent text-canvas lg:col-span-5 xl:col-span-6" : "text-accent lg:col-span-7 xl:col-span-6"}`}>
+            <h3 className={`text-caption uppercase ${filled ? "text-canvas" : "text-ink-muted"}`}>{(side.node as Tag).children.map((child, j) => render(child, j))}</h3>
+            <ul className={`mt-6 flex flex-1 ${filled ? "flex-col items-center justify-between gap-8" : "flex-wrap content-between items-baseline justify-around gap-4"}`}>
+              {words.map((word, j) => {
+                const italic = word.children.some((child) => Tag.isTag(child) && child.name === "em");
+                // Every third word of the cluster takes a line of its own.
+                const alone = !filled && j % 3 === 2 ? "basis-full text-center" : "";
+                const size = italic && !filled ? "text-lead md:text-heading" : "text-heading md:text-display";
+                return (
+                  <li key={j} className={`font-serif font-normal ${size} ${italic ? "italic" : ""} ${alone}`}>
+                    {textOf(word)}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 // A section without images but with several subheadings: a card with the introduction on top and the
 // points side by side under a line.
 function renderPoints(section: Item[]) {
@@ -324,10 +355,11 @@ function renderPoints(section: Item[]) {
   });
 
   if (points.length === 2) {
+    const lists = points.every(([, ...body]) => body.length === 1 && Tag.isTag(body[0].node) && body[0].node.name === "ul");
     return (
       <div key={section[0].index} className="mt-layout-section-gap rounded-card border border-line p-6">
         {intro.map(({ node, index }) => render(node, index))}
-        {renderRoles(points)}
+        {lists ? renderContrast(points) : renderRoles(points)}
       </div>
     );
   }
@@ -376,6 +408,37 @@ function renderPoints(section: Item[]) {
   );
 }
 
+// An overview written as a statement, a lead sentence and the rest: the statement on the left, the lead
+// set large on the right, then a dot with a line (decorative) and the remaining text.
+function renderOverview(section: Item[]) {
+  const [heading, statement, lead, ...rest] = section;
+
+  return (
+    <div key={heading.index} className="mt-layout-section-gap rounded-card border border-line p-6">
+      {render(heading.node)}
+      <div className="grid items-center gap-8 lg:grid-cols-2">
+        <div>{render(statement.node)}</div>
+        <div>
+          <p className="font-serif text-heading font-normal text-ink">
+            {(lead.node as Tag).children.map((child, i) =>
+              Tag.isTag(child) && child.name === "accent" ? (
+                <em key={i} className="text-accent">{child.children.map((part, j) => render(part, j))}</em>
+              ) : (
+                render(child, i)
+              ),
+            )}
+          </p>
+          <div aria-hidden="true" className="my-6 flex h-2 items-center">
+            <span className="size-2 shrink-0 rounded-full bg-accent" />
+            <span className="h-px flex-1 bg-line" />
+          </div>
+          {rest.map(({ node, index }) => render(node, index))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // The text is split into sections at each heading, and the layout follows from what a section holds:
 // "Outcome" closes the story on a filled accent card, all its text in canvas; a section with images puts the text beside them from lg.
 function renderSections(tree: RenderableTreeNode): ReactNode {
@@ -403,6 +466,17 @@ function renderSections(tree: RenderableTreeNode): ReactNode {
               {draw(section)}
             </div>
           );
+        }
+
+        if (
+          headed &&
+          (first.node as Tag).name === "label" &&
+          (first.node as Tag).children.join("").trim() === "Overview" &&
+          images.length === 0 &&
+          section.length > 3 &&
+          !section.some(({ node }) => isStepHeading(node))
+        ) {
+          return renderOverview(section);
         }
 
         if (headed && images.length === 0 && section.filter(({ node }) => isStepHeading(node)).length > 1) {
