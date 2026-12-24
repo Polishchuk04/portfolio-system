@@ -179,6 +179,7 @@
 
 - Сторінки й layout: `src/app/(site)/page.tsx`, `src/app/(site)/work/page.tsx`, `src/app/(site)/work/[slug]/page.tsx`, `src/app/(site)/about/page.tsx`, `src/app/(site)/contact/page.tsx`, `src/app/(site)/not-found.tsx` (404), `src/app/(site)/layout.tsx` (шапка, футер, обгортка через `src/app/site-shell.tsx`), `src/app/global-not-found.tsx`
 - Server Function форми: `src/app/actions.ts`
+- Адмінка й превʼю: `keystatic.config.tsx`, `src/app/(keystatic)/`, `src/app/api/keystatic/[...params]/route.ts`, `src/app/preview/` (`start`, `exit`, `image`), `src/lib/preview.ts`, `src/lib/work.ts`, `src/components/sections/PreviewBanner.tsx`, `src/proxy.ts`
 - Токени й шрифти: `src/app/globals.css`, `src/app/fonts.ts`
 - Компоненти, історії та документація: `src/components/`
 - Сторінка токенів Storybook: `src/foundations/Tokens.mdx`
