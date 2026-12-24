@@ -4,7 +4,8 @@ import { join } from "node:path";
 import type { NextConfig } from "next";
 
 // Slugs of the published cases (folders in src/content/work without `draft: true`), read when the app is built.
-// `src/proxy.ts` uses them to answer a draft or an unknown /work/<slug> with a real 404 status.
+// `src/proxy.ts` uses them to answer a draft or an unknown /work/<slug> with a real 404 status,
+// and both it and the image optimizer use them to hide the images of drafts.
 function publishedWorkSlugs(): string[] {
   const root = join(process.cwd(), "src", "content", "work");
   if (!existsSync(root)) return [];
@@ -19,8 +20,16 @@ function publishedWorkSlugs(): string[] {
     .map(({ name }) => name);
 }
 
+const published = publishedWorkSlugs();
+
 const nextConfig: NextConfig = {
-  env: { PUBLISHED_WORK_SLUGS: JSON.stringify(publishedWorkSlugs()) },
+  env: { PUBLISHED_WORK_SLUGS: JSON.stringify(published) },
+  // In production the optimizer serves case images of published cases only (static imports are always
+  // allowed). Not in development, where a new case appears without a restart.
+  images:
+    process.env.NODE_ENV === "production"
+      ? { localPatterns: published.map((slug) => ({ pathname: `/images/work/${slug}/**`, search: "" })) }
+      : undefined,
   // The Keystatic GitHub sign-in returns to 127.0.0.1, not localhost.
   allowedDevOrigins: ["127.0.0.1"],
   cacheComponents: true,

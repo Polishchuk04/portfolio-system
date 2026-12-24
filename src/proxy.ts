@@ -9,7 +9,16 @@ export function proxy(request: NextRequest) {
   // In development new cases appear without a restart, so the page itself decides there.
   if (process.env.NODE_ENV !== "production") return NextResponse.next();
 
-  const slug = request.nextUrl.pathname.split("/")[2];
+  const { pathname } = request.nextUrl;
+
+  // Images of a draft must not open by their direct address either. Preview does not need them here:
+  // it reads images from GitHub (app/preview/image).
+  if (pathname.startsWith("/images/")) {
+    if (published.includes(pathname.split("/")[3])) return NextResponse.next();
+    return new NextResponse("Not found", { status: 404, headers: { "Cache-Control": "no-store" } });
+  }
+
+  const slug = pathname.split("/")[2];
   if (published.includes(slug)) return NextResponse.next();
 
   // Draft Mode (preview): the page itself checks the GitHub sign-in and shows the draft only to an
@@ -21,5 +30,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: "/work/:slug",
+  matcher: ["/work/:slug", "/images/work/:path*"],
 };
