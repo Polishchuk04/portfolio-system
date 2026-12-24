@@ -12,7 +12,7 @@ An image that opens full screen on click, so the details of a screen can be read
 
 ## Props
 
-- `image`: `{ src, width, height }` with the real size. A static import fits.
+- `image`: `{ src, width, height }` with the real size. A static import fits. `unoptimized: true` loads the file as it is, without `next/image` optimization (used by the draft preview).
 - `alt`: text alternative; it also names the trigger (`View full screen: …`) and the dialog.
 - `sizes`: `sizes` of the inline image. The full screen view uses `100vw` and is loaded only when opened.
 

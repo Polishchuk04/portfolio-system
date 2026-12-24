@@ -89,7 +89,7 @@ function render(node: RenderableTreeNode, key?: number): ReactNode {
       // Real size and no cropping: tall screens stay tall. Lazy loading is the default.
       return (
         <figure key={key} className="my-8 first:mt-0 last:mb-0">
-          <ImageLightbox image={{ src: attr(node, "src"), width, height }} alt={attr(node, "alt")} sizes={imageSizes} />
+          <ImageLightbox image={{ src: attr(node, "src"), width, height, unoptimized: node.attributes.unoptimized === true }} alt={attr(node, "alt")} sizes={imageSizes} />
         </figure>
       );
     }
@@ -529,8 +529,9 @@ export function CaseBody({ body, images }: { body: string; images: Record<string
     if (Array.isArray(node)) return node.forEach(addSizes);
     if (!Tag.isTag(node)) return;
     if (node.name === "img") {
-      const size = images[attr(node, "src")];
-      if (size) Object.assign(node.attributes, { width: size.width, height: size.height });
+      // In preview the address changes too: the file is read from GitHub.
+      const image = images[attr(node, "src")];
+      if (image) Object.assign(node.attributes, image);
     }
     node.children.forEach(addSizes);
   })(tree);

@@ -1,10 +1,10 @@
 import { WorkCards } from "@/components/sections/WorkCards";
 import { TextLink } from "@/components/TextLink/TextLink";
-import { getPublishedWork } from "@/lib/work";
+import { getCases } from "@/lib/work";
 
 /** Home page preview of the published cases. The cards come from Keystatic (Work), in Order. */
 export async function SelectedWork() {
-  const cases = await getPublishedWork();
+  const cases = await getCases();
   if (cases.length === 0) return null;
 
   return (

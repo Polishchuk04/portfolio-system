@@ -7,6 +7,8 @@ import { collection, config, fields } from "@keystatic/core";
 const useGitHub =
   process.env.NODE_ENV === "production" || process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB === "1";
 
+export const githubRepo = "Polishchuk04/portfolio-system";
+
 const slugPattern = {
   regex: /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
   message: "Use only lowercase Latin letters, digits and hyphens, e.g. food-delivery-app.",
@@ -14,7 +16,7 @@ const slugPattern = {
 
 export default config({
   storage: useGitHub
-    ? { kind: "github", repo: "Polishchuk04/portfolio-system" }
+    ? { kind: "github", repo: githubRepo }
     : { kind: "local" },
   ui: {
     brand: { name: "Portfolio admin" },
@@ -28,6 +30,8 @@ export default config({
       // Document in the centre, the rest of the fields in the sidebar.
       entryLayout: "content",
       columns: ["order", "draft"],
+      // "Preview" button of an entry. Only with GitHub storage: the preview checks the GitHub sign-in.
+      previewUrl: useGitHub ? "/preview/start?slug={slug}" : undefined,
       schema: {
         title: fields.slug({
           name: {

@@ -4,10 +4,13 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { createReader } from "@keystatic/core/reader";
+import { createGitHubReader } from "@keystatic/core/reader/github";
 import { imageSize } from "image-size";
 import { cacheTag } from "next/cache";
 
-import keystaticConfig from "../../keystatic.config";
+import { getMainCommit, getPreviewToken, readRepoFile } from "@/lib/preview";
+
+import keystaticConfig, { githubRepo } from "../../keystatic.config";
 
 /** Cache tag of everything read from the Work collection. */
 export const workTag = "work";
@@ -15,7 +18,13 @@ export const workTag = "work";
 const reader = createReader(process.cwd(), keystaticConfig);
 
 /** An image from `public/` with its real size, as `next/image` needs it. */
-export type WorkImage = { src: string; width: number; height: number };
+export type WorkImage = {
+  src: string;
+  width: number;
+  height: number;
+  /** Set in preview: the image optimizer cannot read it, as it has no sign-in cookie. */
+  unoptimized?: boolean;
+};
 
 export type WorkSummary = {
   slug: string;
@@ -29,7 +38,9 @@ export type WorkSummary = {
   coverAlt: string;
 };
 
-export type WorkCase = WorkSummary & {
+export type WorkCase = Omit<WorkSummary, "cover"> & {
+  /** `null` only in preview, for a draft that has no cover yet. */
+  cover: WorkImage | null;
   /** Optional extra sentence of the case header. */
   caseIntro: string;
   ogImage: WorkImage | null;
@@ -45,10 +56,33 @@ export function readImage(src: string): WorkImage {
   return { src, width, height };
 }
 
+/** Where the content comes from: the deployed files, or `main` on GitHub in preview. */
+type Source = { reader: Pick<typeof reader, "collections">; image: (src: string) => Promise<WorkImage> };
+
+const deployed: Source = { reader, image: async (src) => readImage(src) };
+
+/** The source of the current preview, or `null` outside preview. Never cached between requests. */
+async function previewSource(): Promise<Source | null> {
+  const token = await getPreviewToken();
+  if (!token) return null;
+  const commit = await getMainCommit(token);
+
+  return {
+    reader: createGitHubReader(keystaticConfig, { repo: githubRepo, token, ref: commit }),
+    async image(src) {
+      const file = await readRepoFile(`public${src}`, commit, token);
+      if (!file) throw new Error(`Preview: no image ${src}.`);
+      const { width, height } = imageSize(file);
+      // Served by app/preview/image, which checks the sign-in again.
+      const path = src.split("/").map(encodeURIComponent).join("/");
+      return { src: `/preview/image/${commit}${path}`, width, height, unoptimized: true };
+    },
+  };
+}
+
 type Entry = NonNullable<Awaited<ReturnType<typeof reader.collections.work.read>>>;
 
-function summarize(slug: string, entry: Entry): WorkSummary {
-  if (!entry.coverImage) throw new Error(`Work "${slug}" is published but has no cover image.`);
+function fields(slug: string, entry: Entry) {
   return {
     slug,
     title: entry.title,
@@ -57,8 +91,46 @@ function summarize(slug: string, entry: Entry): WorkSummary {
     order: entry.order,
     tags: entry.tags,
     shortDescription: entry.shortDescription,
-    cover: readImage(entry.coverImage),
     coverAlt: entry.coverAlt,
+  };
+}
+
+async function list(source: Source, { drafts }: { drafts: boolean }): Promise<WorkSummary[]> {
+  const entries = await source.reader.collections.work.all();
+  const cases = await Promise.all(
+    entries
+      .filter(({ entry }) => drafts || !entry.draft)
+      .map(async ({ slug, entry }) => {
+        if (!entry.coverImage) {
+          // A card needs a cover: an unfinished draft stays out of the lists.
+          if (entry.draft) return null;
+          throw new Error(`Work "${slug}" is published but has no cover image.`);
+        }
+        return { ...fields(slug, entry), cover: await source.image(entry.coverImage) };
+      }),
+  );
+  return cases.filter((item) => item !== null).sort((a, b) => a.order - b.order);
+}
+
+async function one(source: Source, slug: string, { drafts }: { drafts: boolean }): Promise<WorkCase | null> {
+  const entry = await source.reader.collections.work.read(slug);
+  if (!entry || (entry.draft && !drafts)) return null;
+  if (!entry.coverImage && !entry.draft) throw new Error(`Work "${slug}" is published but has no cover image.`);
+
+  const { node } = await entry.caseStudy();
+  const bodyImages: Record<string, WorkImage> = {};
+  for (const child of node.walk()) {
+    const src = child.type === "image" ? child.attributes.src : null;
+    if (typeof src === "string" && !(src in bodyImages)) bodyImages[src] = await source.image(src);
+  }
+
+  return {
+    ...fields(slug, entry),
+    cover: entry.coverImage ? await source.image(entry.coverImage) : null,
+    caseIntro: entry.caseIntro,
+    ogImage: entry.ogImage ? await source.image(entry.ogImage) : null,
+    body: JSON.stringify(node),
+    bodyImages,
   };
 }
 
@@ -69,11 +141,7 @@ export async function getPublishedWork(): Promise<WorkSummary[]> {
   "use cache";
   cacheTag(workTag);
 
-  const entries = await reader.collections.work.all();
-  return entries
-    .filter(({ entry }) => !entry.draft)
-    .map(({ slug, entry }) => summarize(slug, entry))
-    .sort((a, b) => a.order - b.order);
+  return list(deployed, { drafts: false });
 }
 
 /** One published case with its body, or `null` for an unknown slug or a draft. */
@@ -81,21 +149,17 @@ export async function getWork(slug: string): Promise<WorkCase | null> {
   "use cache";
   cacheTag(workTag);
 
-  const entry = await reader.collections.work.read(slug);
-  if (!entry || entry.draft) return null;
+  return one(deployed, slug, { drafts: false });
+}
 
-  const { node } = await entry.caseStudy();
-  const bodyImages: Record<string, WorkImage> = {};
-  for (const child of node.walk()) {
-    const src = child.type === "image" ? child.attributes.src : null;
-    if (typeof src === "string" && !(src in bodyImages)) bodyImages[src] = readImage(src);
-  }
+/** What a page shows: the published cases, or in preview every case as it is in `main`, drafts too. */
+export async function getCases(): Promise<WorkSummary[]> {
+  const preview = await previewSource();
+  return preview ? list(preview, { drafts: true }) : getPublishedWork();
+}
 
-  return {
-    ...summarize(slug, entry),
-    caseIntro: entry.caseIntro,
-    ogImage: entry.ogImage ? readImage(entry.ogImage) : null,
-    body: JSON.stringify(node),
-    bodyImages,
-  };
+/** The case a page shows: the published one, or in preview the one in `main`, draft or not. */
+export async function getCase(slug: string): Promise<WorkCase | null> {
+  const preview = await previewSource();
+  return preview ? one(preview, slug, { drafts: true }) : getWork(slug);
 }

@@ -12,6 +12,10 @@ export function proxy(request: NextRequest) {
   const slug = request.nextUrl.pathname.split("/")[2];
   if (published.includes(slug)) return NextResponse.next();
 
+  // Draft Mode (preview): the page itself checks the GitHub sign-in and shows the draft only to an
+  // editor. A forged cookie gets the published content only.
+  if (request.cookies.has("__prerender_bypass")) return NextResponse.next();
+
   // A path that matches no route: Next.js answers it with the site 404 page and status 404.
   return NextResponse.rewrite(new URL("/work-not-found", request.url));
 }

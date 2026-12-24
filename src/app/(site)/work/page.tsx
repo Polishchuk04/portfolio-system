@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { WorkCards } from "@/components/sections/WorkCards";
 import { pageMetadata } from "@/lib/metadata";
-import { getPublishedWork } from "@/lib/work";
+import { getCases } from "@/lib/work";
 
 export const metadata: Metadata = pageMetadata({
   title: "Work — Vladyslava Polishchuk",
@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function WorkPage() {
-  const cases = await getPublishedWork();
+  const cases = await getCases();
 
   return (
     <main className="pt-layout-hero-top pb-layout-section-gap">

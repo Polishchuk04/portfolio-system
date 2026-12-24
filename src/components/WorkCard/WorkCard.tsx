@@ -8,7 +8,7 @@ type WorkCardProps = {
   /** Where the card leads, usually the project page. Without it the card is not a link. */
   href?: ComponentProps<typeof Link>["href"];
   /** Cover image with its real size. It fills a 4:3 frame (`object-cover`): slightly different proportions are trimmed at the edges, never stretched. A static import fits. */
-  cover: { src: string; width: number; height: number };
+  cover: { src: string; width: number; height: number; unoptimized?: boolean };
   /** Describes the cover for screen readers. Empty (default) marks the cover as decorative. */
   coverAlt?: string;
   /** Project name. */
@@ -90,6 +90,7 @@ export function WorkCard({
         width={cover.width}
         height={cover.height}
         alt={coverAlt}
+        unoptimized={cover.unoptimized}
         sizes="(max-width: 1023px) 100vw, 33vw"
         className="aspect-case-cover w-full rounded-card border border-line bg-surface object-cover"
       />

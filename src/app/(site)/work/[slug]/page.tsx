@@ -6,7 +6,7 @@ import { CaseBody } from "@/components/sections/CaseBody";
 import { WorkCards } from "@/components/sections/WorkCards";
 import { TextLink } from "@/components/TextLink/TextLink";
 import { pageMetadata } from "@/lib/metadata";
-import { getPublishedWork, getWork } from "@/lib/work";
+import { getCase, getCases, getPublishedWork } from "@/lib/work";
 
 // The page must answer a draft or an unknown address with a real 404 status. A Suspense boundary
 // around `params` would flush the page first (status 200), so the instant-navigation check is off.
@@ -20,7 +20,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const work = await getWork(slug);
+  const work = await getCase(slug);
   if (!work) notFound();
 
   // Without an OG image in Keystatic the case is shared with the site's default one.
@@ -36,12 +36,12 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
 
 export default async function WorkCasePage({ params }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
-  const work = await getWork(slug);
+  const work = await getCase(slug);
   // A draft or an unknown address: the same 404 as any missing page.
   if (!work) notFound();
 
   const [name, ...kind] = work.title.split(" — ");
-  const others = (await getPublishedWork()).filter((item) => item.slug !== work.slug);
+  const others = (await getCases()).filter((item) => item.slug !== work.slug);
 
   return (
     <main className="pt-layout-hero-top pb-layout-section-gap">
@@ -89,15 +89,18 @@ export default async function WorkCasePage({ params }: PageProps<"/work/[slug]">
           </header>
 
           {/* The cover is the largest image above the fold, so it is preloaded. It keeps its own proportions. */}
-          <Image
-            src={work.cover.src}
-            width={work.cover.width}
-            height={work.cover.height}
-            alt={work.coverAlt}
-            preload
-            sizes="(min-width: 1440px) 628px, (min-width: 1280px) 44vw, (min-width: 1024px) 36vw, calc(100vw - 48px)"
-            className="order-first h-auto w-full self-start rounded-card border border-line lg:order-none lg:col-span-5 xl:col-span-6"
-          />
+          {work.cover ? (
+            <Image
+              src={work.cover.src}
+              width={work.cover.width}
+              height={work.cover.height}
+              alt={work.coverAlt}
+              unoptimized={work.cover.unoptimized}
+              preload
+              sizes="(min-width: 1440px) 628px, (min-width: 1280px) 44vw, (min-width: 1024px) 36vw, calc(100vw - 48px)"
+              className="order-first h-auto w-full self-start rounded-card border border-line lg:order-none lg:col-span-5 xl:col-span-6"
+            />
+          ) : null}
         </div>
 
         <div className="mt-8">

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
+import { PreviewBanner } from "@/components/sections/PreviewBanner";
 import { pageMetadata, siteUrl } from "@/lib/metadata";
 
 import { SiteShell } from "../site-shell";
@@ -15,5 +17,10 @@ export const metadata: Metadata = {
 };
 
 export default function SiteLayout({ children }: LayoutProps<"/">) {
-  return <SiteShell>{children}</SiteShell>;
+  const banner = (
+    <Suspense fallback={null}>
+      <PreviewBanner />
+    </Suspense>
+  );
+  return <SiteShell banner={banner}>{children}</SiteShell>;
 }

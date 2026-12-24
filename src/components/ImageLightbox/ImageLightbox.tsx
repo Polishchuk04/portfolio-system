@@ -7,7 +7,7 @@ import { Button } from "@/components/Button/Button";
 
 export type ImageLightboxProps = {
   /** Image with its real size; a static import fits. */
-  image: { src: string; width: number; height: number };
+  image: { src: string; width: number; height: number; unoptimized?: boolean };
   /** Text alternative; also names the trigger button and the dialog. */
   alt: string;
   /** `sizes` of the inline image; the full screen view always uses `100vw`. */
@@ -41,6 +41,7 @@ export function ImageLightbox({ image, alt, sizes }: ImageLightboxProps) {
           width={image.width}
           height={image.height}
           alt={alt}
+          unoptimized={image.unoptimized}
           sizes={sizes}
           className="h-auto w-full rounded-card"
         />
@@ -66,6 +67,7 @@ export function ImageLightbox({ image, alt, sizes }: ImageLightboxProps) {
             width={image.width}
             height={image.height}
             alt={alt}
+            unoptimized={image.unoptimized}
             sizes="100vw"
             className="mx-auto h-auto max-w-full"
           />
