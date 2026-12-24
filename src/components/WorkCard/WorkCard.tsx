@@ -24,7 +24,7 @@ type WorkCardProps = {
   /** Level of the title: 3 under a level 2 section heading (default), 2 directly under the page heading. */
   headingLevel?: 2 | 3;
   /**
-   * `detailed` is a framed card: the first tag and the year above the title, the role at the bottom under
+   * `detailed` is a framed card: all tags and the year above the title, the role at the bottom under
    * a divider. The title link is the same in both variants.
    */
   variant?: "default" | "detailed";
@@ -58,8 +58,8 @@ export function WorkCard({
   const linked = href !== undefined;
   const overlineId = useId();
   const detailed = variant === "detailed";
-  // The first tag is the category. The other tags are left out: they repeat the role or the kind.
-  const overline = [tags[0], year].filter(Boolean).join(" · ");
+  // All tags, the category first, then the year. A long line wraps.
+  const overline = [...tags, year].filter(Boolean).join(" · ");
   const describedBy = detailed ? `${overlineId} ${descriptionId} ${metaId}` : `${descriptionId} ${metaId}`;
 
   // The detailed card is framed; its link (title and arrow) looks and behaves as in the default card.
