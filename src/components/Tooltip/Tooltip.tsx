@@ -186,8 +186,8 @@ export function Tooltip({ id, text, position = "fixed", inset = false, fill = fa
       <span
         className={
           point
-            ? `pointer-events-none fixed z-20 transition-opacity motion-reduce:transition-none ${visibility}`
-            : `absolute top-full left-1/2 z-20 -translate-x-1/2 pt-3 ${inset ? "-mt-4" : "-mt-2"} transition-all motion-reduce:transition-none ${visibility}`
+            ? `pointer-events-none fixed z-20 transition-opacity ${visibility}`
+            : `absolute top-full left-1/2 z-20 -translate-x-1/2 pt-3 ${inset ? "-mt-4" : "-mt-2"} transition-all ${visibility}`
         }
         style={point ? { left: point.left, top: point.top } : undefined}
       >

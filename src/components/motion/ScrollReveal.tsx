@@ -67,6 +67,8 @@ export function ScrollReveal({ children }: { children: ReactNode }) {
             const move = Boolean(context.conditions?.motion);
 
             for (const { element, key, delay } of waiting) {
+              // Switching the setting runs this again: what has already appeared stays as it is.
+              if (shown.has(key)) continue;
               const kind = element.dataset.reveal;
               const timeline = gsap.timeline({
                 delay,
