@@ -34,7 +34,7 @@ const base =
   "inline-flex items-center justify-center gap-2 rounded-control border text-center font-sans text-body focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 const variants = {
-  primary: "border-accent bg-accent text-canvas outline-accent transition-colors hover:accent-darkened",
+  primary: "border-accent bg-accent text-canvas outline-accent hover:accent-darkened",
   secondary: "border-accent text-accent hover:bg-surface",
 };
 
@@ -69,7 +69,7 @@ export function Button({
   // A disabled control wins over loading; both block the action.
   const inProgress = loading && !disabled;
   const blocked = disabled || inProgress;
-  const state = disabled ? disabledClasses : inProgress ? loadingClasses[variant] : `cursor-pointer ${variants[variant]}`;
+  const state = disabled ? disabledClasses : inProgress ? loadingClasses[variant] : `cursor-pointer transition-states active:opacity-80 ${variants[variant]}`;
   const classes = `${base} ${sizes[size]} ${state} ${fullWidth ? "w-full md:w-auto" : ""}`;
   const label = inProgress ? loadingLabel : children;
   const describedBy =

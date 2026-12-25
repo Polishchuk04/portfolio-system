@@ -43,14 +43,14 @@ export function CopyEmail() {
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <a
           href={`mailto:${contactEmail}`}
-          className="inline-flex min-h-12 items-center break-all rounded-control text-card-title underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-canvas active:opacity-80"
+          className="inline-flex min-h-12 items-center break-all rounded-control text-card-title underline underline-offset-4 transition-states hover:decoration-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-canvas active:opacity-80"
         >
           {contactEmail}
         </a>
         <button
           type="button"
           onClick={copy}
-          className="inline-flex min-h-12 items-center gap-2 rounded-control border border-canvas/40 px-4 text-body hover:border-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-canvas active:opacity-80"
+          className="inline-flex min-h-12 items-center gap-2 rounded-control border border-canvas/40 px-4 text-body transition-states hover:border-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-canvas active:opacity-80"
         >
           {state === "copied" ? (
             <svg {...iconProps}>

@@ -36,9 +36,9 @@ Set `arrow` by where the link leads, not by taste. The arrow is the same size in
 ## States
 
 - **Default**: `accent`, no underline.
-- **Hover**: thin underline under the label only; the arrow grows slightly, as the icon of "Download CV" does.
+- **Hover**: a thin underline fades in under the label only (200ms); the arrow grows slightly, as the icon of "Download CV" does.
 - **Pressed**: fades briefly (`opacity-80`, text contrast stays above 4.5:1).
-- **Focus** (keyboard): an `accent` outline; the arrow grows too. With reduced motion, it changes size without animation. A disabled link never moves.
+- **Focus** (keyboard): an `accent` outline, shown at once; the arrow grows too. With reduced motion the arrow keeps its size; color and opacity still change. A disabled link has no transition and never moves.
 - **Disabled**: `ink-muted` (`line` in the light tone), "not allowed" cursor, Tooltip with the reason; focusable, announced as a disabled link.
 - **Light tone**: the same states in `canvas`; the focus outline is `canvas`.
 

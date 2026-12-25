@@ -46,9 +46,10 @@ Design decision: the secondary button is burgundy (`accent`) in both text and bo
 ## States
 
 - **Default**: as described in Variants.
-- **Hover**: primary darkens `accent` by 20% (`accent-darkened` utility in `globals.css`, not a separate color token), with a smooth color transition; secondary gets a `surface` fill.
-- **Focus** (keyboard): an `accent` outline around the control. Press Tab in the preview to see it.
-- **Disabled**: `surface` fill, dashed `ink-muted` border, label in `ink-muted`, explanation below. The control uses `aria-disabled`, not the `disabled` attribute, so it stays in the Tab order and the explanation is announced through `aria-describedby`. Clicks, Enter, Space and form submission are blocked. A disabled link has no `href`, so it cannot be opened in a new tab either. Nothing inside a disabled Button moves on hover, icons included.
+- **Hover**: primary darkens `accent` by 20% (`accent-darkened` utility in `globals.css`, not a separate color token), secondary gets a `surface` fill. Both change over 200ms.
+- **Pressed** (`:active`): the button fades while pressed (`opacity-80`). Nothing moves.
+- **Focus** (keyboard): an `accent` outline around the control, shown at once, without a transition. Press Tab in the preview to see it.
+- **Disabled**: `surface` fill, dashed `ink-muted` border, label in `ink-muted`, explanation below. The control uses `aria-disabled`, not the `disabled` attribute, so it stays in the Tab order and the explanation is announced through `aria-describedby`. Clicks, Enter, Space and form submission are blocked. A disabled link has no `href`, so it cannot be opened in a new tab either. Nothing inside a disabled Button moves on hover, icons included, and it has no transition or pressed state; the same while loading.
 
 - **Loading**: same fill, border and label colors as default, so nothing flashes; the cursor shows progress and there is no hover change. The control uses `aria-disabled` and `aria-busy`, stays focusable, and ignores clicks, Enter, Space and form submission. Pair it with a `role="status"` line that announces the action, as Contact does. If `disabled` is also set, the disabled state wins.
 

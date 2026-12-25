@@ -40,14 +40,14 @@ const downloadIcon = (
   // The arrow grows on hover and keyboard focus of the nearest `group`, if there is one.
   <svg
     {...iconProps}
-    className={`${iconProps.className} transition-transform group-hover:scale-125 group-focus-within:scale-125 motion-reduce:transition-none`}
+    className={`${iconProps.className} transition-transform duration-200 motion-safe:group-hover:scale-125 motion-safe:group-focus-within:scale-125`}
   >
     <path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 14h10" />
   </svg>
 );
 
 // Short press feedback, mainly for touch screens, where there is no hover.
-const pressed = "active:opacity-80";
+const pressed = "transition-states active:opacity-80";
 
 const focusRing =
   "rounded-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
@@ -96,7 +96,7 @@ export function Navigation({ active, cvHref = "/cv.pdf", unavailable = [], hidde
         Vladyslava Polishchuk
       </Link>
 
-      <span className={`lg:hidden ${pressed}`}>
+      <span className="lg:hidden">
         <Button
           ref={toggleRef}
           variant="secondary"
@@ -144,7 +144,7 @@ export function Navigation({ active, cvHref = "/cv.pdf", unavailable = [], hidde
                     href={item.href}
                     aria-current={current ? "page" : undefined}
                     onClick={() => setOpen(false)}
-                    className={`inline-flex min-h-12 items-center px-3 text-body text-accent decoration-1 underline-offset-8 hover:underline ${pressed} ${focusRing} ${current ? "underline" : ""}`}
+                    className={`inline-flex min-h-12 items-center px-3 text-body text-accent underline decoration-1 underline-offset-8 ${pressed} ${focusRing} ${current ? "decoration-current" : "decoration-transparent hover:decoration-current"}`}
                   >
                     {item.label}
                   </Link>
@@ -175,7 +175,7 @@ export function Navigation({ active, cvHref = "/cv.pdf", unavailable = [], hidde
             href={cvHref}
             download
             onClick={() => setOpen(false)}
-            className={`group flex min-h-12 items-center justify-between gap-4 text-body text-accent decoration-1 underline-offset-8 hover:underline ${pressed} ${focusRing}`}
+            className={`group flex min-h-12 items-center justify-between gap-4 text-body text-accent underline decoration-transparent decoration-1 underline-offset-8 hover:decoration-current ${pressed} ${focusRing}`}
           >
             Download CV
             {downloadIcon}
@@ -184,7 +184,7 @@ export function Navigation({ active, cvHref = "/cv.pdf", unavailable = [], hidde
         </div>
 
         {/* `group` drives the icon animation, so only the available button has it. */}
-        <span className={`hidden lg:inline-flex ${cvHref === null ? "" : `group ${pressed}`}`}>
+        <span className={`hidden lg:inline-flex ${cvHref === null ? "" : "group"}`}>
           {cvHref === null ? (
             <Tooltip id={`${panelId}-cv`} text="Coming soon">
               {/* Empty reason: the hint explains it, without a caption under the button. */}

@@ -49,8 +49,9 @@ The width follows the container. Two tones:
 ## States
 
 - **Default**: `surface` fill and `ink-muted` border (`neutral`); `canvas` fill and `accent` border (`accent`).
-- **Hover**: the border turns `accent`, as in `Button` (`neutral`); the `accent` tone adds a thin inner line of `accent` at 85% (no fill change, no glow). A disabled or invalid field does not change.
+- **Hover**: the border turns `accent`, as in `Button` (`neutral`); the `accent` tone adds a thin inner line of `accent` at 85% (no fill change, no glow). A disabled or invalid field does not change. The hover change takes 200ms.
 - **Focus**: a single `accent` frame on the edge of the field (3px for `neutral`, 2px for `accent`) with a soft `accent` glow around it (`accent-glow` utility in `globals.css`). The field does not change size. On an invalid field the frame replaces the `danger` border; the message stays. Click the field or press Tab to see it.
+- **Focus is never animated**: the frame and glow appear at once. A text field needs no separate pressed state: pressing it gives it focus.
 - **Focus on an invalid field** keeps the error message and icon, so the error does not rely on the border color.
 - **Filled**: the value is shown in `ink`. Type in the field or use the "value" control.
 - **Error**: `danger` border, an icon and the message in `danger` under the field. The input gets `aria-invalid` and is linked to the message with `aria-describedby`. The border stays `danger` on hover.

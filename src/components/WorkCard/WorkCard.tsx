@@ -65,8 +65,8 @@ export function WorkCard({
   // The detailed card is framed; its link (title and arrow) looks and behaves as in the default card.
   const frame = detailed ? "border border-line p-4" : "";
   // `pr-4` leaves room for the hover growth, so the arrow of a wrapped title stays inside the card.
-  const titleRow = `flex items-center gap-2 self-start pr-4 ${linked ? "group/title origin-left text-accent transition-transform hover:scale-105 group-focus-visible:scale-105 motion-reduce:transition-none" : "text-ink"}`;
-  const underline = linked ? "decoration-1 underline-offset-8 group-hover/title:underline group-focus-visible:underline" : "";
+  const titleRow = `flex items-center gap-2 self-start pr-4 ${linked ? "group/title origin-left text-accent transition-transform duration-200 motion-safe:hover:scale-105 motion-safe:group-focus-visible:scale-105" : "text-ink"}`;
+  const underline = linked ? "transition-states underline decoration-transparent decoration-1 underline-offset-8 group-hover/title:decoration-current group-focus-visible:decoration-current" : "";
   const arrow = linked ? (
     <svg
       aria-hidden="true"
@@ -76,7 +76,7 @@ export function WorkCard({
       strokeWidth="1.5"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="size-4 shrink-0 origin-left transition-transform group-hover/title:scale-125 group-focus-visible:scale-125 motion-reduce:transition-none"
+      className="size-4 shrink-0 origin-left transition-transform duration-200 motion-safe:group-hover/title:scale-125 motion-safe:group-focus-visible:scale-125"
     >
       <path d="M4 12 12 4M5 4h7v7" />
     </svg>
@@ -159,7 +159,7 @@ export function WorkCard({
       href={href}
       aria-labelledby={titleId}
       aria-describedby={describedBy}
-      className={`group flex h-full flex-col gap-3 rounded-card font-sans focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${frame}`}
+      className={`group flex h-full flex-col gap-3 rounded-card font-sans transition-states active:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${frame}`}
     >
       {content}
     </Link>

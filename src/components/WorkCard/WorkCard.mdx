@@ -42,8 +42,9 @@ The width follows the container.
 
 - **Default**: no frame, fill or shadow.
 - **Default** (with `href`): the title and the small up-right arrow next to it are `accent`.
-- **Hover on the title row (not the rest of the card) and keyboard focus on the card**: the title row (title and arrow) grows slightly (`scale-105`), the title gets a thin underline, and the arrow grows more (`scale-125`, from its left edge, so it never overlaps the text), like the arrow of `TextLink`. The row grows from the left, so the text stays in its place, and the change does not rely on color alone. With reduced motion nothing moves.
-- **Focus** (keyboard): an `accent` outline around the whole card. Press Tab in the preview to see it.
+- **Hover on the title row (not the rest of the card) and keyboard focus on the card**: the title row (title and arrow) grows slightly (`scale-105`), the title gets a thin underline, and the arrow grows more (`scale-125`, from its left edge, so it never overlaps the text), like the arrow of `TextLink`. The row grows from the left, so the text stays in its place, and the change does not rely on color alone. Growth takes 200ms and the underline fades in. With reduced motion nothing grows; the underline still fades.
+- **Pressed** (`:active`): the whole card fades while pressed (`opacity-80`), also on touch screens, where there is no hover.
+- **Focus** (keyboard): an `accent` outline around the whole card, shown at once. Press Tab in the preview to see it.
 - **Disabled** (no `href`): the cover and title keep their colors; no accent color, arrow, underline or growth. The cursor is "not allowed", and a Tooltip in `cursor` mode appears next to a resting mouse pointer over any part of the card, and under the card on keyboard focus or tap. The card is a focusable group with `aria-disabled`, not a link. In Storybook, use the `disabled` control.
 
 ## Accessibility

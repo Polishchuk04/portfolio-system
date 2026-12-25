@@ -91,7 +91,7 @@ export function TextLink({
   const grownArrow = mark && (
     <span
       aria-hidden="true"
-      className={`${icon ? "flex " : ""}transition-transform group-hover:scale-125 group-focus-within:scale-125 motion-reduce:transition-none`}
+      className={`${icon ? "flex " : ""}transition-transform duration-200 motion-safe:group-hover:scale-125 motion-safe:group-focus-within:scale-125`}
     >
       {mark}
     </span>
@@ -120,11 +120,11 @@ export function TextLink({
       href={href}
       {...(current && { "aria-current": "page" as const })}
       {...(external && { target: "_blank", rel: "noopener noreferrer" })}
-      className={`group ${box} ${tones[tone].link} active:opacity-80`}
+      className={`group ${box} ${tones[tone].link} transition-states active:opacity-80`}
     >
       {/* Only the label is underlined; the arrow grows, like the icon of "Download CV". */}
       {back ? grownArrow : null}
-      <span className="underline-offset-8 group-hover:underline">{children}</span>
+      <span className="transition-states underline decoration-transparent underline-offset-8 group-hover:decoration-current">{children}</span>
       {back ? null : grownArrow}
     </Link>
   );
