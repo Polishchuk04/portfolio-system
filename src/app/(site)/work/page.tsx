@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { Words } from "@/components/motion/Words";
 import { WorkCards } from "@/components/sections/WorkCards";
 import { pageMetadata } from "@/lib/metadata";
@@ -25,7 +26,9 @@ export default async function WorkPage() {
       </h1>
       <div className="mt-8">
         {cases.length > 0 ? (
-          <WorkCards cases={cases} headingLevel={2} />
+          <ScrollReveal>
+            <WorkCards cases={cases} headingLevel={2} reveal="page" />
+          </ScrollReveal>
         ) : (
           <p className="text-body text-ink-muted">No case studies are published yet.</p>
         )}

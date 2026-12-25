@@ -24,7 +24,7 @@ export async function SelectedWork() {
         </div>
       </div>
       <div className="mt-8">
-        <WorkCards cases={cases.slice(0, 3)} />
+        <WorkCards cases={cases.slice(0, 3)} reveal="scroll" />
       </div>
     </section>
   );

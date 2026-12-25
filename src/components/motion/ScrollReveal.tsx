@@ -26,7 +26,8 @@ function startOf(element: HTMLElement) {
  * - `text`: rises and fades in (lines marked `data-reveal-line` inside it are drawn);
  * - `words`: a heading whose words (`RevealWords`) come one after another;
  * - `line`: drawn from left to right;
- * - `image`: opens from a slightly smaller frame.
+ * - `image`: opens from a slightly smaller frame;
+ * - `card`: a case card, 600ms, the next one in the row 100ms later.
  * Elements side by side appear in turn. What is already on screen is left alone, so nothing blinks,
  * and without JavaScript everything is simply visible. This wrapper adds no box of its own.
  */
@@ -56,7 +57,7 @@ export function ScrollReveal({ children }: { children: ReactNode }) {
               other.element.parentElement === element.parentElement &&
               Math.abs(other.element.getBoundingClientRect().top - top) < 4,
           ).length;
-          waiting.push({ element, key, delay: inRow * 0.25 });
+          waiting.push({ element, key, delay: inRow * (element.dataset.reveal === "card" ? 0.1 : 0.25) });
         });
 
         gsap.matchMedia().add(
@@ -78,7 +79,15 @@ export function ScrollReveal({ children }: { children: ReactNode }) {
                 },
               });
 
-              if (kind === "words") {
+              if (kind === "card") {
+                // An explicit end: a CSS animation may still be running on a card of the Work page.
+                timeline.fromTo(
+                  element,
+                  { opacity: 0, y: move ? 32 : 0 },
+                  // A gentler slow-down than the other blocks: the cards are large.
+                  { opacity: 1, y: 0, duration: 0.6, ease: "sine.out", clearProps: "opacity,transform" },
+                );
+              } else if (kind === "words") {
                 timeline.from(element.querySelectorAll("[data-reveal-word]"), {
                   opacity: 0,
                   y: move ? 48 : 0,

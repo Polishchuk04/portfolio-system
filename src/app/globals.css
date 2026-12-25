@@ -133,6 +133,15 @@
   --intro-gap: 50ms;
 }
 
+/* Картки на /work: 600 мс, кожна наступна на 100 мс пізніше. */
+[data-intro="card"] {
+  --intro-start: 200ms;
+
+  animation-duration: 600ms;
+  /* Як sine.out у ScrollReveal: картки великі, тож сповільнення мʼякше. */
+  animation-timing-function: cubic-bezier(0.39, 0.575, 0.565, 1);
+}
+
 [data-intro="image"] {
   --intro-start: 200ms;
   animation-duration: 800ms;
