@@ -147,10 +147,11 @@
 - Reduced motion: прибирай переміщення, масштабування й паралакс; проявлення (opacity) і crossfade лишаються.
 - Поява не повинна погіршувати LCP і CLS; початковий PageSpeed: Performance 100 (Mobile і Desktop), LCP 1,7 с / 0,2 с, CLS 0.
 - Мікровзаємодії: 200 мс, утиліти `transition-states` (колір, фон, межа, підкреслення, прозорість) і `transition-field` у `globals.css`; контур фокуса без переходу; pressed — `active:opacity-80` (не дублюй на обгортці); масштаб лише з `motion-safe:`; disabled і loading без переходів. Не став `transition-colors`: він анімує й контур.
+- Перехід між сторінками: React `ViewTransition` у `components/motion/PageCrossfade.tsx` (лише `(site)` layout), crossfade всього екрана 200 мс без зсувів, лишається з reduced motion; GSAP для цього не використовуй. «Назад»/«вперед» браузера React не анімує.
 - Зміна мікровзаємодії компонента означає оновлення Storybook (історія й MDX).
 - Перший екран: елементи позначаються `data-intro="word|text|action|image"` і за потреби `data-intro-step="1…6"`; заголовок по словах — серверний `components/motion/Words.tsx` (`start` — скільки слів було перед шматком). Таймінги лише в `globals.css`; на Contact швидший темп (`data-intro-pace="fast"` на `main`, близько 1 с). Фото й обкладинки лише проявляються (без розкриття згори вниз: рішення власниці).
 - Поява при скролі: `components/motion/ScrollReveal.tsx` (GSAP + ScrollTrigger, 600–800 мс, без паралаксу, кожен елемент один раз за відвідування). Позначаються окремі елементи, не секції: `data-reveal="text|words|line|image"` (заголовок `words` — з серверним `RevealWords`), `data-reveal-line` — лінія всередині блоку. Елементи в одному ряду йдуть по черзі; видимі при відкритті не чіпаються. Картки кейсів на головній і `/work` (проп `reveal` у `WorkCards`): 600 мс, інтервал 100 мс; на `/work` видимі одразу картки грає CSS (`data-intro="card"`), бо GSAP запізнюється. Other work у кейсі без появи.
-- Стан: GSAP підключено, зроблено появу першого екрана, блоків при скролі, карток і мікровзаємодії; crossfade та загальну перевірку reduced motion ще не зроблено.
+- Стан: GSAP підключено, зроблено появу першого екрана, блоків при скролі, карток, мікровзаємодії та crossfade; загальну перевірку reduced motion ще не зроблено.
 
 ## Доступність
 

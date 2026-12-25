@@ -239,6 +239,20 @@
   }
 }
 
+/*
+ * Перехід між сторінками (components/motion/PageCrossfade): простий crossfade всього екрана, 200 мс,
+ * без руху, тож лишається й з reduced motion. Кліки під час переходу не губляться.
+ */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 200ms;
+}
+
 @layer base {
   body {
     @apply bg-canvas text-body text-ink;

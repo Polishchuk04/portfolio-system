@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
+import { PageCrossfade } from "@/components/motion/PageCrossfade";
 import { PreviewBanner } from "@/components/sections/PreviewBanner";
 import { pageMetadata, siteUrl } from "@/lib/metadata";
 
@@ -22,5 +23,13 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
       <PreviewBanner />
     </Suspense>
   );
-  return <SiteShell banner={banner}>{children}</SiteShell>;
+  return (
+    <SiteShell banner={banner}>
+      {children}
+      {/* The address of a case that is not prerendered is known only at request time. */}
+      <Suspense fallback={null}>
+        <PageCrossfade />
+      </Suspense>
+    </SiteShell>
+  );
 }
