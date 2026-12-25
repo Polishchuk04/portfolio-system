@@ -7,6 +7,7 @@
 ## Стек
 
 - Next.js 16.5.1 (App Router, `cacheComponents`), React 19.3.1, TypeScript 5.
+- GSAP (`gsap`, `@gsap/react`): анімації появи; правила в розділі «Анімації».
 - Keystatic (`@keystatic/core`, `@keystatic/next`): адмінка контенту; на живому сайті GitHub-режим, локально за замовчуванням local mode.
 - Tailwind CSS 4.3.3: токени в `@theme`, файлу `tailwind.config` немає.
 - Storybook 11 (`@storybook/nextjs-vite`, addon-docs, addon-a11y).
@@ -138,6 +139,16 @@
 - «Download CV» вмикається сам, коли зʼявиться `public/cv.pdf` (перевірка під час збірки).
 - Footer (секція `sections/Footer.tsx`, не компонент системи): смуга `accent` на всю ширину, текст `canvas`, без кнопок і закликів до співпраці. Три рівні колонки від 1024px: ліворуч імʼя (`text-brand font-normal`, колір `canvas`; посилання на `/`, верх головної, як імʼя в шапці; hover — підкреслення, фокус — контур `canvas`), посередині роль (`text-caption`, по центру сторінки), праворуч, до правого краю контенту, `About` → `/about`, `Contact` → `/contact` (`TextLink` `tone="light"` `arrow="none"`, без стрілок, у `nav` з `aria-label="Footer"`; посилання на відкриту сторінку має `aria-current="page"` через `current`, без зміни вигляду) і LinkedIn (`TextLink` `tone="light"`; адреса в `src/lib/profiles.ts`, спільна зі сторінкою Contact).
 
+## Анімації (ДЗ7)
+
+- Два інструменти: **GSAP** — анімації появи (перший екран кожної сторінки, поява при скролі, послідовна поява карток кейсів); **Tailwind** — мікровзаємодії (hover, focus, pressed тощо), без GSAP.
+- GSAP імпортуй лише з `src/lib/gsap.ts` (там реєструються `useGSAP` і `ScrollTrigger`), лише в клієнтських компонентах; анімації — через `useGSAP` зі `scope`. Офіційні скіли GSAP — `.agents/skills/gsap-*`.
+- Тривалості: поява 500–800 мс, мікровзаємодії 150–300 мс, увесь вихід першого екрана — до 1,5 с, crossfade між сторінками — близько 200 мс.
+- Reduced motion: прибирай переміщення, масштабування й паралакс; проявлення (opacity) і crossfade лишаються.
+- Поява не повинна погіршувати LCP і CLS; початковий PageSpeed: Performance 100 (Mobile і Desktop), LCP 1,7 с / 0,2 с, CLS 0.
+- Зміна мікровзаємодії компонента означає оновлення Storybook (історія й MDX).
+- Стан: GSAP підключено, анімації появи, crossfade та перевірку reduced motion ще не зроблено.
+
 ## Доступність
 
 - Контраст тексту не менше 4,5:1, індикатора фокусу не менше 3:1. Перевіряй у всіх робочих станах компонента (default, hover, pressed, focus, active, заповнене, error, відкрите меню, підказка), а не лише default; читабельність disabled теж.
@@ -178,6 +189,7 @@
 ## Шляхи
 
 - Сторінки й layout: `src/app/(site)/page.tsx`, `src/app/(site)/work/page.tsx`, `src/app/(site)/work/[slug]/page.tsx`, `src/app/(site)/about/page.tsx`, `src/app/(site)/contact/page.tsx`, `src/app/(site)/not-found.tsx` (404), `src/app/(site)/layout.tsx` (шапка, футер, обгортка через `src/app/site-shell.tsx`), `src/app/global-not-found.tsx`
+- GSAP і реєстрація плагінів: `src/lib/gsap.ts`
 - Server Function форми: `src/app/actions.ts`
 - Адмінка й превʼю: `keystatic.config.tsx`, `src/app/(keystatic)/`, `src/app/api/keystatic/[...params]/route.ts`, `src/app/preview/` (`start`, `exit`, `image`), `src/lib/preview.ts`, `src/lib/work.ts`, `src/components/sections/PreviewBanner.tsx`, `src/proxy.ts`
 - Токени й шрифти: `src/app/globals.css`, `src/app/fonts.ts`
