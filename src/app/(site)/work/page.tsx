@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { Words } from "@/components/motion/Words";
 import { WorkCards } from "@/components/sections/WorkCards";
 import { pageMetadata } from "@/lib/metadata";
 import { getCases } from "@/lib/work";
@@ -15,9 +16,12 @@ export default async function WorkPage() {
 
   return (
     <main className="pt-layout-hero-top pb-layout-section-gap">
-      <p className="text-caption uppercase text-ink-muted">Work</p>
+      <p data-intro="text" className="text-caption uppercase text-ink-muted">Work</p>
       <h1 className="mt-2 text-balance font-serif text-display font-normal text-accent">
-        Case studies, step by <em>step</em>
+        <Words>Case studies, step by</Words>{" "}
+        <em>
+          <Words start={4}>step</Words>
+        </em>
       </h1>
       <div className="mt-8">
         {cases.length > 0 ? (

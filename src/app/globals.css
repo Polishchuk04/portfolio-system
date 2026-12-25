@@ -103,6 +103,112 @@
   box-shadow: 0 0 8px 2px color-mix(in srgb, var(--color-accent) 22%, transparent);
 }
 
+/*
+ * Поява першого екрана: лише CSS, тож стартує з першим малюванням і не чекає на JavaScript.
+ * data-intro задає групу (word, text, action, image), data-intro-step — чергу всередині групи.
+ * Увесь вихід — до 1,5 с. Фото лише проявляються; reduced motion лишає тільки проявлення всюди.
+ */
+[data-intro] {
+  animation: intro-fade 600ms cubic-bezier(0.165, 0.84, 0.44, 1) backwards;
+  animation-delay: calc(var(--intro-start, 0ms) + var(--intro-step, 0) * var(--intro-gap, 100ms));
+}
+
+[data-intro="word"] {
+  --intro-gap: 50ms;
+}
+
+/* Другорядні елементи йдуть повільніше й мʼякше за слова заголовка. */
+[data-intro="text"],
+[data-intro="action"] {
+  animation-duration: 800ms;
+  animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+[data-intro="text"] {
+  --intro-start: 400ms;
+}
+
+[data-intro="action"] {
+  --intro-start: 600ms;
+  --intro-gap: 50ms;
+}
+
+[data-intro="image"] {
+  --intro-start: 200ms;
+  animation-duration: 800ms;
+}
+
+[data-intro-step="1"] {
+  --intro-step: 1;
+}
+
+[data-intro-step="2"] {
+  --intro-step: 2;
+}
+
+[data-intro-step="3"] {
+  --intro-step: 3;
+}
+
+[data-intro-step="4"] {
+  --intro-step: 4;
+}
+
+[data-intro-step="5"] {
+  --intro-step: 5;
+}
+
+[data-intro-step="6"] {
+  --intro-step: 6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-intro] {
+    animation-name: intro-rise;
+  }
+
+  [data-intro="word"] {
+    --intro-shift: calc(var(--spacing) * 12);
+  }
+
+  [data-intro="image"] {
+    animation-name: intro-fade;
+  }
+}
+
+/* Сторінка з формою (Contact): швидше, увесь вихід — близько 1 с. */
+[data-intro-pace="fast"] [data-intro="word"] {
+  --intro-gap: 40ms;
+
+  animation-duration: 500ms;
+}
+
+[data-intro-pace="fast"] [data-intro="text"] {
+  --intro-start: 200ms;
+  --intro-gap: 80ms;
+
+  animation-duration: 600ms;
+}
+
+[data-intro-pace="fast"] [data-intro="action"] {
+  --intro-start: 350ms;
+
+  animation-duration: 600ms;
+}
+
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--intro-shift, calc(var(--spacing) * 8));
+  }
+}
+
 @layer base {
   body {
     @apply bg-canvas text-body text-ink;

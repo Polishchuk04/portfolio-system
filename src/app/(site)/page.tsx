@@ -1,3 +1,4 @@
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { About } from "@/components/sections/About";
 import { Approach } from "@/components/sections/Approach";
 import { Contact } from "@/components/sections/Contact";
@@ -7,11 +8,13 @@ import { SelectedWork } from "@/components/sections/SelectedWork";
 export default function Home() {
   return (
     <main>
-      <Hero />
-      <About />
-      <SelectedWork />
-      <Approach />
-      <Contact />
+      <ScrollReveal>
+        <Hero />
+        <About />
+        <SelectedWork />
+        <Approach />
+        <Contact />
+      </ScrollReveal>
     </main>
   );
 }

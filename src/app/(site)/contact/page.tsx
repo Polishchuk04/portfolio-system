@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { Words } from "@/components/motion/Words";
 import { CopyEmail } from "@/components/sections/CopyEmail";
 import { EnquiryForm } from "@/components/sections/EnquiryForm";
 import { TextLink } from "@/components/TextLink/TextLink";
@@ -14,21 +15,25 @@ export const metadata: Metadata = pageMetadata({
 
 export default function ContactPage() {
   return (
-    <main className="grid gap-8 pt-layout-hero-top pb-layout-section-gap xl:grid-cols-2 xl:gap-layout-hero-gap">
+    <main data-intro-pace="fast" className="grid gap-8 pt-layout-hero-top pb-layout-section-gap xl:grid-cols-2 xl:gap-layout-hero-gap">
       <section
         id="contact-intro"
         aria-labelledby="contact-intro-heading"
         className="flex flex-col rounded-card bg-accent p-6 text-canvas xl:p-8"
       >
-        <p className="text-caption uppercase">Contact</p>
+        <p data-intro="text" className="text-caption uppercase">Contact</p>
         <h1
           id="contact-intro-heading"
           className="mt-2 font-serif text-display font-normal"
         >
-          <span className="block">Let&apos;s turn ideas</span>
-          <em className="block">into possibilities.</em>
+          <span className="block">
+            <Words>{"Let's turn ideas"}</Words>
+          </span>
+          <em className="block">
+            <Words start={3}>into possibilities.</Words>
+          </em>
         </h1>
-        <p className="mt-auto flex items-center gap-3 pt-6 font-serif text-card-title italic">
+        <p data-intro="text" data-intro-step="1" className="mt-auto flex items-center gap-3 pt-6 font-serif text-card-title italic">
           <span
             aria-hidden="true"
             className="flex size-4 shrink-0 items-center justify-center rounded-full border border-canvas/40"
@@ -38,11 +43,13 @@ export default function ContactPage() {
           Open to new opportunities
         </p>
         {/* Auto margins space the italic line and the paragraph evenly between the heading and the links. */}
-        <p className="my-auto max-w-lead py-6 text-body xl:w-2/3">
+        <p data-intro="text" data-intro-step="2" className="my-auto max-w-lead py-6 text-body xl:w-2/3">
           I&apos;d welcome the opportunity to discuss UI/UX and product design.
         </p>
-        <CopyEmail />
-        <div className="mt-6">
+        <div data-intro="action">
+          <CopyEmail />
+        </div>
+        <div data-intro="action" data-intro-step="1" className="mt-6">
           <p className="mb-2 text-caption uppercase text-canvas/70">Find me online</p>
           <ul aria-label="Profiles" className="border-b border-canvas/30">
             <li>
@@ -75,9 +82,9 @@ export default function ContactPage() {
           id="contact-form-heading"
           className="font-serif text-display font-normal text-accent"
         >
-          Get in touch
+          <Words>Get in touch</Words>
         </h2>
-        <div className="mt-8">
+        <div data-intro="action" data-intro-step="2" className="mt-8">
           <EnquiryForm headingId="contact-form-heading" />
         </div>
       </section>

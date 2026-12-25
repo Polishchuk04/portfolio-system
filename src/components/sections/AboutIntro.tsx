@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import portrait from "@/assets/portrait.jpg";
+import { Words } from "@/components/motion/Words";
 
 export function AboutIntro() {
   return (
@@ -14,10 +15,13 @@ export function AboutIntro() {
           id="about-intro-heading"
           className="text-balance font-serif text-display text-accent"
         >
-          Helping people <em className="block italic">find their way</em>{" "}
-          through digital products
+          <Words>Helping people</Words>{" "}
+          <em className="block italic">
+            <Words start={2}>find their way</Words>
+          </em>{" "}
+          <Words start={5}>through digital products</Words>
         </h1>
-        <div className="mt-8 flex max-w-lead flex-col gap-6 text-lead text-ink">
+        <div data-intro="text" className="mt-8 flex max-w-lead flex-col gap-6 text-lead text-ink">
           <p>
             I&apos;m{" "}
             <em className="font-serif text-heading leading-6 font-normal italic text-accent">
@@ -50,6 +54,7 @@ export function AboutIntro() {
       </div>
       <Image
         src={portrait}
+        data-intro="image"
         alt="Portrait of Vladyslava Polishchuk, smiling slightly with her chin resting on her hand, in a black coat by a window onto a tree-lined street."
         sizes="(min-width: 64rem) 33vw, (min-width: 48rem) 50vw, (max-width: 24rem) 100vw, 24rem"
         preload

@@ -1,4 +1,5 @@
 import Markdoc, { Tag, type Node, type RenderableTreeNode } from "@markdoc/markdoc";
+import { RevealWords } from "@/components/motion/RevealWords";
 import { createElement, type ReactNode } from "react";
 
 import { ImageLightbox } from "@/components/ImageLightbox/ImageLightbox";
@@ -23,6 +24,15 @@ function isImage(node: RenderableTreeNode): node is Tag {
   return Tag.isTag(node) && node.name === "img";
 }
 
+// The words of a section heading, each on its own for `ScrollReveal`; accent words turn italic.
+function words(nodes: RenderableTreeNode[]): ReactNode {
+  return nodes.map((child, index) => {
+    if (typeof child === "string") return <RevealWords key={index}>{child}</RevealWords>;
+    if (Tag.isTag(child) && child.name === "accent") return <em key={index}>{words(child.children)}</em>;
+    return render(child, index);
+  });
+}
+
 function render(node: RenderableTreeNode, key?: number): ReactNode {
   if (Array.isArray(node)) return node.map((child, index) => render(child, index));
   if (!Tag.isTag(node)) return node as ReactNode;
@@ -34,28 +44,22 @@ function render(node: RenderableTreeNode, key?: number): ReactNode {
     case "h2":
       // The page title is the only h1, so a heading typed as level 1 or 2 becomes a section heading.
       return (
-        <h2 key={key} className="mt-layout-section-gap mb-2 border-t border-line pt-8 font-serif text-heading font-normal text-accent first:mt-0 first:border-t-0 first:pt-0">
-          {children}
+        <h2 data-reveal="words" key={key} className="mt-layout-section-gap mb-2 border-t border-line pt-8 font-serif text-heading font-normal text-accent first:mt-0 first:border-t-0 first:pt-0">
+          {words(node.children)}
         </h2>
       );
     case "label":
       // A section heading that has a statement under it: a small label, as on the other pages.
       return (
-        <h2 key={key} className="mt-layout-section-gap mb-4 border-t border-line pt-8 text-caption uppercase text-ink-muted first:mt-0 first:border-t-0 first:pt-0">
+        <h2 data-reveal="text" key={key} className="mt-layout-section-gap mb-4 border-t border-line pt-8 text-caption uppercase text-ink-muted first:mt-0 first:border-t-0 first:pt-0">
           {children}
         </h2>
       );
     case "statement":
       // Accent words turn italic here, not bold.
       return (
-        <p key={key} className="font-serif text-display font-normal text-accent">
-          {node.children.map((child, index) =>
-            Tag.isTag(child) && child.name === "accent" ? (
-              <em key={index}>{child.children.map((part, i) => render(part, i))}</em>
-            ) : (
-              render(child, index)
-            ),
-          )}
+        <p data-reveal="words" key={key} className="font-serif text-display font-normal text-accent">
+          {words(node.children)}
         </p>
       );
     case "h3":
@@ -64,12 +68,12 @@ function render(node: RenderableTreeNode, key?: number): ReactNode {
     case "h6":
       // As "Technology" on the About page: a serif title over a dot and line (decorative).
       return (
-        <div key={key} className="mt-8 first:mt-0">
+        <div data-reveal="text" key={key} className="mt-8 first:mt-0">
           <h3 className="font-serif text-heading font-normal text-accent">{children}</h3>
           <div aria-hidden="true" className="mt-4 flex h-2 items-center">
             <span className="size-2 shrink-0 rounded-full bg-accent" />
             {/* In a left column the line bridges the gap, so it runs unbroken across both columns. */}
-            <span className="h-px flex-1 bg-line md:group-odd:group-not-last:-mr-6" />
+            <span data-reveal-line="" className="h-px flex-1 bg-line md:group-odd:group-not-last:-mr-6" />
           </div>
         </div>
       );
@@ -78,7 +82,7 @@ function render(node: RenderableTreeNode, key?: number): ReactNode {
       const only = node.children.length === 1 ? node.children[0] : null;
       if (only && isImage(only)) return render(only, key);
       return (
-        <p key={key} className={`${text} text-body text-ink`}>
+        <p data-reveal="text" key={key} className={`${text} text-body text-ink`}>
           {children}
         </p>
       );
@@ -88,20 +92,20 @@ function render(node: RenderableTreeNode, key?: number): ReactNode {
       const height = Number(node.attributes.height);
       // Real size and no cropping: tall screens stay tall. Lazy loading is the default.
       return (
-        <figure key={key} className="my-8 first:mt-0 last:mb-0">
+        <figure data-reveal="image" key={key} className="my-8 first:mt-0 last:mb-0">
           <ImageLightbox image={{ src: attr(node, "src"), width, height, unoptimized: node.attributes.unoptimized === true }} alt={attr(node, "alt")} sizes={imageSizes} />
         </figure>
       );
     }
     case "ul":
       return (
-        <ul key={key} className={`${text} list-disc ps-6 text-body text-ink`}>
+        <ul data-reveal="text" key={key} className={`${text} list-disc ps-6 text-body text-ink`}>
           {children}
         </ul>
       );
     case "ol":
       return (
-        <ol key={key} className={`${text} list-decimal ps-6 text-body text-ink`}>
+        <ol data-reveal="text" key={key} className={`${text} list-decimal ps-6 text-body text-ink`}>
           {children}
         </ol>
       );
@@ -228,17 +232,17 @@ function renderProcess(section: Item[], images: Item[], texts: Item[]) {
       <div className="grid items-start gap-6 lg:grid-cols-2">
         <div>
           {labelled ? draw(intro.slice(0, 1)) : (
-            <h2 className="font-serif text-display font-normal text-accent">
-              {(heading.node as Tag).children.map((child, index) => render(child, index))}
+            <h2 data-reveal="words" className="font-serif text-display font-normal text-accent">
+              {words((heading.node as Tag).children)}
             </h2>
           )}
           <div className="mt-8">
             {intro.length > (labelled ? 1 : 0) ? <div className="mb-6">{draw(intro.slice(labelled ? 1 : 0))}</div> : null}
             <ol>
               {steps.map(([step, ...body]) => (
-                <li key={step.index} className="mt-8 first:mt-0">
+                <li data-reveal="text" key={step.index} className="mt-8 first:mt-0">
                   <h3 className="font-serif text-heading font-normal text-accent">{(step.node as Tag).children.map((child, index) => render(child, index))}</h3>
-                  <div aria-hidden="true" className="mt-4 h-px bg-line" />
+                  <div data-reveal-line="" aria-hidden="true" className="mt-4 h-px bg-line" />
                   {body.map(({ node, index }) => (
                     <p key={index} className="mt-4 text-body text-ink">
                       {Tag.isTag(node) ? node.children.map((child, i) => render(child, i)) : render(node)}
@@ -271,7 +275,7 @@ function renderRoles(roles: Item[][]) {
   return (
     <ul className="mt-6 flex flex-col gap-6">
       {roles.map(([role, label, ...body], i) => (
-        <li key={role.index} className={`flex flex-col gap-3 rounded-card border border-accent p-6 ${i === 0 ? "bg-accent text-canvas" : "text-ink"}`}>
+        <li data-reveal="text" key={role.index} className={`flex flex-col gap-3 rounded-card border border-accent p-6 ${i === 0 ? "bg-accent text-canvas" : "text-ink"}`}>
           {label ? <p className={`text-caption uppercase ${i === 0 ? "text-canvas" : "text-ink-muted"}`}>{inner(label)}</p> : null}
           <h3 className={`font-serif text-heading font-normal italic ${i === 0 ? "text-canvas" : "text-accent"}`}>{inner(role)}</h3>
           {body.map((item) => (
@@ -294,7 +298,7 @@ function renderContrast(sides: Item[][]) {
         const filled = i === 1;
         const words = (list.node as Tag).children as Tag[];
         return (
-          <div key={side.index} className={`flex flex-col rounded-card border border-accent p-6 ${filled ? "bg-accent text-canvas lg:col-span-5 xl:col-span-6" : "text-accent lg:col-span-7 xl:col-span-6"}`}>
+          <div data-reveal="text" key={side.index} className={`flex flex-col rounded-card border border-accent p-6 ${filled ? "bg-accent text-canvas lg:col-span-5 xl:col-span-6" : "text-accent lg:col-span-7 xl:col-span-6"}`}>
             <h3 className={`text-caption uppercase ${filled ? "text-canvas" : "text-ink-muted"}`}>{(side.node as Tag).children.map((child, j) => render(child, j))}</h3>
             <ul className={`mt-6 flex flex-1 ${filled ? "flex-col items-center justify-between gap-8" : "flex-wrap content-between items-baseline justify-around gap-4"}`}>
               {words.map((word, j) => {
@@ -343,7 +347,7 @@ function renderPoints(section: Item[]) {
         {points.map(([point, ...body]) => {
           const icon = pointIcons[textOf(point.node).split(" ")[0]];
           return (
-            <li key={point.index} className="group flex flex-col">
+            <li data-reveal="text" key={point.index} className="group flex flex-col">
               <div className="flex items-center gap-2">
               {icon ? (
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-6 shrink-0 text-accent">
@@ -357,7 +361,7 @@ function renderPoints(section: Item[]) {
                 {/* The lead-in puts the middle of the dot under the middle of the icon. */}
                 <span className="h-px w-2 shrink-0 md:bg-line md:group-first:bg-transparent" />
                 <span className="size-2 shrink-0 rounded-full bg-accent" />
-                <span className="h-px flex-1 bg-line md:group-not-last:-mr-6" />
+                <span data-reveal-line="" className="h-px flex-1 bg-line md:group-not-last:-mr-6" />
               </div>
               <div className="flex flex-1">
                 {/* Decorative: from md the divider hangs from the middle of the dot. Not in the first column. */}
@@ -391,7 +395,7 @@ function renderOverview(section: Item[]) {
       <div className="grid items-center gap-8 lg:grid-cols-2">
         <div>{render(statement.node)}</div>
         <div>
-          <p className="font-serif text-heading font-normal text-ink">
+          <p data-reveal="text" className="font-serif text-heading font-normal text-ink">
             {(lead.node as Tag).children.map((child, i) =>
               Tag.isTag(child) && child.name === "accent" ? (
                 <em key={i} className="text-accent">{child.children.map((part, j) => render(part, j))}</em>
@@ -402,7 +406,7 @@ function renderOverview(section: Item[]) {
           </p>
           <div aria-hidden="true" className="my-6 flex h-2 items-center">
             <span className="size-2 shrink-0 rounded-full bg-accent" />
-            <span className="h-px flex-1 bg-line" />
+            <span data-reveal="line" className="h-px flex-1 bg-line" />
           </div>
           {rest.map(({ node, index }) => render(node, index))}
         </div>
@@ -538,5 +542,9 @@ export function CaseBody({ body, images }: { body: string; images: Record<string
 
   markStatements(tree);
 
-  return <div className="flex flex-col">{renderSections(tree)}</div>;
+  return (
+    <div className="flex flex-col">
+      {renderSections(tree)}
+    </div>
+  );
 }

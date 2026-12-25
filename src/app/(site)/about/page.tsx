@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { AboutCta } from "@/components/sections/AboutCta";
 import { AboutExperience } from "@/components/sections/AboutExperience";
 import { AboutFacts } from "@/components/sections/AboutFacts";
@@ -15,10 +16,12 @@ export const metadata: Metadata = pageMetadata({
 export default function AboutPage() {
   return (
     <main>
-      <AboutIntro />
-      <AboutExperience />
-      <AboutFacts />
-      <AboutCta />
+      <ScrollReveal>
+        <AboutIntro />
+        <AboutExperience />
+        <AboutFacts />
+        <AboutCta />
+      </ScrollReveal>
     </main>
   );
 }

@@ -1,3 +1,5 @@
+import { RevealWords } from "@/components/motion/RevealWords";
+
 const facts = [
   {
     title: "Technology",
@@ -19,6 +21,7 @@ export function AboutFacts() {
       className="border-t border-line pt-8 pb-layout-section-gap"
     >
       <h2
+        data-reveal="text"
         id="about-facts-heading"
         className="text-caption uppercase text-ink-muted"
       >
@@ -26,13 +29,13 @@ export function AboutFacts() {
       </h2>
 
       <div className="mt-6 lg:flex lg:items-end lg:gap-8">
-        <p className="font-serif text-display font-normal text-accent lg:w-3/5 lg:shrink-0">
-          Digital products should be both <em>
-            usable and <span className="block lg:inline">secure.</span>
+        <p data-reveal="words" className="font-serif text-display font-normal text-accent lg:w-3/5 lg:shrink-0">
+          <RevealWords>Digital products should be both</RevealWords> <em>
+            <RevealWords>usable and</RevealWords> <span className="block lg:inline"><RevealWords>secure.</RevealWords></span>
           </em>
         </p>
         {/* Below lg the note sits under the statement: a short arrow rises to the last word, with the note beside it. From lg a wide arrow sweeps from the note to the statement. */}
-        <p className="mt-2 flex items-end font-serif text-card-title font-normal italic text-ink-muted lg:mt-0 lg:shrink-0 lg:flex-col lg:items-start lg:gap-2 lg:pb-4">
+        <p data-reveal="text" className="mt-2 flex items-end font-serif text-card-title font-normal italic text-ink-muted lg:mt-0 lg:shrink-0 lg:flex-col lg:items-start lg:gap-2 lg:pb-4">
           <span className="order-1 whitespace-nowrap lg:order-none lg:pl-6">equally important</span>
           {/* Nudges the arrow 16px further right; gives way on the narrowest screens. */}
           <span aria-hidden="true" className="w-4 lg:hidden" />
@@ -82,13 +85,13 @@ export function AboutFacts() {
 
       <ul className="mt-8 grid gap-8 lg:grid-cols-2 lg:gap-0">
         {facts.map((fact) => (
-          <li key={fact.title} className="flex flex-col">
+          <li data-reveal="text" key={fact.title} className="flex flex-col">
             <h3 className="font-serif text-heading font-normal text-accent">
               {fact.title}
             </h3>
             <div aria-hidden="true" className="mt-4 flex h-2 items-center">
               <span className="size-2 shrink-0 rounded-full bg-accent" />
-              <span className="h-px flex-1 bg-line" />
+              <span data-reveal-line="" className="h-px flex-1 bg-line" />
             </div>
             <p className="mt-6 text-body text-ink lg:pr-8">{fact.text}</p>
             <p className="mt-6 flex items-start gap-2 font-serif text-lead italic text-accent lg:pr-8">

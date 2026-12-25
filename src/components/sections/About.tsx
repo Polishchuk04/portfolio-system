@@ -1,3 +1,4 @@
+import { RevealWords } from "@/components/motion/RevealWords";
 import { TextLink } from "@/components/TextLink/TextLink";
 
 function FigmaMark() {
@@ -21,12 +22,12 @@ const tools = [
 export function About() {
   return (
     <section id="about" aria-labelledby="about-heading" className="border-t border-line pt-8 pb-layout-section-gap">
-      <p className="text-caption uppercase text-ink-muted">About me</p>
-      <h2 id="about-heading" className="mt-2 font-serif text-display font-normal text-accent">
-        <span className="block">Before the interface,</span>{" "}
+      <p data-reveal="text" className="text-caption uppercase text-ink-muted">About me</p>
+      <h2 data-reveal="words" id="about-heading" className="mt-2 font-serif text-display font-normal text-accent">
+        <span className="block"><RevealWords>Before the interface,</RevealWords></span>{" "}
         <em className="mt-4 block">
-          there is a task to{" "}
-          <span className="relative mt-4 block w-fit whitespace-nowrap md:mt-0 md:ml-4 md:inline-block">
+          <RevealWords>there is a task to</RevealWords>{" "}
+          <span data-reveal-word="" className="relative mt-4 block w-fit whitespace-nowrap md:mt-0 md:ml-4 md:inline-block">
             understand.
             <span aria-hidden="true" className="pointer-events-none absolute -inset-x-6 -top-3 -bottom-4">
               <svg
@@ -68,7 +69,7 @@ export function About() {
       </h2>
 
       <div className="mt-8 grid gap-4 lg:grid-cols-5">
-        <div className="flex flex-col rounded-card bg-surface p-6 lg:col-span-3">
+        <div data-reveal="text" className="flex flex-col rounded-card bg-surface p-6 lg:col-span-3">
           <h3 className="text-caption uppercase text-ink-muted">
             My focus
           </h3>
@@ -106,7 +107,7 @@ export function About() {
         </div>
 
         <div className="flex flex-col gap-4 lg:col-span-2">
-          <div className="rounded-card bg-surface p-6 lg:flex-1">
+          <div data-reveal="text" className="rounded-card bg-surface p-6 lg:flex-1">
             <h3 className="text-caption uppercase text-ink-muted">
               How I think
             </h3>
@@ -122,7 +123,7 @@ export function About() {
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-4 rounded-card bg-accent p-6 text-canvas">
+          <div data-reveal="text" className="flex items-center justify-between gap-4 rounded-card bg-accent p-6 text-canvas">
             <div className="flex flex-col gap-2">
               <h3 className="text-caption">EDUCATION</h3>
               <p className="text-card-title">UI/UX Design</p>
@@ -132,7 +133,7 @@ export function About() {
         </div>
       </div>
 
-      <div className="mt-6">
+      <div data-reveal="text" className="mt-6">
         <TextLink href="/about" arrow="right">
           More about me
         </TextLink>

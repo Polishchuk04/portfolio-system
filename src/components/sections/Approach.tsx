@@ -1,3 +1,5 @@
+import { RevealWords } from "@/components/motion/RevealWords";
+
 const approachStages = [
   {
     title: "Understand",
@@ -19,9 +21,9 @@ const approachStages = [
 export function Approach() {
   return (
     <section id="approach" aria-labelledby="approach-heading" className="border-t border-line pt-8 pb-layout-section-gap">
-      <p className="text-caption uppercase text-ink-muted">My design approach</p>
-      <h2 id="approach-heading" className="mt-2 font-serif text-display font-normal text-accent">
-        From problem to <em>prototype</em>
+      <p data-reveal="text" className="text-caption uppercase text-ink-muted">My design approach</p>
+      <h2 data-reveal="words" id="approach-heading" className="mt-2 font-serif text-display font-normal text-accent">
+        <RevealWords>From problem to</RevealWords> <em><RevealWords>prototype</RevealWords></em>
       </h2>
 
       <ol className="@container mt-8 grid gap-8 lg:grid-cols-3 lg:gap-0">
@@ -29,7 +31,7 @@ export function Approach() {
           const last = index === approachStages.length - 1;
 
           return (
-            <li key={stage.title} className="flex flex-col">
+            <li data-reveal="text" key={stage.title} className="flex flex-col">
               <span aria-hidden="true" className="font-serif text-card-title italic text-ink-muted">
                 {String(index + 1).padStart(2, "0")}
               </span>
@@ -38,7 +40,7 @@ export function Approach() {
               {/* One hairline across all stages from lg, with a single arrowhead at the end. */}
               <div aria-hidden="true" className="mt-4 flex h-2 items-center">
                 <span className="size-2 shrink-0 rounded-full bg-accent" />
-                <span className="h-px flex-1 bg-line" />
+                <span data-reveal-line="" className="h-px flex-1 bg-line" />
                 {last && (
                   <svg
                     viewBox="0 0 16 16"

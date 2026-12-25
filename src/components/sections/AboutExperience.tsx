@@ -1,3 +1,5 @@
+import { RevealWords } from "@/components/motion/RevealWords";
+
 const projects = [
   { name: "FixItMate", description: "Home services", type: "Mobile app" },
   { name: "BookwormHub", description: "Reading platform", type: "Web service" },
@@ -16,24 +18,25 @@ export function AboutExperience() {
       className="border-t border-line pt-8 pb-layout-section-gap"
     >
       <h2
+        data-reveal="text"
         id="about-experience-heading"
         className="text-caption uppercase text-ink-muted"
       >
         Experience
       </h2>
 
-      <p className="mt-6 font-serif text-display font-normal text-accent lg:w-3/5">
-        I design for clarity across mobile <em>and web.</em>
+      <p data-reveal="words" className="mt-6 font-serif text-display font-normal text-accent lg:w-3/5">
+        <RevealWords>I design for clarity across mobile</RevealWords> <em><RevealWords>and web.</RevealWords></em>
       </p>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-5 lg:gap-layout-hero-gap">
         <div className="flex min-w-0 max-w-lead flex-col gap-6 text-body text-ink lg:col-span-2">
-          <p>
+          <p data-reveal="text">
             My portfolio spans mobile and web experiences across different
             products and audiences.
           </p>
-          <span aria-hidden="true" className="h-px w-8 bg-accent" />
-          <p>
+          <span data-reveal="line" aria-hidden="true" className="h-px w-8 bg-accent" />
+          <p data-reveal="text">
             I focus on{" "}
             <em className="font-serif text-lead leading-6 font-normal italic text-accent">
               clear structure and navigation
@@ -44,6 +47,7 @@ export function AboutExperience() {
         <ul className="min-w-0 lg:col-span-3">
           {projects.map((project) => (
             <li
+              data-reveal="text"
               key={project.name}
               className="flex items-end justify-between gap-6 border-b border-line py-6 first:pt-0"
             >
