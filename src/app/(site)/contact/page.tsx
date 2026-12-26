@@ -8,6 +8,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { behanceHref, linkedinHref } from "@/lib/profiles";
 
 export const metadata: Metadata = pageMetadata({
+  path: "/contact",
   title: "Contact — Vladyslava Polishchuk",
   description:
     "Let's work together. Get in touch about design opportunities, creative collaborations and upcoming projects.",

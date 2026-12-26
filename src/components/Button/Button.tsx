@@ -115,6 +115,13 @@ export function Button({
         {label}
       </a>
     );
+  } else if (rest.download !== undefined) {
+    // A file to save, not a page: a plain link, so the router never prefetches it (that request is a 404).
+    control = (
+      <a {...(rest as ComponentProps<"a">)} className={classes} aria-describedby={describedBy}>
+        {label}
+      </a>
+    );
   } else {
     control = (
       <Link {...(rest as ComponentProps<typeof Link>)} className={classes} aria-describedby={describedBy}>

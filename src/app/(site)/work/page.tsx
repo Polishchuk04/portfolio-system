@@ -7,6 +7,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { getCases } from "@/lib/work";
 
 export const metadata: Metadata = pageMetadata({
+  path: "/work",
   title: "Work — Vladyslava Polishchuk",
   description:
     "Explore selected mobile and web design projects, showcasing information architecture, wireframes and interactive prototypes.",

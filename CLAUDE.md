@@ -198,6 +198,8 @@
 
 - Сторінки й layout: `src/app/(site)/page.tsx`, `src/app/(site)/work/page.tsx`, `src/app/(site)/work/[slug]/page.tsx`, `src/app/(site)/about/page.tsx`, `src/app/(site)/contact/page.tsx`, `src/app/(site)/not-found.tsx` (404), `src/app/(site)/layout.tsx` (шапка, футер, обгортка через `src/app/site-shell.tsx`), `src/app/global-not-found.tsx`
 - GSAP і реєстрація плагінів: `src/lib/gsap.ts`
+- Favicon (монограма VP, `canvas` на `accent`): `src/app/icon.svg` і `src/app/favicon.ico`
+- `robots.txt` і `sitemap.xml`: `src/app/robots.ts`, `src/app/sitemap.ts` (лише публічні сторінки); canonical кожної сторінки — `path` у `pageMetadata` (`src/lib/metadata.ts`), головної — у `(site)/page.tsx`
 - Server Function форми: `src/app/actions.ts`
 - Адмінка й превʼю: `keystatic.config.tsx`, `src/app/(keystatic)/`, `src/app/api/keystatic/[...params]/route.ts`, `src/app/preview/` (`start`, `exit`, `image`), `src/lib/preview.ts`, `src/lib/work.ts`, `src/components/sections/PreviewBanner.tsx`, `src/proxy.ts`
 - Токени й шрифти: `src/app/globals.css`, `src/app/fonts.ts`

@@ -20,15 +20,19 @@ export function pageMetadata({
   description,
   image = defaultOgImage,
   type = "website",
+  path,
 }: {
   title: string;
   description: string;
   image?: typeof defaultOgImage;
   type?: "website" | "article";
+  /** Address of the page, for its canonical link. */
+  path?: string;
 }): Metadata {
   return {
     title,
     description,
+    ...(path && { alternates: { canonical: path } }),
     openGraph: { title, description, type, images: [image] },
     twitter: { card: "summary_large_image", title, description, images: [image] },
   };

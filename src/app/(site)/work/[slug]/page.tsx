@@ -33,6 +33,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
       ? { url: work.ogImage.src, width: work.ogImage.width, height: work.ogImage.height, alt: work.coverAlt }
       : undefined,
     type: "article",
+    path: `/work/${work.slug}`,
   });
 }
 
