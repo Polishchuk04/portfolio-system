@@ -17,7 +17,7 @@ export function Hero() {
           <Words start={2}>digital products easier to navigate</Words>
         </h1>
         <p data-intro="text" data-intro-step="1" className="mt-8 max-w-lead text-lead text-ink">
-          I help product teams create intuitive interfaces, simplify user journeys and bring ideas
+          I help product teams create intuitive interfaces, <em className="font-serif text-heading leading-6 font-normal italic text-accent">simplify user journeys</em> and bring ideas
           to life through interactive prototypes.
         </p>
         <div data-intro="action" className="mt-6 flex flex-wrap items-center gap-6">

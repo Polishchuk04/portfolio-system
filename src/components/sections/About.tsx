@@ -1,3 +1,8 @@
+import Image from "next/image";
+
+import claudeMark from "@/assets/claude-mark.png";
+import illustratorMark from "@/assets/illustrator-mark.png";
+import photoshopMark from "@/assets/photoshop-mark.png";
 import { RevealWords } from "@/components/motion/RevealWords";
 import { TextLink } from "@/components/TextLink/TextLink";
 
@@ -15,8 +20,9 @@ function FigmaMark() {
 
 const tools = [
   { name: "Figma", mark: <FigmaMark /> },
-  { name: "Photoshop", mark: "Ps" },
-  { name: "Illustrator", mark: "Ai" },
+  { name: "Photoshop", mark: <Image src={photoshopMark} alt="" sizes="32px" className="size-8" /> },
+  { name: "Illustrator", mark: <Image src={illustratorMark} alt="" sizes="32px" className="size-8" /> },
+  { name: "Claude Code", mark: <Image src={claudeMark} alt="" sizes="32px" className="size-8" /> },
 ];
 
 export function About() {
@@ -91,11 +97,7 @@ export function About() {
                 <li key={tool.name} className="flex flex-col items-center gap-2">
                   <span
                     aria-hidden="true"
-                    className={
-                      typeof tool.mark === "string"
-                        ? "flex size-8 items-center justify-center rounded-control border border-accent text-body text-accent"
-                        : "flex size-8 items-center justify-center text-accent"
-                    }
+                    className="flex size-8 items-center justify-center text-accent"
                   >
                     {tool.mark}
                   </span>

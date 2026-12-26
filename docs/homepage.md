@@ -34,7 +34,7 @@
 
 - Eyebrow: `UI/UX Designer · Based in London`
 - H1: `Making feature-rich digital products easier to navigate` (`feature-rich` не переноситься по дефісу: `whitespace-nowrap`)
-- Lead: `I help product teams create intuitive interfaces, simplify user journeys and bring ideas to life through interactive prototypes.`
+- Lead: `I help product teams create intuitive interfaces, simplify user journeys and bring ideas to life through interactive prototypes.` (`simplify user journeys` — фірмове виділення, як у біо на About: `font-serif text-heading italic` `accent`)
 - Основна кнопка: `Get in touch` → `#contact` (форма на цій сторінці; див. правило переходів до контактів у розділі «Загальне»)
 - Портрет, `aspect-portrait`
 
@@ -71,7 +71,7 @@
 >
 > My process starts with understanding the *people using a product*, moves into structuring content and user flows, and ends with interactive prototypes I test and refine.
 
-Під лінією `TOOLS`: `Figma`, `Photoshop`, `Illustrator`, іконка над назвою.
+Під лінією `TOOLS`: `Figma`, `Photoshop`, `Illustrator`, `Claude Code` (офіційні значки Photoshop, Illustrator і Claude, перефарбовані в `accent`: `src/assets/*-mark.png`, `size-8`), іконка над назвою.
 
 **Картка `HOW I THINK`** (`surface`):
 
