@@ -155,7 +155,7 @@
 - Зміна мікровзаємодії компонента означає оновлення Storybook (історія й MDX).
 - Перший екран: елементи позначаються `data-intro="word|text|action|image"` і за потреби `data-intro-step="1…6"`; заголовок по словах — серверний `components/motion/Words.tsx` (`start` — скільки слів було перед шматком). Таймінги лише в `globals.css`; на Contact швидший темп (`data-intro-pace="fast"` на `main`, близько 1 с). Фото й обкладинки лише проявляються (без розкриття згори вниз: рішення власниці).
 - Поява при скролі: `components/motion/ScrollReveal.tsx` (GSAP + ScrollTrigger, 600–800 мс, без паралаксу, кожен елемент один раз за відвідування). Позначаються окремі елементи, не секції: `data-reveal="text|words|line|image"` (заголовок `words` — з серверним `RevealWords`), `data-reveal-line` — лінія всередині блоку. Елементи в одному ряду йдуть по черзі; видимі при відкритті не чіпаються. Картки кейсів на головній і `/work` (проп `reveal` у `WorkCards`): 600 мс, інтервал 100 мс; на `/work` видимі одразу картки грає CSS (`data-intro="card"`), бо GSAP запізнюється. Other work у кейсі без появи.
-- Стан: ДЗ7 завершено 26.12.2026 (GSAP, появу першого екрана, блоків і карток, мікровзаємодії, crossfade, reduced motion і фінальний замір PageSpeed зроблено). Результати замірів до і після: [docs/animation-performance.md](docs/animation-performance.md).
+- Стан: ДЗ7 завершено 26.12.2026 (GSAP, появу першого екрана, блоків і карток, мікровзаємодії, crossfade, reduced motion і фінальний замір PageSpeed після виправлення crossfade зроблено: Performance 97 Mobile і 100 Desktop, LCP 2,5 с / 0,5 с, CLS 0). Усі заміри: [docs/animation-performance.md](docs/animation-performance.md).
 
 ## Доступність
 
