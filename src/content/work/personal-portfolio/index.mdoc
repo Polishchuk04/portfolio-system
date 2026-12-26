@@ -1,0 +1,182 @@
+---
+title: Personal Portfolio — Website and Design System
+role: UX/UI Designer
+year: 2026
+order: 4
+tags:
+  - Website
+  - Design System
+  - UX/UI Design
+shortDescription: >-
+  A portfolio where a clear structure and an editorial style help visitors get to
+  know my work and approach quickly.
+coverImage: /images/work/personal-portfolio/coverImage.webp
+coverAlt: Portfolio home page shown on a laptop and a phone under a burgundy Portfolio headline.
+draft: false
+ogImage: /images/work/personal-portfolio/ogImage.jpg
+---
+## Overview
+
+The work comes {% accent %}first.{% /accent %}
+
+A study project for {% accent %}recruiters and product teams{% /accent %} with limited time.
+
+Figma was used only for the initial Hero wireframe. The design, design system and code that followed were {% accent %}created with Claude under my direction{% /accent %}.
+
+I set the direction, wrote the tasks, checked the results and approved every decision.
+
+## The Challenge
+
+Distinctive, {% accent %}not distracting.{% /accent %}
+
+The site had to explain what I do, show my work and make getting in touch easy.
+
+### Course
+
+Set tasks
+
+A set technology stack and staged assignments.
+
+### Performance
+
+Loading and layout
+
+Motion should not slow down loading or shift the layout.
+
+## Design Process
+
+From plan to {% accent %}product.{% /accent %}
+
+### Plan
+
+I defined the pages, the audience and the visual direction.
+
+### System
+
+Tokens and components came before the full pages.
+
+### Iteration
+
+I reviewed results in the browser and had them refined.
+
+![Portfolio home page shown on a laptop.](/images/work/personal-portfolio/home.webp)
+
+## Plan and result
+
+What changed {% accent %}on the way.{% /accent %}
+
+### Look
+
+Planned: glass effects, cards, green and black.
+
+Delivered: burgundy, warm neutrals and editorial type.
+
+Why: a more individual, recognisable style.
+
+### Contact
+
+Planned: a Contact page with email, LinkedIn and CV.
+
+Delivered: a Contact page and a form on the home page; CV to follow.
+
+Why: easy to write, easy to find.
+
+### System and motion
+
+Planned: no design system or animation.
+
+Delivered: tokens, components, Storybook, CSS and GSAP with reduced motion.
+
+Why: a course requirement, consistency with Claude, and movement that supports the content.
+
+## Design Solution
+
+One system, {% accent %}a clear path.{% /accent %}
+
+![Site structure: Home leads to Work, About and Contact; Work leads to case studies.](/images/work/personal-portfolio/architecture.webp)
+
+### Architecture
+
+The home page holds the {% accent %}essentials{% /accent %}; About adds depth. I rejected an extra tools block there because it repeated the home page.
+
+![Colour palette with Playfair Display and Inter type samples.](/images/work/personal-portfolio/visual.webp)
+
+### Visual language
+
+Burgundy and editorial type express {% accent %}confidence and individuality.{% /accent %}
+
+![The Button component and its controls in Storybook.](/images/work/personal-portfolio/storybook.webp)
+
+### Design system
+
+Tokens and components keep new pages {% accent %}consistent{% /accent %}. Storybook shows each state on its own.
+
+![Three moments of the home page first screen appearing.](/images/work/personal-portfolio/motion.webp)
+
+### Motion and accessibility
+
+CSS animates the first screen, GSAP reveals content on scroll, and {% accent %}reduced motion{% /accent %} is respected.
+
+## Working with AI
+
+My direction, {% accent %}Claude's execution.{% /accent %}
+
+Claude created the design, design system and code. I decided what to keep, change or reject. My prompts were written in Ukrainian and are quoted as sent.
+
+![The same button before and after: grey text and border (reconstructed), then burgundy.](/images/work/personal-portfolio/button-colours.webp)
+
+### Secondary button
+
+> «Для другорядної кнопки використовуй text-accent і border-accent замість text-ink і border-ink-muted.»
+>
+> *“For the secondary button, use text-accent and border-accent instead of text-ink and border-ink-muted.”*
+
+The grey outline came from my first brief. I changed it to {% accent %}align with my chosen visual direction.{% /accent %}
+
+## When AI got it wrong
+
+![Before (reconstructed): Home changes to About with no transition. After: a 200 millisecond fade between them.](/images/work/personal-portfolio/page-transition.webp)
+
+Claude reported the crossfade ready and published it {% accent %}without checking the live site{% /accent %}. A final audit showed that React cancelled every transition.
+
+> «Виправ crossfade відповідно до виявленої причини.»
+>
+> *“Fix the crossfade according to the cause you found.”*
+
+The corrected 200 ms transition was then checked on the live site.
+
+## Tools
+
+Directed by me, {% accent %}built with Claude.{% /accent %}
+
+### Design
+
+{% accent %}Figma{% /accent %}: the initial Hero wireframe.
+
+{% accent %}Claude (Claude Code){% /accent %}: design and design system under my direction.
+
+### Build
+
+{% accent %}Claude (Claude Code){% /accent %}: the code, under my direction.
+
+{% accent %}Next.js, TypeScript and Tailwind CSS{% /accent %}: the website and design tokens.
+
+{% accent %}Storybook{% /accent %}: components and states. {% accent %}Keystatic{% /accent %}: editing case studies.
+
+{% accent %}GSAP and CSS{% /accent %}: animation. {% accent %}Resend{% /accent %}: contact form delivery.
+
+### Publish
+
+{% accent %}Vercel{% /accent %}: publishing.
+
+{% accent %}PageSpeed Insights{% /accent %}: performance checks.
+
+## Outcome
+
+Consistency over {% accent %}effects.{% /accent %}
+
+The site is live, with a mobile speed score of {% accent %}97 out of 100.{% /accent %}
+
+Not yet tested with recruiters. I would ask them to {% accent %}find my focus, one case and my contacts{% /accent %} without help.
+
+The hardest part was balancing {% accent %}looks, function and speed{% /accent %} while working with AI.
