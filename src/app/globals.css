@@ -253,6 +253,16 @@
   animation-duration: 200ms;
 }
 
+/* The header has a layer of its own: the same before and after, so it holds still while the rest
+   fades, also when the reader had scrolled. */
+#nav {
+  view-transition-name: site-header;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+}
+
 @layer base {
   body {
     @apply bg-canvas text-body text-ink;
