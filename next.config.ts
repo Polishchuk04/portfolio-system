@@ -24,6 +24,9 @@ const published = publishedWorkSlugs();
 
 const nextConfig: NextConfig = {
   env: { PUBLISHED_WORK_SLUGS: JSON.stringify(published) },
+  // The case texts must ship with the server functions: a page is rebuilt on the server when its cache
+  // expires, and without these files it would find no case and answer 404.
+  outputFileTracingIncludes: { "/*": ["./src/content/work/**/*"] },
   // In production the optimizer serves case images of published cases only (static imports are always
   // allowed). Not in development, where a new case appears without a restart.
   images:
