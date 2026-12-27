@@ -1,4 +1,5 @@
 import { RevealWords } from "@/components/motion/RevealWords";
+import { PointIcon, pointIcon } from "@/components/sections/PointIcon";
 
 const approachStages = [
   {
@@ -29,16 +30,22 @@ export function Approach() {
       <ol className="@container mt-8 grid gap-8 lg:grid-cols-3 lg:gap-0">
         {approachStages.map((stage, index) => {
           const last = index === approachStages.length - 1;
+          const icon = pointIcon(stage.title);
 
           return (
             <li data-reveal="text" key={stage.title} className="flex flex-col">
               <span aria-hidden="true" className="font-serif text-card-title italic text-ink-muted">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <h3 className="mt-2 font-serif text-heading font-normal text-accent">{stage.title}</h3>
+              <div className="mt-2 flex items-center gap-2">
+                {icon ? <PointIcon path={icon} /> : null}
+                <h3 className="font-serif text-heading font-normal text-accent">{stage.title}</h3>
+              </div>
 
               {/* One hairline across all stages from lg, with a single arrowhead at the end. */}
               <div aria-hidden="true" className="mt-4 flex h-2 items-center">
+                {/* The lead-in puts the middle of the dot under the middle of the icon. */}
+                <span className={`h-px w-2 shrink-0 ${index > 0 ? "lg:bg-line" : ""}`} />
                 <span className="size-2 shrink-0 rounded-full bg-accent" />
                 <span data-reveal-line="" className="h-px flex-1 bg-line" />
                 {last && (

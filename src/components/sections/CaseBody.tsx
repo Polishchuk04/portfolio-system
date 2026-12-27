@@ -3,6 +3,7 @@ import { RevealWords } from "@/components/motion/RevealWords";
 import { createElement, type ReactNode } from "react";
 
 import { ImageLightbox } from "@/components/ImageLightbox/ImageLightbox";
+import { PointIcon, pointIcon } from "@/components/sections/PointIcon";
 import type { WorkImage } from "@/lib/work";
 
 // Width of a body image: the page container (max-w-layout minus the side gutters).
@@ -65,18 +66,25 @@ function render(node: RenderableTreeNode, key?: number): ReactNode {
     case "h3":
     case "h4":
     case "h5":
-    case "h6":
+    case "h6": {
       // As "Technology" on the About page: a serif title over a dot and line (decorative).
+      const icon = pointIcon(textOf(node));
       return (
         <div data-reveal="text" key={key} className="mt-8 first:mt-0">
-          <h3 className="font-serif text-heading font-normal text-accent">{children}</h3>
+          <div className="flex items-center gap-2">
+            {icon ? <PointIcon path={icon} /> : null}
+            <h3 className="font-serif text-heading font-normal text-accent">{children}</h3>
+          </div>
           <div aria-hidden="true" className="mt-4 flex h-2 items-center">
+            {/* The lead-in puts the middle of the dot under the middle of the icon. */}
+            {icon ? <span className="h-px w-2 shrink-0 md:group-even:bg-line" /> : null}
             <span className="size-2 shrink-0 rounded-full bg-accent" />
             {/* In a left column the line bridges the gap, so it runs unbroken across both columns. */}
             <span data-reveal-line="" className="h-px flex-1 bg-line md:group-odd:group-not-last:-mr-6" />
           </div>
         </div>
       );
+    }
     case "p": {
       // A paragraph that holds only an image is the image itself, not text.
       const only = node.children.length === 1 ? node.children[0] : null;
@@ -260,13 +268,6 @@ function renderProcess(section: Item[], images: Item[], texts: Item[]) {
   );
 }
 
-// Decorative icons of the points, chosen by the first word of the subheading (Lucide: search, funnel, calendar).
-const pointIcons: Record<string, string> = {
-  Discovery: "M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM21 21l-4.3-4.3",
-  Selection: "M3 4h18l-7 8v7l-4 2v-9L3 4Z",
-  Booking: "M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z",
-};
-
 // Two roles (two subheadings): a card each, the first filled and the second outlined.
 // Under a subheading: the audience as a small label, then the description.
 function renderRoles(roles: Item[][]) {
@@ -345,15 +346,11 @@ function renderPoints(section: Item[]) {
       {intro.map(({ node, index }) => render(node, index))}
       <ul className="mt-6 grid gap-6 md:grid-cols-3">
         {points.map(([point, ...body]) => {
-          const icon = pointIcons[textOf(point.node).split(" ")[0]];
+          const icon = pointIcon(textOf(point.node));
           return (
             <li data-reveal="text" key={point.index} className="group flex flex-col">
               <div className="flex items-center gap-2">
-              {icon ? (
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-6 shrink-0 text-accent">
-                  <path d={icon} />
-                </svg>
-              ) : null}
+              {icon ? <PointIcon path={icon} /> : null}
               <h3 className="font-serif text-heading font-normal text-accent">{(point.node as Tag).children.map((child, index) => render(child, index))}</h3>
               </div>
               {/* Decorative: one line across the columns, with a dot where each begins. */}

@@ -1,4 +1,5 @@
 import { RevealWords } from "@/components/motion/RevealWords";
+import { PointIcon, pointIcon } from "@/components/sections/PointIcon";
 
 const facts = [
   {
@@ -84,12 +85,17 @@ export function AboutFacts() {
       </div>
 
       <ul className="mt-8 grid gap-8 lg:grid-cols-2 lg:gap-0">
-        {facts.map((fact) => (
+        {facts.map((fact, index) => (
           <li data-reveal="text" key={fact.title} className="flex flex-col">
-            <h3 className="font-serif text-heading font-normal text-accent">
-              {fact.title}
-            </h3>
+            <div className="flex items-center gap-2">
+              <PointIcon path={pointIcon(fact.title)!} />
+              <h3 className="font-serif text-heading font-normal text-accent">
+                {fact.title}
+              </h3>
+            </div>
             <div aria-hidden="true" className="mt-4 flex h-2 items-center">
+              {/* The lead-in puts the middle of the dot under the middle of the icon. */}
+              <span className={`h-px w-2 shrink-0 ${index > 0 ? "lg:bg-line" : ""}`} />
               <span className="size-2 shrink-0 rounded-full bg-accent" />
               <span data-reveal-line="" className="h-px flex-1 bg-line" />
             </div>
